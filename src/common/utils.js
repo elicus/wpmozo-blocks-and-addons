@@ -188,13 +188,44 @@ export function extractCssByClass() {
 	return extractedCSS;
 }
 
+/**
+ * Minify generated block CSS to a single line and drop empty rules.
+ *
+ * - Quoted strings (e.g. `content: ' > '`) are kept as written.
+ * - Whitespace before `:` is kept, so a descendant pseudo-class selector such as
+ *   `.title :is(h1, h2)` keeps its meaning; whitespace after `:` is removed.
+ * - Empty rules (`sel{}`), including nested or @media rules left empty, are removed.
+ * Mirrors Mozo_Bna_Pro_Block_Helpers::minify_css() in the pro plugin.
+ *
+ * @param {string} css CSS to minify.
+ * @return {string} Minified CSS.
+ */
 export function minifyCSS(css) {
-	return css
+	if ( typeof css !== 'string' || '' === css ) {
+		return '';
+	}
+
+	const strings = [];
+	let out = css
 		.replace(/\/\*[\s\S]*?\*\//g, '')
-		.replace(/url\(\s*(['"]?)(.*?)\1\s*\)/g, 'url($1$2$1)')
+		.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (match) => {
+			strings.push(match);
+			return `\u0000${strings.length - 1}\u0000`;
+		})
 		.replace(/\s+/g, ' ')
-		.replace(/\s*({|}|;|:|,)\s*/g, '$1')
-		.replace(/;}+/g, '}')
+		.replace(/\s*([{};,])\s*/g, '$1')
+		.replace(/:\s+/g, ':')
+		.replace(/;+/g, ';')
+		.replace(/;}/g, '}');
+
+	let previous;
+	do {
+		previous = out;
+		out = out.replace(/(^|[{};])[^{};]*\{\}/g, '$1');
+	} while ( out !== previous );
+
+	return out
+		.replace(/\u0000(\d+)\u0000/g, (match, index) => strings[index])
 		.trim();
 }
 
@@ -412,6 +443,25 @@ export function addDynamicCSS(id, css, blockId) {
 }
 
 /**
+ * Build a `box-shadow` declaration from a { x, y, blur, spread, color, inset } object.
+ * Returns '' when no colour is set.
+ */
+export function wpmozo_get_box_shadow( shadow ) {
+	if ( ! shadow || wpmozo_is_empty( shadow.color ) ) {
+		return '';
+	}
+	const parts = [
+		shadow.inset ? 'inset' : '',
+		shadow.x || '0px',
+		shadow.y || '0px',
+		shadow.blur || '0px',
+		shadow.spread || '0px',
+		shadow.color,
+	].filter( Boolean );
+	return `box-shadow:${ parts.join( ' ' ) };`;
+}
+
+/**
  * Build wrapper-level className + inline style from shared advanced attributes.
  * Empty strings collapse to `undefined` so block-specific CSS is not overridden.
  *
@@ -439,7 +489,10 @@ export function getWrapperProps( attributes = {} ) {
 		wrapSkew,
 		wrapSkewHover,
 		wrapTransformOrigin,
-		wrapTransformOriginHover
+		wrapTransformOriginHover,
+		wrapBoxShadow,
+		wrapBoxShadowHover,
+		wrapTransitionDuration
 	} = attributes;
 	const toConvertStyles = [
 		'wrap',
@@ -470,7 +523,9 @@ export function getWrapperProps( attributes = {} ) {
 	const hoverBg = wrapBackgroundHover ? `background:${wrapBackgroundHover};` : '';
 	const hoverConvertedStyle = convertedStyle.wrapHover ? `${convertedStyle.wrapHover};` : '';
 
-	const hoverContent = [hoverBg, hoverConvertedStyle, hoverTransform, hoverOrigin]
+	const hoverShadow = wpmozo_get_box_shadow( wrapBoxShadowHover );
+
+	const hoverContent = [hoverBg, hoverConvertedStyle, hoverShadow, hoverTransform, hoverOrigin]
 		.filter(Boolean).join('\n');
 
 	const normalTransform = buildTransform(wrapScale, wrapRotate, wrapTranslate, wrapSkew);
@@ -480,9 +535,12 @@ export function getWrapperProps( attributes = {} ) {
 	const normalBg = wrapBackground ? `background:${wrapBackground};` : '';
 	const normalConvertedStyle = convertedStyle.wrap ? `${convertedStyle.wrap};` : '';
 
-	const normalContent = [ normalBg, normalConvertedStyle, normalTransform, normalOrigin]
+	const normalShadow = wpmozo_get_box_shadow( wrapBoxShadow );
+
+	const normalContent = [ normalBg, normalConvertedStyle, normalShadow, normalTransform, normalOrigin]
 		.filter(Boolean).join('\n');
-	let	style = normalContent ?  `body .${uniqueClass}#block-${ID} { ${normalContent} transition:all 300ms;}` : `body .${uniqueClass}#block-${ID} {transition:all 300ms;}`;
+	const duration = wpmozo_is_empty( wrapTransitionDuration ) ? 300 : parseInt( wrapTransitionDuration, 10 ) || 0;
+	let	style = normalContent ?  `body .${uniqueClass}#block-${ID} { ${normalContent} transition:all ${duration}ms;}` : `body .${uniqueClass}#block-${ID} {transition:all ${duration}ms;}`;
 	if (hoverContent) {
 		style += `body .${uniqueClass}#block-${ID}:hover,body .${uniqueClass}#block-${ID}.is_hover {${hoverContent}}`;
 	}
@@ -528,6 +586,11 @@ if ( typeof window !== 'undefined' ) {
 		truncateContent,
 		getWrapperProps,
 		mergeWrapperProps,
+		// Dynamic CSS helpers (used by pro block style.js files).
+		minifyCSS,
+		wpmozo_generate_style,
+		wpmozo_parse_style,
+		wpmozo_is_empty,
 		// Add more functions here if needed.
 	} );
 }
