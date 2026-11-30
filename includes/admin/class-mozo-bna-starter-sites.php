@@ -94,7 +94,7 @@ class Mozo_Bna_Starter_Sites {
 				<li><?php esc_html_e( 'Pages you made yourself are never changed.', 'wpmozo-blocks-and-addons' ); ?></li>
 			</ul>
 			<p><?php echo $button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
-			<p class="description"><?php esc_html_e( 'WPMozo Starter is a free plugin from WordPress.org. It installs the WPMozo Canvas theme from WordPress.org too, when a site needs it.', 'wpmozo-blocks-and-addons' ); ?></p>
+			<p class="description"><?php esc_html_e( 'WPMozo Starter is a free plugin from WordPress.org. Every starter site is built for the free WPMozo Canvas theme, and WPMozo Starter installs it from WordPress.org too.', 'wpmozo-blocks-and-addons' ); ?></p>
 		</div>
 		<?php
 	}
