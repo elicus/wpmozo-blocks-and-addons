@@ -30,7 +30,8 @@
 
 		"showIcon": { "type": "boolean", "default": false },
 		"listIcon": { "type": "string" },
-		"iconFontsize": { "type": "number" },
+		"iconFontsize": { "type": [ "string", "number" ] },
+		"iconFontsizeUnit": { "type": "string", "default": "px" },
 		"iconColor": { "type": "string" },
 		"iconHoverColor": { "type": "string" },
 

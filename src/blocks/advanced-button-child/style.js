@@ -23,6 +23,12 @@ const generateDynamicStyle = ({ attributes, isEdit }) => {
 		buttonMediaPosition = 'row';
 	}
 
+	// Saved posts print the number + px ("undefinedpx" when unset); keep that exact text.
+	// A "2em"-style string from WpmozoRangeSize is used as it is.
+	const iconFontSizeCss = 'string' === typeof attributes.iconFontSize
+		? attributes.iconFontSize
+		: `${ attributes.iconFontSize }px`;
+
 	let styles = `#block-${attributes.ID} {`;
 
 	styles += `
@@ -35,7 +41,7 @@ const generateDynamicStyle = ({ attributes, isEdit }) => {
 		}
 		.wpmozo-bna-button-icon {
 			color: ${attributes.iconColor};
-			font-size: ${attributes.iconFontSize}px;
+			font-size: ${ iconFontSizeCss };
 			${convertedStyle.icon}
 		}
 		.wpmozo-button-secondary-text {

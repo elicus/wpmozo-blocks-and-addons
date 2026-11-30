@@ -43,6 +43,12 @@ if ( ! class_exists( 'Mozo_Bna_Data_Cleanup' ) ) {
 		/** core/preferences scope used by the icon picker's recent icons. */
 		const PREFERENCES_SCOPE = 'wpmozo/icon-picker';
 
+		/** Review notice: activation time. Same value as Mozo_Bna_Feedback_Notice::ACTIVATED_AT_OPTION. */
+		const ACTIVATED_AT_OPTION = 'wpmozo_bna_activated_at';
+
+		/** Review notice: dismissal state. Same value as Mozo_Bna_Feedback_Notice::STATE_OPTION. */
+		const NOTICE_STATE_OPTION = 'wpmozo_bna_feedback_notice';
+
 		/**
 		 * Whether the user opted in to removing data on uninstall.
 		 *
@@ -62,6 +68,17 @@ if ( ! class_exists( 'Mozo_Bna_Data_Cleanup' ) ) {
 		 */
 		public static function clear_site_caches() {
 			delete_option( 'rewrite_rules' );
+		}
+
+		/**
+		 * Delete the review notice's bookkeeping options of the current site.
+		 * They are not user settings, so this runs on every uninstall.
+		 *
+		 * @return void
+		 */
+		public static function remove_notice_state() {
+			delete_option( self::ACTIVATED_AT_OPTION );
+			delete_option( self::NOTICE_STATE_OPTION );
 		}
 
 		/**
@@ -142,8 +159,9 @@ if ( ! class_exists( 'Mozo_Bna_Data_Cleanup' ) ) {
 		 * @return void
 		 */
 		public static function uninstall() {
-			// Always: caches.
+			// Always: caches and the review notice's options.
 			self::for_each_site( array( __CLASS__, 'clear_site_caches' ) );
+			self::for_each_site( array( __CLASS__, 'remove_notice_state' ) );
 
 			// Opt-in only: settings and the gate itself.
 			if ( ! self::is_delete_on_uninstall() ) {

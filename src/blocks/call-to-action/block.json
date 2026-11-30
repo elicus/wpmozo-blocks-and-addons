@@ -62,7 +62,8 @@
 		"buttonUrl": { "type": "string", "default": "#" },
 		"buttonLinkTarget": { "type": "string", "default": "same" },
 
-        "buttonContainerSize": { "type": "number", "default": 25 },
+        "buttonContainerSize": { "type": [ "string", "number" ], "default": 25 },
+        "buttonContainerSizeUnit": { "type": "string", "default": "%" },
         "buttonStackOn": { "type": "array", "default": [] },
         "buttonAlign": { "type": "string" },
 		"buttonBackground": { "type": "string", "default": "" },

@@ -58,14 +58,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 
 			{ 'bar' !== attributes.layout && (
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Circle Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.circleSize }
-					onChange={ (newValue) => setAttributes( { circleSize: newValue } ) }
-					min={ 50 }
-					max={ 700 }
-					step={ 1 }
-					__next40pxDefaultSize={true} __nextHasNoMarginBottom={true}
+					rangeSizeKey="circleSize"
+					min={ 50 } max={ 700 } step={ 1 }
+					sliderOnlyLimits
 				/>
 			) }
 

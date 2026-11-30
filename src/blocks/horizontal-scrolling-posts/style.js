@@ -10,6 +10,8 @@ const generateDynamicStyle = ( { attributes } ) => {
 		hovercss = [],
 		cssExtras = [];
 		const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
+		// Sizes: a saved number keeps px (same saved CSS); a "20rem"-style string from WpmozoRangeSize is used as it is.
+		const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 		
 	if( 'layout1' === attributes.layout ){
 		normalcss.push(
@@ -37,7 +39,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 			( attributes.postItemColor || attributes.postItemWidth || convertedStyle.postItem ) 
 			? `.item_layout1 .wpmozo_horizontal_scrolling_post_wrapper{
 					${attributes.postItemColor ? `background-color: ${attributes.postItemColor};` : ''}
-					${attributes.postItemWidth ? `width:${attributes.postItemWidth}px;min-width:${attributes.postItemWidth}px;` : ''}
+					${attributes.postItemWidth ? `width:${ size( attributes.postItemWidth ) };min-width:${ size( attributes.postItemWidth ) };` : ''}
 					${convertedStyle.postItem || ''}
 				}`
 			: ''
@@ -66,7 +68,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		normalcss.push(
 			( attributes.imageHeight || convertedStyle.postImage ) 
 			? `.wpmozo_horizontal_scrolling_post_wrapper .wpmozo_horizontal_scrolling_post_image{
-					${attributes.imageHeight ? `height: ${attributes.imageHeight}px;` : ''}
+					${attributes.imageHeight ? `height: ${ size( attributes.imageHeight ) };` : ''}
 					${convertedStyle.postImage || ''}
 				}`
 			: ''
@@ -76,7 +78,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 			( attributes.metaIconFontSize || attributes.metaIconColor ) 
 			? `.wpmozo_horizontal_scrolling_post_meta_wrapper .fas,
 				.wpmozo_horizontal_scrolling_post_tag .fas{
-					${attributes.metaIconFontSize ? `font-size: ${attributes.metaIconFontSize}px;` : ''}
+					${attributes.metaIconFontSize ? `font-size: ${ size( attributes.metaIconFontSize ) };` : ''}
 					${attributes.metaIconColor ? `color: ${attributes.metaIconColor};` : ''}
 				}`
 			: ''
@@ -97,7 +99,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		normalcss.push(
 			( attributes.buttonTextSize || attributes.buttonTextColor || attributes.buttonTextBackground || convertedStyle.button ) 
 			? `.wpmozo-bna-button {
-					${attributes.buttonTextSize ? `font-size:${attributes.buttonTextSize}px;` : ''}
+					${attributes.buttonTextSize ? `font-size:${ size( attributes.buttonTextSize ) };` : ''}
 					${attributes.buttonTextColor ? `color:${attributes.buttonTextColor};` : ''}
 					${attributes.buttonTextBackground ? `background:${attributes.buttonTextBackground};` : ''}
 					${convertedStyle.button || ''}
@@ -172,8 +174,8 @@ const generateDynamicStyle = ( { attributes } ) => {
 		normalcss.push(
 		attributes.postItemWidth 
 			? `.wpmozo_horizontal_scrolling_post_wrapper{
-					width:${attributes.postItemWidth}px;
-					min-width:${attributes.postItemWidth}px;
+					width:${ size( attributes.postItemWidth ) };
+					min-width:${ size( attributes.postItemWidth ) };
 				}`
 			: ''
 		);
@@ -181,7 +183,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		normalcss.push(
 		( attributes.imageHeight || convertedStyle.postImage ) 
 			? `.wpmozo_horizontal_scrolling_post_wrapper .wpmozo_horizontal_scrolling_post_image{
-					${attributes.imageHeight ? `height: ${attributes.imageHeight}px;` : ''}
+					${attributes.imageHeight ? `height: ${ size( attributes.imageHeight ) };` : ''}
 					${convertedStyle.postImage || ''}
 				}`
 			: ''
@@ -191,7 +193,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		( attributes.metaIconFontSize || attributes.metaIconColor ) 
 			? `.wpmozo_horizontal_scrolling_post_meta_wrapper .fas,
 				.wpmozo_horizontal_scrolling_post_tag .fas{
-					${attributes.metaIconFontSize ? `font-size: ${attributes.metaIconFontSize}px;` : ''}
+					${attributes.metaIconFontSize ? `font-size: ${ size( attributes.metaIconFontSize ) };` : ''}
 					${attributes.metaIconColor ? `color: ${attributes.metaIconColor};` : ''}
 				}`
 			: ''
@@ -212,7 +214,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		normalcss.push(
 		( attributes.buttonTextSize || attributes.buttonTextColor || attributes.buttonTextBackground || convertedStyle.button ) 
 			? `.wpmozo-bna-button {
-					${attributes.buttonTextSize ? `font-size:${attributes.buttonTextSize}px;` : ''}
+					${attributes.buttonTextSize ? `font-size:${ size( attributes.buttonTextSize ) };` : ''}
 					${attributes.buttonTextColor ? `color:${attributes.buttonTextColor};` : ''}
 					${attributes.buttonTextBackground ? `background:${attributes.buttonTextBackground};` : ''}
 					${convertedStyle.button || ''}

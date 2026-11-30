@@ -9,7 +9,6 @@ import {
 	Button,
 	PanelBody,
 	ButtonGroup,
-	RangeControl,
 	ToggleControl,
 	BaseControl,
 	SelectControl,
@@ -20,7 +19,8 @@ import {
 	WpmozoTypography,
 	WpmozoDimensions,
 	WpmozoColorPicker,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverState } ) => {
@@ -56,19 +56,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			<PanelBody title={ __( 'Featured Image', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={()=> handleToggle('panel2')}>
 				{ attributes.layout !== 'layout2' && (
 					<>
-						<RangeControl
-							label={ __( 'Image Width(px)', 'wpmozo-blocks-and-addons' ) }
-							value={ attributes.featuredImageWidth }
-							onChange={ ( newValue ) => setAttributes( { featuredImageWidth: newValue } ) }
+						<WpmozoRangeSize
+							props={ props }
+							label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
+							rangeSizeKey="featuredImageWidth"
 							min={50} max={1200} step={1}
-							allowReset={ true }
+							sliderOnlyLimits
 						/>
-						<RangeControl
-							label={ __( 'Image Height(px)', 'wpmozo-blocks-and-addons' ) }
-							value={ attributes.featuredImageHeight }
-							onChange={ ( newValue ) => setAttributes( { featuredImageHeight: newValue } ) }
+						<WpmozoRangeSize
+							props={ props }
+							label={ __( 'Image Height', 'wpmozo-blocks-and-addons' ) }
+							rangeSizeKey="featuredImageHeight"
 							min={50} max={1000} step={1}
-							allowReset={ true }
+							sliderOnlyLimits
 						/>
 					</>
 				) }
@@ -487,11 +487,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				DimensionKey='arrow'
 				DimensionsTypes={ { padding: true } }
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Arrow Font Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.arrowIconSize }
-				onChange={ ( newValue ) => setAttributes( { arrowIconSize: newValue } ) }
+				rangeSizeKey="arrowIconSize"
 				min={10} max={100} step={1}
+				sliderOnlyLimits
 			/>
 			<ToggleControl
 				label={ __( 'Show Arrow Background', 'wpmozo-blocks-and-addons' ) }
@@ -499,11 +500,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				onChange={ ( newValue ) => setAttributes( { arrowEnableBg: newValue } ) }
 			/>
 			{ attributes.arrowEnableBg && (
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Arrow Background Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.arrowBgSize }
-					onChange={ ( newValue ) => setAttributes( { arrowBgSize: newValue } ) }
+					rangeSizeKey="arrowBgSize"
 					min={20} max={150} step={1}
+					sliderOnlyLimits
 				/>
 			) }
 			<MozoStates
@@ -640,19 +642,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 
 		{/* Slider Wrapper Container. */}
 		<PanelBody title={ __( 'Slider Container', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel11'} onToggle={()=> handleToggle('panel11')}>
-			<RangeControl
-				label={ __( 'Container Width(%)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.containerWidth }
-				onChange={ ( newValue ) => setAttributes( { containerWidth: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Container Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="containerWidth"
 				min={10} max={100} step={1}
-				allowReset={ true }
+				sliderOnlyLimits
 			/>
-			<RangeControl
-				label={ __( 'Container Max Width(px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.containerMaxWidth }
-				onChange={ ( newValue ) => setAttributes( { containerMaxWidth: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Container Max Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="containerMaxWidth"
 				min={100} max={2000} step={10}
-				allowReset={ true }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 	</> );

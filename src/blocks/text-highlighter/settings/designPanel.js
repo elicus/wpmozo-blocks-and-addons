@@ -4,7 +4,8 @@ import {
 	WpmozoTypography,
 	WpmozoColorPicker,
 	WpmozoDimensions,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index.js';
 import {
 	Button,
@@ -60,18 +61,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						
 				}
 				control={ ( isHover ) => (
-					<RangeControl
-						value={isHover ? attributes.stockWidthHover : attributes.stockWidth}
-						onChange={ ( newValue ) => setAttributes(
-							isHover
-								? { stockWidthHover: newValue }
-								: { stockWidth: newValue }
-						) }
-						min={0}
-						step={0.1}
-						max={10}
-						allowReset
-						marginBottom="20px"
+					<WpmozoRangeSize
+						key={ isHover ? 'stockWidthHover' : 'stockWidth' }
+						props={ props }
+						rangeSizeKey={ isHover ? 'stockWidthHover' : 'stockWidth' }
+						min={ 0 } max={ 10 } step={ 0.1 }
+						sliderOnlyLimits
 					/>
 				) }
 			/>

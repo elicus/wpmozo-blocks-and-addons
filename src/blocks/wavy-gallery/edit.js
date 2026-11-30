@@ -82,6 +82,7 @@ export default function Edit( props ) {
 	const {
 		replaceInnerBlocks,
 		updateBlockAttributes,
+		__unstableMarkNextChangeAsNotPersistent,
 	} = useDispatch( blockEditorStore );
 
 	const { getBlock, preferredStyle } = useSelect( ( select ) => {
@@ -114,10 +115,38 @@ export default function Edit( props ) {
 		[ innerBlockImages ]
 	);
 
+	// save() does not serialize the inner core/image blocks, so after a reload they are gone
+	// and only images_data survives. Rebuild them from images_data, so the media modal
+	// preselects the current images and adding more keeps them. Not persistent: no undo level.
+	useEffect( () => {
+		const savedImages = attributes.images_data;
+		if ( innerBlockImages?.length || ! Array.isArray( savedImages ) || ! savedImages.length ) {
+			return;
+		}
+		const restoredBlocks = savedImages
+			.filter( ( image ) => image?.url )
+			.map( ( image ) => createBlock( 'core/image', image.attributes || {
+				id:      image.id,
+				url:     image.url,
+				alt:     image.alt,
+				caption: image.caption,
+			} ) );
+		if ( restoredBlocks.length ) {
+			__unstableMarkNextChangeAsNotPersistent();
+			replaceInnerBlocks( clientId, restoredBlocks, false );
+		}
+	}, [] ); // eslint-disable-line react-hooks/exhaustive-deps
+
 	// Set attributes.images whenever images change
 	useEffect( () => {
 		if ( Array.isArray( images ) && images.length > 0 ) {
-			setAttributes( { images_data: images } );
+			// Ignore clientId: rebuilt inner blocks get new clientIds, but the saved data is the same.
+			const withoutClientId = ( list ) => JSON.stringify(
+				( list || [] ).map( ( { clientId: omit, ...rest } ) => rest ) // eslint-disable-line no-unused-vars
+			);
+			if ( withoutClientId( images ) !== withoutClientId( attributes.images_data ) ) {
+				setAttributes( { images_data: images } );
+			}
 		}
 	}, [ images, JSON.stringify( attributes ) ] );
 

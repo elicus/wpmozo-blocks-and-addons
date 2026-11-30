@@ -11,6 +11,11 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 
     const blockId = clientId || attributes.ID;
     const id = `#block-${blockId}`;
+	// Sizes: a number keeps px (same CSS as before); a "10em"-style string from the unit control is used as it is.
+	// An empty string falls back to the old maths so its output is unchanged too.
+	const isUnitStr = ( value ) => 'string' === typeof value && '' !== value;
+	const size = ( value ) => ( isUnitStr( value ) ? value : `${ value }px` );
+	const halfSize = ( value ) => ( isUnitStr( value ) ? `calc(${ value } / 2)` : `${ value / 2 }px` );
     let normalcss = [],
 	hovercss = [],
 	cssExtras = [];
@@ -34,9 +39,9 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		if('bar' === attributes.layout){
 			normalcss.push(`height: ${attributes.barHeight};`);
 		} else if('circle' === attributes.layout){
-			normalcss.push(`height: ${attributes.circleSize }px;`);
+			normalcss.push(`height: ${size( attributes.circleSize )};`);
 		} else {
-			normalcss.push(`height: ${attributes.circleSize/2 }px;`);
+			normalcss.push(`height: ${halfSize( attributes.circleSize )};`);
 		}
 	}
 
@@ -92,7 +97,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		hovercss.push( attributes.barFilledHoverColor ? `.wpmozo-bna-progress-bar-layout-bar:hover .wpmozo-bna-progress-bar-inner${isEditor('.wpmozo-bna-progress-bar-layout-bar .wpmozo-bna-progress-bar-inner')} { background-color: ${attributes.barFilledHoverColor};}` : '' );
     } else {
 		normalcss.push( attributes.circleSize ? `.wpmozo-bna-progress-bar-wrapper {
-			width: ${attributes.circleSize }px;
+			width: ${size( attributes.circleSize )};
 		}` : '' );
 		
 		normalcss.push( 

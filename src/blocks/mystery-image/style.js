@@ -9,13 +9,15 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	hovercss = [],
 	cssExtras = [];
 	const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
+	// Overlay icon size: a saved number keeps px (same saved CSS); a "2em"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 	normalcss.push(
 		( attributes.overlayBackgroundColor || attributes.overlayIconColor || attributes.overlayIconSize )
 			? `.wpmozo-mystery-image-anchor .wpmozo-overlay-icon{
 					${attributes.overlayBackgroundColor ? `background:${attributes.overlayBackgroundColor}!important;` : ''}
 					${attributes.overlayIconColor ? `color:${attributes.overlayIconColor}!important;` : ''}
-					${attributes.overlayIconSize ? `font-size:${attributes.overlayIconSize}px!important;` : ''}
+					${attributes.overlayIconSize ? `font-size:${ size( attributes.overlayIconSize ) }!important;` : ''}
 				}`
 			: ''
 	);

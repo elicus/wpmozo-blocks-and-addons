@@ -302,6 +302,9 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				<WpmozoRangeSize
 					label={ __( 'Card Item Width', 'wpmozo-blocks-and-addons') }
 					rangeSizeKey='cardItemWidth'
+					min={100}
+					max={1000}
+					sliderOnlyLimits
 					props={props}
 				/>
 			}

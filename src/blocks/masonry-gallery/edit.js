@@ -27,6 +27,8 @@ import { store as blockEditorStore, MediaPlaceholder, useBlockProps, useInnerBlo
 import { withNotices } from '@wordpress/components';
 import { Platform, useEffect, useMemo, useRef } from '@wordpress/element';
 import { useDispatch, useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
+import { decodeEntities } from '@wordpress/html-entities';
 
 /**
  * Internal dependencies
@@ -38,6 +40,20 @@ import { mergeWrapperProps } from '../../common/utils.js';
 
 
 const ALLOWED_MEDIA_TYPES = [ 'image' ];
+
+// An image caption can be missing, a plain string (Media Library / images_data) or rich-text data.
+const captionToString = ( caption ) => {
+	if ( ! caption ) {
+		return '';
+	}
+	if ( 'string' === typeof caption ) {
+		return caption;
+	}
+	if ( 'function' === typeof caption.toHTMLString ) {
+		return caption.toHTMLString();
+	}
+	return caption.formats ? toHTMLString( { value: caption } ) : String( caption );
+};
 
 const PLACEHOLDER_TEXT = Platform.isNative
 	? __( 'ADD MEDIA', 'wpmozo-blocks-and-addons' )
@@ -116,9 +132,29 @@ function Edit(props) {
 				fromSavedContent: Boolean( block.originalContent ),
 				id: block.attributes.id,
 				url: block.attributes.url,
-				caption: toHTMLString( { value: block.attributes.caption } )
+				caption: captionToString( block.attributes.caption )
 			} ) ),
 		[ innerBlockImages ]
+	);
+
+	// Image titles come from the Media Library (attachment title), like the frontend's
+	// get_the_title(); they are looked up live and not stored in images_data.
+	const imageTitles = useSelect(
+		( select ) => {
+			if ( ! attributes.showTitle ) {
+				return {};
+			}
+			const titles = {};
+			( attributes.images_data || [] ).forEach( ( image ) => {
+				const id = image?.attributes?.id || image?.id;
+				if ( id ) {
+					const media = select( coreStore ).getMedia( id, { context: 'view' } );
+					titles[ id ] = decodeEntities( media?.title?.rendered || image?.attributes?.title || '' );
+				}
+			} );
+			return titles;
+		},
+		[ attributes.showTitle, attributes.images_data ]
 	);
 
 	// Must run before the seeding effect below, so rebuilt image blocks keep the
@@ -172,6 +208,8 @@ function Edit(props) {
 	// blocks, and dispatch into the window that actually owns the block markup (the
 	// editor iframe, or the main window when the editor is not iframed).
 	const attributesKey = JSON.stringify( attributes );
+	// Titles load from the Media Library after showTitle changes, so relayout again once they arrive.
+	const titlesKey = JSON.stringify( imageTitles );
 	useEffect(() => {
 		if( ! attributes.ID ) return;
 		if( ! attributes.images_data?.length ) return;
@@ -185,7 +223,7 @@ function Edit(props) {
 			);
 		} );
 		return () => win.cancelAnimationFrame( frame );
-	}, [ attributesKey ]); // eslint-disable-line react-hooks/exhaustive-deps
+	}, [ attributesKey, titlesKey ]); // eslint-disable-line react-hooks/exhaustive-deps
 
 	function isValidFileType( file ) {
 		return (
@@ -249,16 +287,28 @@ function Edit(props) {
 			)
 			: innerBlockImages;
 
+		// Map every selected image (including the first one) to its Media Library caption.
 		const newCaptions = Array.from( selectedImages ).reduce( ( previous, image ) => {
-			const previousReturnedObject = !! previous?.mime ? {} : previous;
-			return { ...previousReturnedObject, [ `${ image.id }` ]: image.caption };
-		} );
-
-		existingImageBlocks?.forEach( ( image ) => {
-			const compareCaption = newCaptions[ image.attributes.id ];
-			if ( image.attributes.caption !== compareCaption ) {
-				image.attributes.caption = compareCaption;
+			if ( image?.id ) {
+				previous[ `${ image.id }` ] = image.caption ?? '';
 			}
+			return previous;
+		}, {} );
+
+		// Sync captions on copies of the existing blocks; never mutate store state and
+		// never touch an image the selection has no caption entry for.
+		const syncedImageBlocks = ( existingImageBlocks || [] ).map( ( image ) => {
+			const key = `${ image.attributes.id }`;
+			if (
+				! Object.prototype.hasOwnProperty.call( newCaptions, key ) ||
+				image.attributes.caption === newCaptions[ key ]
+			) {
+				return image;
+			}
+			return {
+				...image,
+				attributes: { ...image.attributes, caption: newCaptions[ key ] },
+			};
 		} );
 
 		const newImageList = processedImages.filter(
@@ -279,7 +329,7 @@ function Edit(props) {
 
 		replaceInnerBlocks(
 			clientId,
-			concat( existingImageBlocks, newBlocks ).sort(
+			concat( syncedImageBlocks, newBlocks ).sort(
 				( a, b ) =>
 					newOrderMap[ a.attributes.id ] -
 					newOrderMap[ b.attributes.id ]
@@ -291,6 +341,9 @@ function Edit(props) {
 		noticeOperations.removeAllNotices();
 		noticeOperations.createErrorNotice( message );
 	}
+
+	// Items are links only when the lightbox is enabled; otherwise a plain container (no pointer cursor).
+	const GalleryItemTag = true === attributes.showLightbox ? 'a' : 'div';
 
 	const hasImages = !! images.length;
 	const hasImageIds = hasImages && images.some( ( image ) => !! image.id );
@@ -335,7 +388,11 @@ function Edit(props) {
 						<div className="wpmozo_masonry_gallery_item_gutter"></div>
 						{attributes.images_data && attributes.images_data.length > 0 && (
 							attributes.images_data.map((image, idx) => (
-								<a className="wpmozo_masonry_gallery_item" href="javascript:void(0)" key={image.id || idx} onClick={(e) => { if (!attributes.showLightbox) { e.preventDefault(); } }}>
+								<GalleryItemTag
+									className="wpmozo_masonry_gallery_item"
+									key={image.id || idx}
+									{ ...( true === attributes.showLightbox ? { href: 'javascript:void(0)', 'data-mfp-src': image.url } : {} ) }
+								>
 									<div className="wpmozo_masonry_gallery_image_wrapper">
 										<img src={image.url} alt={image.alt || ''}/>
 										{true === attributes.enableOverlay && (
@@ -344,12 +401,17 @@ function Edit(props) {
 											</span>
 										)}
 									</div>
-									{true === attributes.showCaption && (
+									{( true === attributes.showCaption || ( true === attributes.showTitle && imageTitles[ image?.attributes?.id || image?.id ] ) ) && (
 										<div className="wpmozo_masonry_gallery_title_caption_wrapper">
-											<figcaption className="wp-element-caption">{image.caption}</figcaption>
+											{true === attributes.showTitle && imageTitles[ image?.attributes?.id || image?.id ] && (
+												<div className="wpmozo_masonry_gallery_title">{imageTitles[ image?.attributes?.id || image?.id ]}</div>
+											)}
+											{true === attributes.showCaption && (
+												<figcaption className="wp-element-caption">{image.caption}</figcaption>
+											)}
 										</div>
 									)}
-								</a>
+								</GalleryItemTag>
 							))
 						)}
 					</div>

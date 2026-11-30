@@ -40,6 +40,9 @@ require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-blocks-and-addons.php';
 // "Deactivate options" page (choose whether deleting the plugin removes its settings).
 if ( is_admin() ) {
 	require_once WPMOZO_BNA_INC_DIR_PATH . 'admin/class-mozo-bna-deactivation.php';
+
+	// Review and email notice (Plugins screen and settings page only).
+	require_once WPMOZO_BNA_INC_DIR_PATH . 'admin/class-mozo-bna-feedback-notice.php';
 }
 
 /**
@@ -67,6 +70,11 @@ register_deactivation_hook( __FILE__, 'wpmozo_bna_deactivate' );
 function wpmozo_bna_activate() {
 	require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-data-cleanup.php';
 	update_site_option( Mozo_Bna_Data_Cleanup::DELETE_ON_UNINSTALL_OPTION, 'no' );
+
+	// Start the review notice's 7-day clock (kept if already set).
+	if ( class_exists( 'Mozo_Bna_Feedback_Notice' ) ) {
+		Mozo_Bna_Feedback_Notice::maybe_set_activation_time();
+	}
 }
 register_activation_hook( __FILE__, 'wpmozo_bna_activate' );
 

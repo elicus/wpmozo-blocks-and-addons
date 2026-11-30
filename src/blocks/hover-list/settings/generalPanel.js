@@ -2,13 +2,13 @@ import { __ } from '@wordpress/i18n';
 
 import {
 	PanelBody,
-	RangeControl,
 	SelectControl,
 	ToggleControl,
 } from '@wordpress/components';
 import {
 	WpmozoDimensions,
 	WpmozoColorPicker,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 export const GeneralPanel = ( { attributes, setAttributes } ) => {
@@ -17,12 +17,12 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 	return ( <>
 		{/* Divider. */}
 		<PanelBody title={ __( 'Divider', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" initialOpen={true}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Divider Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.dividerSize }
-				onChange={ ( newValue ) => setAttributes( { dividerSize: newValue } ) }
+				rangeSizeKey="dividerSize"
 				min={ 0 } max={ 20 } step={ 1 }
-				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				sliderOnlyLimits
 			/>
 			<SelectControl
 				label={ __( 'Divider Style', 'wpmozo-blocks-and-addons' ) }

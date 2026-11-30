@@ -38,9 +38,12 @@
 				{ "list": "feature 3", "icon": "fas fa-check"}
 			]
 		},
-		"featuresIconFontSize": {"type": "number"},
-		"featuresSpacing": {"type": "number"},
-		"featuresMargin": {"type": "number"},
+		"featuresIconFontSize": {"type": ["string","number"]},
+		"featuresIconFontSizeUnit": {"type": "string","default": "px"},
+		"featuresSpacing": {"type": ["string","number"]},
+		"featuresSpacingUnit": {"type": "string","default": "px"},
+		"featuresMargin": {"type": ["string","number"]},
+		"featuresMarginUnit": {"type": "string","default": "px"},
 		"showButton": { "type": "boolean", "default": false },
 		"buttonText": { "type": "string", "default": "Read More" },
 		"buttonUrl": { "type": "string" },
@@ -175,7 +178,8 @@
 		"borderHoverColor": { "type": "string" },
 		"borderDimensionspadding": { "type": "object" },
 		"borderDimensionsmargin": { "type": "object" },
-		"buttonFontSize": {"type": "number"},
+		"buttonFontSize": {"type": ["string","number"]},
+		"buttonFontSizeUnit": {"type": "string","default": "px"},
 		"style": {
 			"type": "object",
 			"default": {}

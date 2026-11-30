@@ -10,6 +10,10 @@ const generateDynamicStyle = ( { attributes } ) => {
 	alignment = ( 'left' === alignment ) ? 'flex-start' : ( ( 'right' === alignment ) ? 'flex-end' : alignment );
 
 
+	// Heights: saved posts print the number + px (unset prints "undefinedpx"); keep that exact text.
+	// A "50vh"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+
 	let styles = `#block-${attributes.ID} {`;
 
 	// Orientation.
@@ -23,8 +27,8 @@ const generateDynamicStyle = ( { attributes } ) => {
 			flex-direction: column !important;
 		}
 		.wp-block-wpmozo-background-switcher-item{
-			min-height: ${attributes.responsiveHeight}px !important;
-			height: ${attributes.responsiveHeight}px !important;
+			min-height: ${ size( attributes.responsiveHeight ) } !important;
+			height: ${ size( attributes.responsiveHeight ) } !important;
 		}
 	}
 	`;
@@ -59,8 +63,8 @@ const generateDynamicStyle = ( { attributes } ) => {
 
 	// Item style.
 	styles += `.wp-block-wpmozo-background-switcher-item{
-		${attributes.itemHeight ? `min-height: ${attributes.itemHeight}px;` : ''}
-		${attributes.itemHeight ? `height: ${attributes.itemHeight}px;` : ''}
+		${attributes.itemHeight ? `min-height: ${ size( attributes.itemHeight ) };` : ''}
+		${attributes.itemHeight ? `height: ${ size( attributes.itemHeight ) };` : ''}
 	}`;
 	if ( attributes.hoverBlurLevel ) {
 		styles += `.wp-block-wpmozo-background-switcher-item:hover{

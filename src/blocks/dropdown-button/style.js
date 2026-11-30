@@ -46,11 +46,15 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		: ''
 	);
 
+	// Submenu min width: a saved number keeps px (same saved CSS);
+	// a "12em"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+
 	// Submenu.
 	normalcss.push(
 		(attributes.submenuMinwidth || attributes.submenuBGGradient || attributes.submenuBackground  || convertedStyle.submenu) 
 		? `.wpmozo_dropdown_menu_items{
-				${attributes.submenuMinwidth ? `min-width:`+ attributes.submenuMinwidth + `px !important;` : ''}
+				${attributes.submenuMinwidth ? `min-width:`+ size( attributes.submenuMinwidth ) + ` !important;` : ''}
 				${attributes.submenuBGGradient ? `background:`+ attributes.submenuBGGradient + `;` : ''}
 				${attributes.submenuBackground ? `background:`+ attributes.submenuBackground + `;` : ''}
 				${convertedStyle.submenu || ''}

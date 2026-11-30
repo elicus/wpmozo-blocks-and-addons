@@ -29,6 +29,11 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 	];
 	let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes );
 
+	// Sizes: a "2em"-style string from the unit control is used as it is; a number (or numeric string) keeps its old unit.
+	const isUnit = ( value ) => 'string' === typeof value && '' !== value && isNaN( value );
+	const size = ( value ) => ( isUnit( value ) ? value : `${ value }px` );
+	const percent = ( value ) => ( isUnit( value ) ? value : `${ value }%` );
+
 	const blockId = clientId || attributes.ID;
 	let normalcss = [],
 	    hovercss  = [],
@@ -42,8 +47,8 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 	);
 	normalcss.push(
 		( attributes?.containerWidth || attributes?.containerMaxWidth )
-        ? `${attributes.containerWidth ? `width: ${attributes.containerWidth}%;` : ''}
-        	${attributes.containerMaxWidth ? `max-width: ${attributes.containerMaxWidth}px;` : ''}
+        ? `${attributes.containerWidth ? `width: ${percent( attributes.containerWidth )};` : ''}
+        	${attributes.containerMaxWidth ? `max-width: ${size( attributes.containerMaxWidth )};` : ''}
 			margin-left: auto; margin-right: auto;
 			`
 		: ''
@@ -54,8 +59,8 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 			normalcss.push(
 			( attributes.featuredImageWidth || attributes.featuredImageHeight || convertedStyle.featuredImage )
 				? `.wpmozo_portfolio_layout.layout1 .wpmozo_portfolio_slider_image_wrap{
-						${attributes.featuredImageWidth ? `width: ${attributes.featuredImageWidth}px !important; max-width: 100%;`: ''}
-						${attributes.featuredImageHeight ?`height: ${attributes.featuredImageHeight}px !important;` : ''}
+						${attributes.featuredImageWidth ? `width: ${size( attributes.featuredImageWidth )} !important; max-width: 100%;`: ''}
+						${attributes.featuredImageHeight ?`height: ${size( attributes.featuredImageHeight )} !important;` : ''}
 						${convertedStyle.featuredImage || ''}
 					}`
 				: ''
@@ -63,8 +68,8 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 			normalcss.push(
 			( attributes.featuredImageWidth || attributes.featuredImageHeight || attributes.featuredImageObjectFit )
 				? `.wpmozo_portfolio_layout.layout1 .wpmozo_portfolio_slider_image_wrap img{
-						${attributes.featuredImageWidth ? `width: ${attributes.featuredImageWidth}px !important; max-width: 100%;`: ''}
-						${attributes.featuredImageHeight ?`height: ${attributes.featuredImageHeight}px !important;`: ''}
+						${attributes.featuredImageWidth ? `width: ${size( attributes.featuredImageWidth )} !important; max-width: 100%;`: ''}
+						${attributes.featuredImageHeight ?`height: ${size( attributes.featuredImageHeight )} !important;`: ''}
 						${attributes.featuredImageObjectFit ?`object-fit: ${attributes.featuredImageObjectFit} !important;` : ''}
 					}`
 				: ''
@@ -291,18 +296,25 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 	if ( attributes.showArrows ) {
 		const arrowBgSize = attributes.arrowBgSize ?? 36;
 		const arrowIconSize = attributes.arrowIconSize ?? 24;
-		const finalBgSize = Math.max( arrowBgSize, arrowIconSize );
+		// Numbers keep the old Math.max() px; a unit string on either side uses CSS max() ('' counts as 0, as before).
+		// A unit icon size is set once on the button; the icon and the box use 1em of it, so an em value does not compound.
+		const arrowUnitSize = isUnit( arrowBgSize ) || isUnit( arrowIconSize );
+		const maxPart = ( value ) => ( '' === value ? '0px' : size( value ) );
+		const finalBgSize = arrowUnitSize
+			? `max(${ maxPart( arrowBgSize ) }, ${ isUnit( arrowIconSize ) ? '1em' : maxPart( arrowIconSize ) })`
+			: Math.max( arrowBgSize, arrowIconSize );
+		const finalBgCss = arrowUnitSize ? finalBgSize : `${ finalBgSize }px`;
 		const enableBg = attributes.arrowEnableBg ?? true;
 
 		normalcss.push(
 			( attributes.arrowIconSize || attributes.arrowColor || ( enableBg && ( finalBgSize || attributes.arrowBackground || convertedStyle.arrow ) ) )
 			? `.wpmozo_swiper_wrapper .wpmozo_portfolio_layout .swiper-button-next,
 				.wpmozo_swiper_wrapper .wpmozo_portfolio_layout .swiper-button-prev{
-					${attributes.arrowIconSize ? `font-size: ${attributes.arrowIconSize}px;`: ''}
+					${attributes.arrowIconSize ? `font-size: ${size( attributes.arrowIconSize )};`: ''}
 					${attributes.arrowColor ?`color: ${attributes.arrowColor};`: ''}
 					${enableBg ?`
-						width: ${finalBgSize}px;
-						height: ${finalBgSize}px;
+						width: ${finalBgCss};
+						height: ${finalBgCss};
 						${attributes.arrowBackground ? `background-color: ${attributes.arrowBackground};` : ''}
 						${convertedStyle.arrow || ''}
 					` : ''}
@@ -325,7 +337,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		);
 
 		normalcss.push( attributes.arrowIconSize ? `.wpmozo_swiper_wrapper .swiper-button-next:after,
-			.wpmozo_swiper_wrapper .swiper-button-prev:after{font-size: ${attributes.arrowIconSize}px;}` : '' );
+			.wpmozo_swiper_wrapper .swiper-button-prev:after{font-size: ${ isUnit( attributes.arrowIconSize ) ? '1em' : size( attributes.arrowIconSize ) };}` : '' );
 
 		if ( attributes.showArrowOnHover ) {
 			normalcss.push( `

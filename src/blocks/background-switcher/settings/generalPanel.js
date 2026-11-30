@@ -5,6 +5,7 @@ import {
 	RangeControl,
 	SelectControl,
 } from '@wordpress/components';
+import { WpmozoRangeSize } from '../../../common/components';
 
 export const GeneralPanel = ( { attributes, setAttributes } ) => {
 	const props = { attributes, setAttributes, preAttributes: {} };
@@ -33,18 +34,20 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 				onChange={ (newValue) => setAttributes( { contentValign: newValue } ) }
 				__next40pxDefaultSize={true} __nextHasNoMarginBottom={true}
 			/>
-			<RangeControl
-				label={ __( 'Item Height (px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.itemHeight }
-				onChange={ ( newValue ) => setAttributes( { itemHeight: newValue } ) }
-				min={1} max={1000} step={1}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Item Height', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="itemHeight"
+				min={ 1 } max={ 1000 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			{'row' === attributes.switcherOrientation && (
-				<RangeControl
-					label={ __( 'Responsive Height (px)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.responsiveHeight }
-					onChange={ ( newValue ) => setAttributes( { responsiveHeight: newValue } ) }
-					min={1} max={500} step={1}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Responsive Height', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="responsiveHeight"
+					min={ 1 } max={ 500 } step={ 1 }
+					sliderOnlyLimits
 				/>
 			)}
 			<RangeControl

@@ -13,13 +13,25 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number (or '') keeps its old unit (same CSS as before); a "2em"-style string from the unit control is
+		// used as it is, minus anything that could end the declaration or rule.
+		$is_unit_size = static function ( $value ) {
+			return is_string( $value ) && '' !== $value && ! is_numeric( $value );
+		};
+		$clean_size   = static function ( $value, $unit = 'px' ) use ( $is_unit_size ) {
+			if ( ! $is_unit_size( $value ) ) {
+				return $value . $unit;
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
 		$styles = '';
 
 		// Image.
 		$styles .= "{$mainSelector} .wpmozo_swiper_wrapper .wpmozo_bna_team_member_image img{";
-			$styles .= ( ! empty( $attrs['imageHeight'] ) ? "height: {$attrs['imageHeight']}px;" : '' );
+			$styles .= ( ! empty( $attrs['imageHeight'] ) ? 'height: ' . $clean_size( $attrs['imageHeight'] ) . ';' : '' );
 			$styles .= $block_helpers::get_border_style( 'image', $attrs );
 		$styles .= "}";
 
@@ -55,7 +67,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 			$styles .= "}";
 			// Skill bar.
 			$styles .= "{$mainSelector} .wpmozo_bna_skill_bar_wrapper .wpmozo_bna_empty_bar{";
-				$styles .= ( ! empty( $attrs['barHeight'] ) ? "height: {$attrs['barHeight']}px;" : '' );
+				$styles .= ( ! empty( $attrs['barHeight'] ) ? 'height: ' . $clean_size( $attrs['barHeight'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['barEmptyColor'] ) ? "background-color: {$attrs['barEmptyColor']};" : '' );
 			$styles .= "}";
 			if ( ! empty( $attrs['barFilledColor'] ) ) {
@@ -68,7 +80,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 		if ( true === $attrs['showSocialIcon'] ) {
 			$styles .= "{$mainSelector} .layout1 .wpmozo_bna_team_social_wrapper{";
 				if ( 'layout1' === $attrs['layout'] ) {
-					$styles .= ( ! empty( $attrs['socialSeparatorSize'] ) ? "border-width: {$attrs['socialSeparatorSize']}px;" : '' );
+					$styles .= ( ! empty( $attrs['socialSeparatorSize'] ) ? 'border-width: ' . $clean_size( $attrs['socialSeparatorSize'] ) . ';' : '' );
 					$styles .= ( ! empty( $attrs['socialSeparatorColor'] ) ? "border-color: {$attrs['socialSeparatorColor']};" : '' );
 				}
 				// Align.
@@ -85,7 +97,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 			}
 			// Social icon.
 			$styles .= "{$mainSelector} .wpmozo_bna_team_member_social_icon{";
-				$styles .= ( ! empty( $attrs['socialIconSize'] ) ? "font-size: {$attrs['socialIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['socialIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['socialIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['socialIconColor'] ) ? "color: {$attrs['socialIconColor']};" : '' );
 				$styles .= ( ! empty( $attrs['socialIconBgColor'] ) ? "background-color: {$attrs['socialIconBgColor']};" : '' );
 				$styles .= $block_helpers::get_border_style( 'socialIcon', $attrs );
@@ -120,16 +132,16 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 		// Slider arrows.
 		if ( true === $attrs['showArrows'] ) {
 			$styles .= "{$mainSelector} .swiper-button-next, {$mainSelector} .swiper-button-prev{";
-				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? "font-size: {$attrs['arrowIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['arrowIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['arrowBackground'] ) ? "background-color: {$attrs['arrowBackground']};" : '' );
 				$styles .= ( ! empty( $attrs['arrowColor'] ) ? "color: {$attrs['arrowColor']};" : '' );
 				// $styles .= ( ! empty( $attrs['arrowborderColor'] ) ? "border-color: {$attrs['arrowborderColor']} !important;" : '' );
 				$styles .= $block_helpers::get_border_style( 'arrow', $attrs );
 				$styles .= $block_helpers::get_padding_style( 'arrow', $attrs );
 			$styles .= "}
-				.wpmozo_swiper_wrapper .swiper-button-next:after,
-				.wpmozo_swiper_wrapper .swiper-button-prev:after{
-						font-size: {$attrs['arrowIconSize']}px;
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-next:after,
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-prev:after{
+						font-size: " . ( $is_unit_size( $attrs['arrowIconSize'] ) ? '1em' : $clean_size( $attrs['arrowIconSize'] ) ) . ";
 				}
 			";
 			if ( true === $attrs['showArrowOnHover'] ) {
@@ -227,12 +239,12 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 			// Close button.
 			$styles .= "{$popupSelector}_lightbox .mfp-close{";
 				$styles .= ( ! empty( $attrs['popupCloseIconColor'] ) ? "color: {$attrs['popupCloseIconColor']};" : '' );
-				$styles .= ( ! empty( $attrs['popupCloseIconSize'] ) ? "font-size: {$attrs['popupCloseIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['popupCloseIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['popupCloseIconSize'] ) . ';' : '' );
 			$styles .= "}";
 
 			// Popup wrapper.
 			$styles .= "{$popupSelector}_lightbox .wpmozo_bna_team_member_wrapper_lightbox{";
-				$styles .= ( ! empty( $attrs['popupWidth'] ) ? "width: {$attrs['popupWidth']}%;" : '' );
+				$styles .= ( ! empty( $attrs['popupWidth'] ) ? 'width: ' . $clean_size( $attrs['popupWidth'], '%' ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['popupBackground'] ) ? "background-color: {$attrs['popupBackground']};" : '' );
 				$styles .= $block_helpers::get_padding_style( 'popup', $attrs );
 				$styles .= $block_helpers::get_border_style( 'popup', $attrs );
@@ -273,7 +285,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 				if ( 'layout2' === $attrs['popupBarLayout'] ) {
 					if ( ! empty( $attrs['popupBarHeight'] ) ) {
 						$styles .= "{$popupSelector}_lightbox .wpmozo_bna_skill_bar_wrapper .wpmozo_bna_bar_counter_chunks{
-							height: {$attrs['popupBarHeight']}px;
+							height: " . $clean_size( $attrs['popupBarHeight'] ) . ";
 						}";
 					}
 					if ( ! empty( $attrs['popupBarEmptyColor'] ) ) {
@@ -289,7 +301,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 				} else {
 					if ( ! empty( $attrs['popupBarHeight'] ) ) {
 						$styles .= "{$popupSelector}_lightbox .wpmozo_bna_skill_bar_wrapper .wpmozo_bna_empty_bar{
-							height: {$attrs['popupBarHeight']}px;
+							height: " . $clean_size( $attrs['popupBarHeight'] ) . ";
 						}";
 					}
 					if ( ! empty( $attrs['popupBarEmptyColor'] ) ) {
@@ -338,7 +350,7 @@ if ( ! function_exists( 'team_slider_generate_dynamic_style' ) ) {
 				}
 				// Social icon.
 				$styles .= "{$popupSelector}_lightbox .wpmozo_bna_team_member_social_icon{";
-					$styles .= ( ! empty( $attrs['popupSocialIconSize'] ) ? "font-size: {$attrs['popupSocialIconSize']}px;" : '' );
+					$styles .= ( ! empty( $attrs['popupSocialIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['popupSocialIconSize'] ) . ';' : '' );
 					$styles .= ( ! empty( $attrs['popupSocialIconColor'] ) ? "color: {$attrs['popupSocialIconColor']};" : '' );
 					$styles .= ( ! empty( $attrs['popupSocialIconBgColor'] ) ? "background-color: {$attrs['popupSocialIconBgColor']};" : '' );
 					$styles .= $block_helpers::get_border_style( 'popupSocialIcon', $attrs );

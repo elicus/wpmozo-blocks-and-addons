@@ -9,7 +9,6 @@ import {
 	PanelBody,
 	BaseControl,
 	ButtonGroup,
-	RangeControl,
 	ToggleControl,
 	__experimentalStack as Stack,
 	CheckboxControl,
@@ -24,6 +23,7 @@ import {
 	WpmozoDimensions,
 	WpmozoColorPicker,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 
 import { headingLevelsList } from '../../../common/utils.js';
@@ -214,13 +214,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					DimensionKey='button'
 					DimensionsTypes={ { padding: true, margin: true } }
 				/>
-				<RangeControl
-					label={ __( 'Button Container Size(%)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.buttonContainerSize }
-					onChange={ ( newValue ) => setAttributes( { buttonContainerSize: newValue } ) }
-					min={ 1 } step={ 1 } max={ 100 } allowReset={ true }
-					initialPosition={ 25 } resetFallbackValue={ 25 }
-					__next40pxDefaultSize __nextHasNoMarginBottom
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Button Container Size', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="buttonContainerSize"
+					min={ 1 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<ToggleControl
 					label={ __( 'Show Button Icon', 'wpmozo-blocks-and-addons' ) }

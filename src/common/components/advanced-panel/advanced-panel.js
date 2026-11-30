@@ -87,6 +87,9 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 				<ToggleGroupControlOption value="skew" aria-label="Skew" label={skew} showTooltip={ true } />
 				<ToggleGroupControlOption value="transform-origin" aria-label="Transform Origin" label={origin} showTooltip={ true } />
 			</ToggleGroupControl>
+			<p className="components-base-control__help">
+				{ __( 'Empty Hover values use the Normal value.', 'wpmozo-blocks-and-addons' ) }
+			</p>
 			{'translate' === attributes.wrapTransform && (
 				<MozoStates
 					value = {hoverState}
@@ -96,7 +99,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 						<>
 							<UnitControl
 								label={'Translate X'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapTranslate?.X || '0' ) : '0'}
 								value={isHover ? wrapTranslateHover?.X : wrapTranslate?.X}
 								units={ [
 									{ value: 'px', label: 'px', default: 0 },
@@ -111,7 +114,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Translate Y'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapTranslate?.Y || '0' ) : '0'}
 								value={isHover ? wrapTranslateHover?.Y : wrapTranslate?.Y}
 								units={ [
 									{ value: 'px', label: 'px', default: 0 },
@@ -138,7 +141,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 						<>
 							<UnitControl
 								label={'Scale X'}
-								placeholder={isHover ? '' : '1'}
+								placeholder={isHover ? ( wrapScale?.X || '1' ) : '1'}
 								value={isHover ? wrapScaleHover?.X : wrapScale?.X}
 								units={ [
 									{ value: '', label: '', default: 1 },
@@ -152,7 +155,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Scale Y'}
-								placeholder={isHover ? '' : '1'}
+								placeholder={isHover ? ( wrapScale?.Y || '1' ) : '1'}
 								value={isHover ? wrapScaleHover?.Y : wrapScale?.Y}
 								units={ [
 									{ value: '', label: '', default: 1 },
@@ -178,7 +181,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 						<>
 							<UnitControl
 								label={'Rotate X'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapRotate?.X || '0' ) : '0'}
 								value={isHover ? wrapRotateHover?.X : wrapRotate?.X}
 								units={ [
 									{ value: 'deg', label: 'deg', default: 0 },
@@ -193,7 +196,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Rotate Y'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapRotate?.Y || '0' ) : '0'}
 								value={isHover ? wrapRotateHover?.Y : wrapRotate?.Y}
 								units={ [
 									{ value: 'deg', label: 'deg', default: 0 },
@@ -208,7 +211,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Rotate Z'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapRotate?.Z || '0' ) : '0'}
 								value={isHover ? wrapRotateHover?.Z : wrapRotate?.Z}
 								units={ [
 									{ value: 'deg', label: 'deg', default: 0 },
@@ -235,7 +238,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 						<>
 							<UnitControl
 								label={'Skew X'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapSkew?.X || '0' ) : '0'}
 								value={isHover ? wrapSkewHover?.X : wrapSkew?.X}
 								units={ [
 									{ value: 'deg', label: 'deg', default: 0 },
@@ -248,7 +251,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Skew Y'}
-								placeholder={isHover ? '' : '0'}
+								placeholder={isHover ? ( wrapSkew?.Y || '0' ) : '0'}
 								value={isHover ? wrapSkewHover?.Y : wrapSkew?.Y}
 								units={ [
 									{ value: 'deg', label: 'deg', default: 0 },
@@ -273,7 +276,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 						<>
 							<UnitControl
 								label={'Origin X'}
-								placeholder={isHover ? '' : '50'}
+								placeholder={isHover ? ( wrapTransformOrigin?.X || '50' ) : '50'}
 								value={isHover ? wrapTransformOriginHover?.X : wrapTransformOrigin?.X}
 								units={ [
 									{ value: 'px', label: 'px', default: 0 },
@@ -288,7 +291,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 							/>
 							<UnitControl
 								label={'Origin Y'}
-								placeholder={isHover ? '' : '50'}
+								placeholder={isHover ? ( wrapTransformOrigin?.Y || '50' ) : '50'}
 								value={isHover ? wrapTransformOriginHover?.Y : wrapTransformOrigin?.Y}
 								units={ [
 									{ value: 'px', label: 'px', default: 0 },

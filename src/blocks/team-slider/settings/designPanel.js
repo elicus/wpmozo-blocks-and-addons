@@ -22,7 +22,8 @@ import {
 	WpmozoDimensions,
 	WpmozoIconpicker,
 	WpmozoColorPicker,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 import { headingLevelsList } from '../../../common/utils.js';
@@ -41,11 +42,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 	return ( <>
 		{/* Image. */}
 		<PanelBody title={ __( 'Image', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel1'} onToggle={()=> handleToggle('panel1')}>
-			<RangeControl
-				label={ __( 'Image Height(px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.imageHeight }
-				onChange={ ( newValue ) => setAttributes( { imageHeight: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Image Height', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="imageHeight"
 				min={100} max={1000} step={1}
+				sliderOnlyLimits
 			/>
 			<WpmozoBorder props={ props }
 				label={ __( 'Image Border', 'wpmozo-blocks-and-addons' ) }
@@ -147,11 +149,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				/>
 			</PanelBody>
 			<PanelBody title={ __( 'Skills', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel6'} onToggle={()=> handleToggle('panel6')}>
-				<RangeControl
-					label={ __( 'Bar Height(px)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.barHeight }
-					onChange={ ( newValue ) => setAttributes( { barHeight: newValue } ) }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Bar Height', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="barHeight"
 					min={1} max={30} step={1}
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker props={ props }
 					ColorKey="bar"
@@ -167,11 +170,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		{ ( attributes.showSocialIcon ) && ( <>
 			<PanelBody title={ __( 'Social Icons', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel7'} onToggle={()=> handleToggle('panel7')}>
 				{ 'layout1' === attributes.layout && ( <>
-					<RangeControl
-						label={ __( 'Separator Size(px)', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.socialSeparatorSize }
-						onChange={ ( newValue ) => setAttributes( { socialSeparatorSize: newValue } ) }
+					<WpmozoRangeSize
+						props={ props }
+						label={ __( 'Separator Size', 'wpmozo-blocks-and-addons' ) }
+						rangeSizeKey="socialSeparatorSize"
 						min={1} max={10} step={1}
+						sliderOnlyLimits
 					/>
 					<WpmozoColorPicker props={ props }
 						ColorKey="socialSeparator"
@@ -185,11 +189,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					onChange={ ( newValue ) => setAttributes( { socialIconAlign: newValue } ) }
 					value={ attributes.socialIconAlign }
 				/>
-				<RangeControl
-					label={ __( 'Social Icon Size(px)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.socialIconSize }
-					onChange={ ( newValue ) => setAttributes( { socialIconSize: newValue } ) }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Social Icon Size', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="socialIconSize"
 					min={1} max={100} step={1}
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker props={ props }
 					ColorKey="socialIcon"
@@ -225,17 +230,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						{ key: 'Color', label: __( 'Close Icon Color', 'wpmozo-blocks-and-addons' ) }
 					] }
 				/><br />
-				<RangeControl
-					label={ __( 'Close Icon Size(px)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.popupCloseIconSize }
-					onChange={ ( newValue ) => setAttributes( { popupCloseIconSize: newValue } ) }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Close Icon Size', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="popupCloseIconSize"
 					min={1} max={100} step={1}
+					sliderOnlyLimits
 				/><hr />
-				<RangeControl
-					label={ __( 'Popup Width(%)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.popupWidth }
-					onChange={ ( newValue ) => setAttributes( { popupWidth: newValue } ) }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Popup Width', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="popupWidth"
 					min={10} max={100} step={1}
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker props={ props }
 					label={ __( 'Popup Background', 'wpmozo-blocks-and-addons' ) }
@@ -381,11 +388,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						</> ) }
 					</> ) }
 					<hr />
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Bar Height', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.popupBarHeight }
-						onChange={ ( newValue ) => setAttributes( { popupBarHeight: newValue } ) }
+						rangeSizeKey="popupBarHeight"
 						min={1} max={30} step={1}
+						sliderOnlyLimits
 					/>
 					<WpmozoColorPicker props={ props }
 						ColorKey="popupBar"
@@ -405,11 +413,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						onChange={ ( newValue ) => setAttributes( { popupSocialIconAlign: newValue } ) }
 						value={ attributes.popupSocialIconAlign }
 					/>
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Popup Icon Size', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.popupSocialIconSize }
-						onChange={ ( newValue ) => setAttributes( { popupSocialIconSize: newValue } ) }
+						rangeSizeKey="popupSocialIconSize"
 						min={1} max={100} step={1}
+						sliderOnlyLimits
 					/>
 					<WpmozoColorPicker props={ props }
 						ColorKey="popupSocialIcon"
@@ -434,11 +443,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				DimensionKey='arrow'
 				DimensionsTypes={ { padding: true } }
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Arrow Font Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.arrowIconSize }
-				onChange={ ( newValue ) => setAttributes( { arrowIconSize: newValue } ) }
+				rangeSizeKey="arrowIconSize"
 				min={10} max={100} step={1}
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker props={props}
 				label={ __( 'Arrows Color', 'wpmozo-blocks-and-addons' ) }

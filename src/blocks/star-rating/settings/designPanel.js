@@ -13,7 +13,6 @@ import {
 	PanelBody,
 	BaseControl,
 	ButtonGroup,
-	RangeControl,
 } from '@wordpress/components';
 import { useState } from "@wordpress/element";
 
@@ -198,17 +197,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		)}
 		{/* Rate Icons/Stars. */}
 		<PanelBody title={ __( 'Rate Icons/Stars', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel6'} onToggle={()=> handleToggle('panel6')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.starFontSize }
-				onChange={ ( newValue ) => setAttributes( { starFontSize: newValue } ) }
+				rangeSizeKey="starFontSize"
 				min={ 10 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Space Between Icon', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.starSpacing }
-				onChange={ ( newValue ) => setAttributes( { starSpacing: newValue } ) }
+				rangeSizeKey="starSpacing"
 				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker ColorKey="rateIcon"
 				label={ __( 'Icon Color', 'wpmozo-blocks-and-addons' ) }

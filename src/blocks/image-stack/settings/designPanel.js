@@ -1,7 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import {
 	PanelBody,
-	RangeControl,
 	SelectControl,
 } from "@wordpress/components";
 import {
@@ -70,11 +69,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				onChange={ ( newValue ) => setAttributes( { itemBorderType: newValue } ) }
 			/>
 			{ 'none' !== attributes.itemBorderType && ( <>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Border Width', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.itemBorderWidth }
-					onChange={ ( newValue ) => setAttributes( { itemBorderWidth: newValue } ) }
-					min={ 0 } step={ 1 } max={ 100 }
+					rangeSizeKey="itemBorderWidth"
+					min={ 0 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<MozoStates
 					value={hoverState}
@@ -95,11 +95,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					) }
 				/>
 			</> ) }
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Item Border Radius', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.itemBorderRadius }
-				onChange={ ( newValue ) => setAttributes( { itemBorderRadius: newValue } ) }
-				min={ 0 } step={ 1 } max={ 200 }
+				rangeSizeKey="itemBorderRadius"
+				min={ 0 } max={ 200 } step={ 1 }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 		{/* Tooltip Styling. */}

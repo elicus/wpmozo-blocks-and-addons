@@ -6,7 +6,8 @@ import {
 } from "@wordpress/components";
 import {
 	WpmozoAlignment,
-	WpmozoColorPicker
+	WpmozoColorPicker,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 import { useState } from 'react';
 
@@ -28,11 +29,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Lens Setting', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={()=> handleToggle('panel2')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.lensWidth }
-				onChange={ ( newValue ) => setAttributes( { lensWidth: newValue } ) }
-				min={100} max={600}
+				rangeSizeKey="lensWidth"
+				min={ 100 } max={ 600 }
+				sliderOnlyLimits
 			/>
 			<RangeControl
 				label={ __( 'Transition Speed', 'wpmozo-blocks-and-addons' ) }
@@ -40,11 +42,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				onChange={ ( newValue ) => setAttributes( { lenseSpeed: newValue } ) }
 				min={0} max={1000} step={100}
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Border Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.lenseBorderWidth }
-				onChange={ ( newValue ) => setAttributes( { lenseBorderWidth: newValue } ) }
-				min={1} max={50}
+				rangeSizeKey="lenseBorderWidth"
+				min={ 1 } max={ 50 }
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker props={props}
 				ColorKey="lenseBorder"
@@ -54,17 +57,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Sizing', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={()=> handleToggle('panel3')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.imageWidth }
-				onChange={ ( newValue ) => setAttributes( { imageWidth: newValue } ) }
-				min={1} max={100}
+				rangeSizeKey="imageWidth"
+				min={ 1 } max={ 100 }
+				sliderOnlyLimits
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Image Max Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.imageMaxWidth }
-				onChange={ ( newValue ) => setAttributes( { imageMaxWidth: newValue } ) }
-				min={1} max={100}
+				rangeSizeKey="imageMaxWidth"
+				min={ 1 } max={ 100 }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 	</> );

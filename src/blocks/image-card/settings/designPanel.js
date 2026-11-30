@@ -7,8 +7,7 @@ import {
 	ButtonGroup,
 	Button,
 	ToggleControl,
-	SelectControl,
-	RangeControl
+	SelectControl
 } from "@wordpress/components";
 import {
 	WpmozoAlignment,
@@ -16,7 +15,8 @@ import {
 	WpmozoTypography,
 	WpmozoDimensions,
 	WpmozoBorder,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 import {headingLevelsList} from '../../../common/utils.js';
 
@@ -227,11 +227,12 @@ export const DesignPanel = ({ attributes, setAttributes, hoverState, setHoverSta
 						/>
 					) }
 				/>
-				<RangeControl
+				<WpmozoRangeSize
+					props={props}
 					label={__('Icon Font Size', 'wpmozo-blocks-and-addons')}
-					value={attributes.iconFontSize}
-					onChange={(newValue) => setAttributes({iconFontSize: newValue})}
+					rangeSizeKey="iconFontSize"
 					min={0} step={1} max={120}
+					sliderOnlyLimits
 				/>
 				<WpmozoAlignment
 					label={__('Icon Alignment', 'wpmozo-blocks-and-addons')}

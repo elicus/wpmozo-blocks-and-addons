@@ -29,7 +29,8 @@
 		"barIndex": { "type": "number", "default": 3 },
 		"barAlign": { "type": "string", "default": "left" },
 		
-		"circleSize": { "type": "number", "default": 150 },
+		"circleSize": { "type": ["string","number"], "default": 150 },
+		"circleSizeUnit": { "type": "string", "default": "px" },
 		"circleFillColor": { "type": "string", "default": "#a5a5a5" },
 		
 		"barEmptyColor": { "type": "string", "default": "#eeeeee" },

@@ -10,7 +10,6 @@ import {
 	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
 	SelectControl,
 	Icon,
-	RangeControl
 } from '@wordpress/components';
 import {
 	WpmozoBorder,
@@ -21,6 +20,7 @@ import {
 	WpmozoIconpicker,
 	WpmozoMediaUploader,
 	MozoStates,
+	WpmozoRangeSize,
 } from "../../../common/components";
 
 export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverState}) => {
@@ -254,11 +254,12 @@ export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverStat
 							/>
 						)}
 					/>
-					<RangeControl
-						label={__('Icon Font Size (px)', 'wpmozo-blocks-and-addons')}
-						value={attributes.iconFontSize}
-						onChange={(newValue) => setAttributes({iconFontSize: newValue})}
-						min={0} step={1} max={120}
+					<WpmozoRangeSize
+						props={ props }
+						label={ __( 'Icon Font Size', 'wpmozo-blocks-and-addons' ) }
+						rangeSizeKey="iconFontSize"
+						min={ 0 } max={ 120 } step={ 1 }
+						sliderOnlyLimits
 					/>
 					<WpmozoDimensions
 						DimensionKey='icon'

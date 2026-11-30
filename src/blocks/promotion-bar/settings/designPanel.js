@@ -10,7 +10,6 @@ import {
 	TextControl,
 	BaseControl,
 	ButtonGroup,
-	RangeControl,
 	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
@@ -22,7 +21,8 @@ import {
 	WpmozoTypography,
 	WpmozoDimensions,
 	WpmozoColorPicker,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index.js';
 
 import { headingLevelsList } from '../../../common/utils.js';
@@ -50,12 +50,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				value={ attributes.contentBoxAlign }
 			/>
 			{ ( [ 'layout2', 'layout3' ].includes( attributes.layout ) ) && ( <>
-				<RangeControl
-					label={ __( 'Content Box Width (in %)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.contentBoxWidth }
-					onChange={ ( newValue ) => setAttributes( { contentBoxWidth: newValue } ) }
-					min={ 1 } max={ 100 } step={ 1 } allowReset={ true }
-					__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Content Box Width', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="contentBoxWidth"
+					min={ 1 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 			</> ) }
 		</PanelBody>
@@ -75,19 +75,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					__nextHasNoMarginBottom={ true }
 				/>
 				{ ( attributes.imageEnableCustomSize ) && ( <>
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Image Minimum Width', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.imageMinWidth }
-						onChange={ ( newValue ) => setAttributes( { imageMinWidth: newValue } ) }
-						min={ 1 } max={ 1000 } step={ 1 } allowReset={ true }
-						__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+						rangeSizeKey="imageMinWidth"
+						min={ 1 } max={ 1000 } step={ 1 }
+						sliderOnlyLimits
 					/>
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Image Maximum Width', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.imageMaxWidth }
-						onChange={ ( newValue ) => setAttributes( { imageMaxWidth: newValue } ) }
-						min={ 1 } max={ 1000 } step={ 1 } allowReset={ true }
-						__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+						rangeSizeKey="imageMaxWidth"
+						min={ 1 } max={ 1000 } step={ 1 }
+						sliderOnlyLimits
 					/>
 				</> ) }
 				<WpmozoBorder props={ props }
@@ -241,12 +241,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						BorderKey="digits"
 						BorderTypes={ { border: true, radius: true } }
 					/>
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Digit Box Width', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.digitsBoxWidth }
-						onChange={ ( newValue ) => setAttributes( { digitsBoxWidth: newValue } ) }
-						min={ 90 } max={ 350 } step={ 1 } allowReset={ true }
-						__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+						rangeSizeKey="digitsBoxWidth"
+						min={ 90 } max={ 350 } step={ 1 }
+						sliderOnlyLimits
 					/>
 				</> }
 				{ 'text' === digitsType && <>

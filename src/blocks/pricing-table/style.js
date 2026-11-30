@@ -1,5 +1,7 @@
 import {convertInlineStyleStr} from '../../common/utils.js';
 const generateDynamicStyle = ( { attributes, isEdit } ) => {
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 	const {iconFontSize, separatorColor} = attributes,
 		toConvertStyles = [
@@ -38,7 +40,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 	attributes.buttonIconType === 'image'
 		? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button .wpmozo-bna-button-image img {
-			width: ${attributes.buttonFontSize ? `${attributes.buttonFontSize}px` : "20px"};
+			width: ${attributes.buttonFontSize ? size( attributes.buttonFontSize ) : "20px"};
 		}`
 		: ''
 	);
@@ -174,13 +176,13 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push( attributes.iconTextColor ? `.wpmozo-bna-button-icon{ color: ${attributes.iconTextColor}; }` : '' );
 	hovercss.push( attributes.iconTextHoverColor ? `.wpmozo-bna-button:hover .wpmozo-bna-button-icon${isEditor('.wpmozo-bna-button .wpmozo-bna-button-icon')}{ color: ${attributes.iconTextHoverColor};}`: '' );
 
-	normalcss.push( attributes.buttonFontSize ? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button{ font-size: ${attributes.buttonFontSize}px; }` : '' );
+	normalcss.push( attributes.buttonFontSize ? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button{ font-size: ${size( attributes.buttonFontSize )}; }` : '' );
 
-	normalcss.push( attributes.featuresIconFontSize ? `.wpmozo-bna-pricing-table-feature-icon{ font-size: ${attributes.featuresIconFontSize}px; }` : '' );
+	normalcss.push( attributes.featuresIconFontSize ? `.wpmozo-bna-pricing-table-feature-icon{ font-size: ${size( attributes.featuresIconFontSize )}; }` : '' );
 
-	normalcss.push( attributes.featuresSpacing ? `.wpmozo-bna-pricing-table-features-list{ padding: ${attributes.featuresSpacing}px 0; }` : '' );
+	normalcss.push( attributes.featuresSpacing ? `.wpmozo-bna-pricing-table-features-list{ padding: ${size( attributes.featuresSpacing )} 0; }` : '' );
 
-	normalcss.push( attributes.featuresMargin ? `.wpmozo-bna-pricing-table-features div{ margin: ${attributes.featuresMargin}px 0; }` : '' );
+	normalcss.push( attributes.featuresMargin ? `.wpmozo-bna-pricing-table-features div{ margin: ${size( attributes.featuresMargin )} 0; }` : '' );
 
 	const hasStyles = normalcss.some(Boolean) || hovercss.some(Boolean);
 	

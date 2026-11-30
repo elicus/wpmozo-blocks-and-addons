@@ -22,6 +22,9 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	    hovercss  = [],
 	    cssExtras = [];
 	const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
+	// Icon sizes and spacings: a saved number keeps px (same saved CSS);
+	// a "1.5em"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 
     normalcss.push(
@@ -85,7 +88,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		( attributes.titleOneColor || attributes.titleOneIconSpacing || convertedStyle.titleOne ) 
 		? `.wpmozo-bna-toggle-title-one, .wpmozo-bna-toggle-title-one > h5 {
 				${attributes.titleOneColor ? `color: ${attributes.titleOneColor};` : ''}
-                ${attributes.titleOneIconSpacing ? `gap: ${attributes.titleOneIconSpacing}px;` : ''}
+                ${attributes.titleOneIconSpacing ? `gap: ${ size( attributes.titleOneIconSpacing ) };` : ''}
 				${convertedStyle.titleOne || ''}
 				transition: all 300ms;
 			}`
@@ -104,7 +107,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		( attributes.titleTwoColor || attributes.titleTwoIconSpacing || convertedStyle.titleTwo ) 
 		? `.wpmozo-bna-toggle-title-two, .wpmozo-bna-toggle-title-two > h5 {
 				${attributes.titleTwoColor ? `color: ${attributes.titleTwoColor};` : ''}
-                ${attributes.titleTwoIconSpacing ? `gap: ${attributes.titleTwoIconSpacing}px;` : ''}
+                ${attributes.titleTwoIconSpacing ? `gap: ${ size( attributes.titleTwoIconSpacing ) };` : ''}
 				${convertedStyle.titleTwo || ''}
 				transition: all 300ms;
 			}`
@@ -122,7 +125,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	normalcss.push(
 		( attributes.titleOneIconSize || attributes.titleOneIconColor ) 
 		? `.wpmozo-bna-toggle-title-one .icon-wrapper i {
-				${attributes.titleOneIconSize ? `font-size: ${attributes.titleOneIconSize}px;` : ''} 
+				${attributes.titleOneIconSize ? `font-size: ${ size( attributes.titleOneIconSize ) };` : ''} 
                 ${attributes.titleOneIconColor ? `color: ${attributes.titleOneIconColor};` : ''}
 				transition: all 300ms;
 			}`
@@ -139,7 +142,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	normalcss.push(
 		( attributes.titleTwoIconSize || attributes.titleTwoIconColor ) 
 		? `.wpmozo-bna-toggle-title-two .icon-wrapper i {
-				${attributes.titleTwoIconSize ? `font-size: ${attributes.titleTwoIconSize}px;` : ''}
+				${attributes.titleTwoIconSize ? `font-size: ${ size( attributes.titleTwoIconSize ) };` : ''}
                 ${attributes.titleTwoIconColor ? `color: ${attributes.titleTwoIconColor};` : ''}
 				transition: all 300ms;
 			}`

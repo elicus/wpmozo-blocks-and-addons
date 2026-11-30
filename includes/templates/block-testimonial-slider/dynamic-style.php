@@ -13,6 +13,18 @@ if ( ! function_exists( 'testimonial_slider_generate_dynamic_style' ) ) {
 
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number (or '') keeps px (same CSS as before); a "2em"-style string from the unit control is used as it
+		// is, minus anything that could end the declaration or rule.
+		$is_unit_size = static function ( $value ) {
+			return is_string( $value ) && '' !== $value && ! is_numeric( $value );
+		};
+		$clean_size   = static function ( $value ) use ( $is_unit_size ) {
+			if ( ! $is_unit_size( $value ) ) {
+				return $value . 'px';
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
 		$styles = '';
@@ -76,7 +88,7 @@ if ( ! function_exists( 'testimonial_slider_generate_dynamic_style' ) ) {
 		// Star Rating.
 		if ( true === $attrs['showRating'] ) {
 			if ( ! empty( $attrs['starFontSize'] ) ) {
-				$styles .= "{$mainSelector} .wpmozo_testimonial_star{font-size: {$attrs['starFontSize']}px;}";
+				$styles .= "{$mainSelector} .wpmozo_testimonial_star{font-size: " . $clean_size( $attrs['starFontSize'] ) . ";}";
 			}
 			if ( ! empty( $attrs['starFilledColor'] ) ) {
 				$styles .= "{$mainSelector} .wpmozo_testimonial_filled_star, {$mainSelector} .wpmozo_testimonial_half_filled_star{";
@@ -91,14 +103,14 @@ if ( ! function_exists( 'testimonial_slider_generate_dynamic_style' ) ) {
 		// Opening quote.
 		if ( true === $attrs['showOpenQuoteIcon'] ) {
 			$styles .= "{$mainSelector} .wpmozo_testimonial_opening_quote_icon svg{";
-				$styles .= ( ! empty( $attrs['openQuoteIconSize'] ) ? "width: {$attrs['openQuoteIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['openQuoteIconSize'] ) ? 'width: ' . $clean_size( $attrs['openQuoteIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['openQuoteIconColor'] ) ? "fill: {$attrs['openQuoteIconColor']};" : '' );
 			$styles .= "}";
 		}
 		// Closing quote.
 		if ( true === $attrs['showCloseQuoteIcon'] ) {
 			$styles .= "{$mainSelector} .wpmozo_testimonial_closing_quote_icon svg{";
-				$styles .= ( ! empty( $attrs['closeQuoteIconSize'] ) ? "width: {$attrs['closeQuoteIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['closeQuoteIconSize'] ) ? 'width: ' . $clean_size( $attrs['closeQuoteIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['closeQuoteIconColor'] ) ? "fill: {$attrs['closeQuoteIconColor']};" : '' );
 			$styles .= "}";
 		}
@@ -119,16 +131,16 @@ if ( ! function_exists( 'testimonial_slider_generate_dynamic_style' ) ) {
 		// Slider arrows.
 		if ( true === $attrs['showArrows'] ) {
 			$styles .= "{$mainSelector} .swiper-button-next, {$mainSelector} .swiper-button-prev{";
-				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? "font-size: {$attrs['arrowIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['arrowIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['arrowBackground'] ) ? "background-color: {$attrs['arrowBackground']};" : '' );
 				$styles .= ( ! empty( $attrs['arrowColor'] ) ? "color: {$attrs['arrowColor']};" : '' );
 				// $styles .= ( ! empty( $attrs['arrowborderColor'] ) ? "border-color: {$attrs['arrowborderColor']} !important;" : '' );
 				$styles .= $block_helpers::get_border_style( 'arrow', $attrs );
 				$styles .= $block_helpers::get_padding_style( 'arrow', $attrs );
 			$styles .= "}
-				.wpmozo_swiper_wrapper .swiper-button-next:after,
-				.wpmozo_swiper_wrapper .swiper-button-prev:after{
-						font-size: {$attrs['arrowIconSize']}px;
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-next:after,
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-prev:after{
+						font-size: " . ( $is_unit_size( $attrs['arrowIconSize'] ) ? '1em' : $clean_size( $attrs['arrowIconSize'] ) ) . ";
 				}
 			";
 			if ( true === $attrs['showArrowOnHover'] ) {

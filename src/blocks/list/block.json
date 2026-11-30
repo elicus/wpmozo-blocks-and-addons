@@ -31,16 +31,19 @@
         "iconColor": { "type": "string" },
         "iconHoverColor": { "type": "string" },
 
-        "imageWidth": { "type": "number", "default": 40 },
+        "imageWidth": { "type": [ "string", "number" ], "default": 40 },
+        "imageWidthUnit": { "type": "string", "default": "px" },
 
-        "dividerSize": { "type": "number", "default": 0 },
+        "dividerSize": { "type": [ "string", "number" ], "default": 0 },
+        "dividerSizeUnit": { "type": "string", "default": "px" },
         "dividerStyle": { "type": "string", "default": "solid" },
         "dividerColor": { "type": "string", "default": "#d3d3d3" },
         "dividerHoverColor": { "type": "string" },
         "dividermargin": { "type": "object" },
         "lastDivider": { "type": "boolean", "default": true },
 
-        "indentation": { "type": "number" },
+        "indentation": { "type": [ "string", "number" ] },
+        "indentationUnit": { "type": "string", "default": "px" },
 
         "linkColor": { "type": "string", "default": "#000000" },
         "linkHoverColor": { "type": "string" },

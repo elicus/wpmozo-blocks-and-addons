@@ -17,6 +17,9 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		'container',
 	];
 	let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes );
+	// Sizes: a "2em"-style string from the unit control is used as it is; a number (or numeric string) keeps px.
+	const isUnit = ( value ) => 'string' === typeof value && '' !== value && isNaN( value );
+	const size = ( value ) => ( isUnit( value ) ? value : `${ value }px` );
 
 	let normalcss = [],
 	hovercss = [],
@@ -103,7 +106,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 
 	if ( attributes.showRating ) {
 		
-		normalcss.push(attributes.starFontSize ? `.wpmozo_testimonial_star{ font-size: ${attributes.starFontSize}px; }` : '');
+		normalcss.push(attributes.starFontSize ? `.wpmozo_testimonial_star{ font-size: ${size( attributes.starFontSize )}; }` : '');
 		
 		normalcss.push(attributes.starFilledColor ? `.wpmozo_testimonial_filled_star, .wpmozo_testimonial_half_filled_star{ color: ${attributes.starFilledColor}; }` : '');
 		
@@ -116,7 +119,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		normalcss.push(
 			( attributes.openQuoteIconSize || attributes.openQuoteIconColor ) 
 			? `.wpmozo_testimonial_opening_quote_icon svg{
-					${attributes.openQuoteIconSize ? `width: ${attributes.openQuoteIconSize}px;` : ''}
+					${attributes.openQuoteIconSize ? `width: ${size( attributes.openQuoteIconSize )};` : ''}
 					${attributes.openQuoteIconColor ? `fill: ${attributes.openQuoteIconColor};` : ''}
 				}`
 			: ''
@@ -127,7 +130,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		normalcss.push(
 			( attributes.closeQuoteIconSize || attributes.closeQuoteIconColor ) 
 			? `.wpmozo_testimonial_closing_quote_icon svg{
-					${attributes.closeQuoteIconSize ? `width: ${attributes.closeQuoteIconSize}px;` : ''}
+					${attributes.closeQuoteIconSize ? `width: ${size( attributes.closeQuoteIconSize )};` : ''}
 					${attributes.closeQuoteIconColor ? `fill: ${attributes.closeQuoteIconColor};` : ''}
 				}`
 			: ''
@@ -160,7 +163,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		
 		normalcss.push(attributes.arrowIconSize ? `.wpmozo_swiper_wrapper .swiper-button-next:before,
 		.wpmozo_swiper_wrapper .swiper-button-prev:before{
-			${attributes.arrowIconSize ? `font-size: ${attributes.arrowIconSize}px;` : ''}
+			${attributes.arrowIconSize ? `font-size: ${size( attributes.arrowIconSize )};` : ''}
 		}` : '');
 		if ( attributes.showArrowOnHover ) {
 			normalcss.push(

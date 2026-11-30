@@ -15,7 +15,8 @@ import {
 	WpmozoDimensions,
 	WpmozoColorPicker,
 	WpmozoTypography,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 
 
@@ -67,13 +68,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Item Text', 'wpmozo-blocks-and-addons' ) } className="wpmozo-text-styling-panel wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={()=> handleToggle('panel2')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Indentation', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.indentation }
-				onChange={ ( newValue ) => setAttributes( { indentation: newValue } ) }
-				min={ 0 }
-				step={ 1 }
-				max={ 100 }
+				rangeSizeKey="indentation"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<BaseControl className="wpmozo-button-tabs-wrap">
 				<ButtonGroup>
@@ -197,23 +197,21 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Image', 'wpmozo-blocks-and-addons' ) } opened={openPanel === 'panel4'} onToggle={()=> handleToggle('panel4')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Thumbnail Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.imageWidth }
-				onChange={ ( newValue ) => setAttributes( { imageWidth: newValue } ) }
-				min={ 0 }
-				step={ 1 }
-				max={ 100 }
+				rangeSizeKey="imageWidth"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Divider', 'wpmozo-blocks-and-addons' ) } opened={openPanel === 'panel5'} onToggle={()=> handleToggle('panel5')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Divider Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.dividerSize }
-				onChange={ ( newValue ) => setAttributes( { dividerSize: newValue } ) }
-				min={ 0 }
-				step={ 1 }
-				max={ 100 }
+				rangeSizeKey="dividerSize"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<SelectControl
 				label={ __( 'Divider Style', 'wpmozo-blocks-and-addons' ) }

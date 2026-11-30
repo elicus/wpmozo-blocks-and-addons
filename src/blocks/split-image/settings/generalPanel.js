@@ -46,13 +46,12 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 				step={1}
 				max={20}
 			/>
-			<RangeControl
-				label={__('Gap (px)', 'wpmozo-blocks-and-addons')}
-				value={attributes.gap}
-				onChange={(newValue) => setAttributes({gap: newValue})}
-				min={0}
-				step={1}
-				max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Gap', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="gap"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Link', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" initialOpen={false}>

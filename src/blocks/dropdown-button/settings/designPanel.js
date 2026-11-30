@@ -6,7 +6,6 @@ import {
 } from '@wordpress/block-editor';
 import {
 	PanelBody,
-	RangeControl,
 	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
@@ -19,6 +18,7 @@ import {
 	WpmozoColorPicker,
 	WpmozoAlignment,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index.js';
 
 export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverState } ) => {
@@ -140,11 +140,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		</PanelBody>
 		{/* Dropdown Menu. */}
 		<PanelBody title={ __( 'Dropdown Menu', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={() => handleToggle('panel2')}>
-			<RangeControl
-				label={ __( 'Dropdown Min Width (in px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.submenuMinwidth }
-				onChange={ ( newValue ) => setAttributes( { submenuMinwidth: newValue } ) }
-				min={10} step={1} max={1000} allowReset={true}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Dropdown Min Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="submenuMinwidth"
+				min={ 10 } max={ 1000 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoDimensions props={ props }
 				label={ __( 'Dropdown Dimensions', 'wpmozo-blocks-and-addons' ) }

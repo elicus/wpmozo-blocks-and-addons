@@ -6,7 +6,6 @@ import {
 import {
     PanelBody,
     SelectControl,
-    RangeControl,
     BaseControl,
     ButtonGroup,
     Button,
@@ -20,7 +19,8 @@ import {
     WpmozoTypography,
     WpmozoColorPicker,
     WpmozoAlignment,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 import { useState } from "@wordpress/element";
 
@@ -36,11 +36,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 
 	return ( <>
 		<PanelBody title={ __( 'Separator Styling', 'wpmozo-blocks-and-addons' ) } opened={openPanel === 'panel1'} onToggle={()=> handleToggle('panel1')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Separator Thickness', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.separatorThickness }
-				onChange={ ( newValue ) => setAttributes( { separatorThickness: newValue } ) }
-				min={ 0 } step={ 1 } max={ 100 }
+				rangeSizeKey="separatorThickness"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			{ 'line' === attributes.separatorType && 'solid' === attributes.lineStyle &&
 				<ColorGradientControl
@@ -95,11 +96,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					<ToggleGroupControlOption value="center" aria-label="Center" label={<Dashicon icon="marker" />} showTooltip={ true } />
 					<ToggleGroupControlOption value="right" aria-label="Right" label={<Dashicon icon="arrow-right-alt2" />} showTooltip={ true } />
 				</ToggleGroupControl>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.imageWidth }
-					onChange={ ( newValue ) => setAttributes( { imageWidth: newValue } ) }
-					min={ 0 } step={ 1 } max={ 100 }
+					rangeSizeKey="imageWidth"
+					min={ 0 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 			</PanelBody>
 		}
@@ -128,11 +130,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					onChange={ ( newValue ) => setAttributes( { enableIconFontSize: newValue } ) }
 				/>
 				{ true === attributes.enableIconFontSize && 
-					<RangeControl
+					<WpmozoRangeSize
+						props={ props }
 						label={ __( 'Icon Font Size', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.iconFontSize }
-						onChange={ ( newValue ) => setAttributes( { iconFontSize: newValue } ) }
-						min={ 0 } step={ 1 } max={ 120 }
+						rangeSizeKey="iconFontSize"
+						min={ 0 } max={ 120 } step={ 1 }
+						sliderOnlyLimits
 					/>
 				}
 				<ToggleControl

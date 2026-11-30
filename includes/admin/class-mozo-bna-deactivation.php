@@ -118,14 +118,36 @@ if ( ! class_exists( 'Mozo_Bna_Deactivation' ) ) {
 		 * Register the hidden options page.
 		 */
 		public static function register_page() {
-			add_submenu_page(
+			$hook = add_submenu_page(
 				'', // Hidden from the menu.
-				esc_html__( 'Before you deactivate', 'wpmozo-blocks-and-addons' ),
+				esc_html( self::page_title() ),
 				esc_html__( 'WPMozo deactivation', 'wpmozo-blocks-and-addons' ),
 				self::deactivate_cap(),
 				self::PAGE_SLUG,
 				array( __CLASS__, 'render_page' )
 			);
+
+			if ( $hook ) {
+				add_action( 'load-' . $hook, array( __CLASS__, 'set_admin_title' ) );
+			}
+		}
+
+		/**
+		 * Page title, used for the browser tab.
+		 *
+		 * @return string
+		 */
+		private static function page_title() {
+			return __( 'Before you deactivate WPMozo Blocks and Addons', 'wpmozo-blocks-and-addons' );
+		}
+
+		/**
+		 * Set the admin page title. A page with an empty parent is not found by
+		 * get_admin_page_title(), which only searches top-level menus in that
+		 * case, so the browser tab would otherwise show no page title.
+		 */
+		public static function set_admin_title() {
+			$GLOBALS['title'] = self::page_title(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		}
 
 		/**

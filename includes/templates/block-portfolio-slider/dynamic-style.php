@@ -22,6 +22,18 @@ if ( ! function_exists( 'portfolio_slider_generate_dynamic_style' ) ) {
 
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number (or '') keeps its old unit (same CSS as before); a "2em"-style string from the unit control is
+		// used as it is, minus anything that could end the declaration or rule.
+		$is_unit_size = static function ( $value ) {
+			return is_string( $value ) && '' !== $value && ! is_numeric( $value );
+		};
+		$clean_size   = static function ( $value, $unit = 'px' ) use ( $is_unit_size ) {
+			if ( ! $is_unit_size( $value ) ) {
+				return $value . $unit;
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
 		$styles = '';
@@ -32,10 +44,10 @@ if ( ! function_exists( 'portfolio_slider_generate_dynamic_style' ) ) {
 				$styles .= "text-align: {$attrs['globalTextAlign']};";
 			}
 			if ( ! empty( $attrs['containerWidth'] ) ) {
-				$styles .= "width: {$attrs['containerWidth']}%;";
+				$styles .= 'width: ' . $clean_size( $attrs['containerWidth'], '%' ) . ';';
 			}
 			if ( ! empty( $attrs['containerMaxWidth'] ) ) {
-				$styles .= "max-width: {$attrs['containerMaxWidth']}px;";
+				$styles .= 'max-width: ' . $clean_size( $attrs['containerMaxWidth'] ) . ';';
 			}
 			if ( ! empty( $attrs['containerWidth'] ) || ! empty( $attrs['containerMaxWidth'] ) ) {
 				$styles .= "margin-left: auto; margin-right: auto;";
@@ -45,15 +57,15 @@ if ( ! function_exists( 'portfolio_slider_generate_dynamic_style' ) ) {
 		// Featured Image.
 		if ( isset( $attrs['showFeaturedImage'] ) && true === $attrs['showFeaturedImage'] ) {
 			$styles .= "{$mainSelector} .wpmozo_portfolio_layout.layout1 .wpmozo_portfolio_slider_image_wrap{";
-				$styles .= ( ! empty( $attrs['featuredImageWidth'] ) ? "width: {$attrs['featuredImageWidth']}px !important; max-width: 100%;" : '' );
-				$styles .= ( ! empty( $attrs['featuredImageHeight'] ) ? "height: {$attrs['featuredImageHeight']}px !important;" : '' );
+				$styles .= ( ! empty( $attrs['featuredImageWidth'] ) ? 'width: ' . $clean_size( $attrs['featuredImageWidth'] ) . ' !important; max-width: 100%;' : '' );
+				$styles .= ( ! empty( $attrs['featuredImageHeight'] ) ? 'height: ' . $clean_size( $attrs['featuredImageHeight'] ) . ' !important;' : '' );
 				$styles .= $block_helpers::get_border_style( 'featuredImage', $attrs );
 				$styles .= $block_helpers::get_padding_style( 'featuredImage', $attrs );
 				$styles .= $block_helpers::get_margin_style( 'featuredImage', $attrs );
 			$styles .= "}";
 			$styles .= "{$mainSelector} .wpmozo_portfolio_layout.layout1 .wpmozo_portfolio_slider_image_wrap img{";
-				$styles .= ( ! empty( $attrs['featuredImageWidth'] ) ? "width: {$attrs['featuredImageWidth']}px !important; max-width: 100%;" : '' );
-				$styles .= ( ! empty( $attrs['featuredImageHeight'] ) ? "height: {$attrs['featuredImageHeight']}px !important;" : '' );
+				$styles .= ( ! empty( $attrs['featuredImageWidth'] ) ? 'width: ' . $clean_size( $attrs['featuredImageWidth'] ) . ' !important; max-width: 100%;' : '' );
+				$styles .= ( ! empty( $attrs['featuredImageHeight'] ) ? 'height: ' . $clean_size( $attrs['featuredImageHeight'] ) . ' !important;' : '' );
 				$styles .= ( ! empty( $attrs['featuredImageObjectFit'] ) ? "object-fit: {$attrs['featuredImageObjectFit']} !important;" : '' );
 			$styles .= "}";
 			$styles .= "{$mainSelector} .wpmozo_portfolio_layout.layout2 .wpmozo_portfolio_slider_image_wrap img{";
@@ -207,14 +219,20 @@ if ( ! function_exists( 'portfolio_slider_generate_dynamic_style' ) ) {
 		if ( isset( $attrs['showArrows'] ) && true === $attrs['showArrows'] ) {
 			$arrow_bg_size   = $attrs['arrowBgSize'] ?? 36;
 			$arrow_icon_size = $attrs['arrowIconSize'] ?? 24;
-			$final_bg_size   = max( $arrow_bg_size, $arrow_icon_size );
+			// Numbers keep the old max() px; a unit string on either side uses CSS max() ('' counts as 0, as before).
+			// A unit icon size is set once on the button; the icon and the box use 1em of it, so an em value does not compound.
+			if ( $is_unit_size( $arrow_bg_size ) || $is_unit_size( $arrow_icon_size ) ) {
+				$final_bg_css = 'max(' . ( '' === $arrow_bg_size ? '0px' : $clean_size( $arrow_bg_size ) ) . ', ' . ( '' === $arrow_icon_size ? '0px' : ( $is_unit_size( $arrow_icon_size ) ? '1em' : $clean_size( $arrow_icon_size ) ) ) . ')';
+			} else {
+				$final_bg_css = max( $arrow_bg_size, $arrow_icon_size ) . 'px';
+			}
 			$enable_bg       = $attrs['arrowEnableBg'] ?? true;
 
 			$styles .= "{$mainSelector} .swiper-button-next, {$mainSelector} .swiper-button-prev{";
-				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? "font-size: {$attrs['arrowIconSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['arrowIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['arrowIconSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['arrowColor'] ) ? "color: {$attrs['arrowColor']};" : '' );
 				if ( $enable_bg ) {
-					$styles .= "width: {$final_bg_size}px; height: {$final_bg_size}px;";
+					$styles .= "width: {$final_bg_css}; height: {$final_bg_css};";
 					if ( ! empty( $attrs['arrowBackground'] ) ) {
 						$styles .= "background-color: {$attrs['arrowBackground']};";
 					}
@@ -222,9 +240,9 @@ if ( ! function_exists( 'portfolio_slider_generate_dynamic_style' ) ) {
 					$styles .= $block_helpers::get_padding_style( 'arrow', $attrs );
 				}
 			$styles .= "}
-				.wpmozo_swiper_wrapper .swiper-button-next:after,
-				.wpmozo_swiper_wrapper .swiper-button-prev:after{
-						font-size: {$arrow_icon_size}px;
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-next:after,
+				{$mainSelector} .wpmozo_swiper_wrapper .swiper-button-prev:after{
+						font-size: " . ( $is_unit_size( $arrow_icon_size ) ? '1em' : $clean_size( $arrow_icon_size ) ) . ";
 				}
 			";
 			if ( true === $attrs['showArrowOnHover'] ) {

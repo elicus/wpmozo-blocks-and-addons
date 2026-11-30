@@ -1,7 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import {
 	PanelBody,
-	RangeControl,
 } from "@wordpress/components";
 import { useState } from "@wordpress/element";
 import {
@@ -9,6 +8,7 @@ import {
 	WpmozoColorPicker,
 	WpmozoTypography,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 
 
@@ -117,21 +117,23 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Logo', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={()=> handleToggle('panel3')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Logo Width', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.logoWidth }
-				onChange={ ( newValue ) => setAttributes( { logoWidth: newValue } ) }
+				rangeSizeKey="logoWidth"
 				min={ 100 }
 				step={ 1 }
 				max={ 500 }
+				sliderOnlyLimits
 			/>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Logo Height', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.logoHeight }
-				onChange={ ( newValue ) => setAttributes( { logoHeight: newValue } ) }
+				rangeSizeKey="logoHeight"
 				min={ 100 }
 				step={ 1 }
 				max={ 500 }
+				sliderOnlyLimits
 			/>
 		</PanelBody>
 	</> );

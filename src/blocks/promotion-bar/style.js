@@ -2,6 +2,9 @@
 import { convertInlineStyleStr } from '../../common/utils.js';
 
 const generateDynamicStyle = ( { attributes, isEdit } ) => {
+	// Sizes: a number keeps its old unit (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+	const percent = ( value ) => ( 'string' === typeof value ? value : `${ value }%` );
 	const toConvertStyles = [
 		'image',
 		'title',
@@ -37,7 +40,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	// Content box width.
 	if ( attributes.layout && 'layout1' !== attributes.layout && attributes.contentBoxWidth ) {
 		normalcss.push(`.wpmozo-promotion-bar-wrap.layout2 .wpmozo-promotion-bar-content, .wpmozo-promotion-bar-wrap.layout3 .wpmozo-promotion-bar-content{
-			width: ${attributes.contentBoxWidth}%;
+			width: ${percent( attributes.contentBoxWidth )};
 		}`);
 	}
 
@@ -66,8 +69,8 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 		( attributes.imageEnableCustomSize || attributes.imageMinWidth || attributes.imageMaxWidth || convertedStyle.image )
 		? `.wpmozo-image-wrap .wpmozo-promotion-bar-image{
-				${ ( attributes.imageEnableCustomSize && attributes.imageMinWidth ) ? `min-width: ${attributes.imageMinWidth}px;` : '' }
-				${ ( attributes.imageEnableCustomSize && attributes.imageMaxWidth ) ? `max-width: ${attributes.imageMaxWidth}px;` : '' }
+				${ ( attributes.imageEnableCustomSize && attributes.imageMinWidth ) ? `min-width: ${size( attributes.imageMinWidth )};` : '' }
+				${ ( attributes.imageEnableCustomSize && attributes.imageMaxWidth ) ? `max-width: ${size( attributes.imageMaxWidth )};` : '' }
 				${convertedStyle.image || ''}
 		  }`
 		: ''
@@ -114,7 +117,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		( attributes.digitsColor || attributes.digitsBoxWidth || attributes.digitsBackgroundColor || convertedStyle.digits )
 		? `.wpmozo-pb-timer-box .wpmozo-pb-number{
 				${attributes.digitsColor ? `color: ${attributes.digitsColor};` : ''}
-				${attributes.digitsBoxWidth ? `min-width: ${attributes.digitsBoxWidth}px;` : ''}
+				${attributes.digitsBoxWidth ? `min-width: ${size( attributes.digitsBoxWidth )};` : ''}
 				${attributes.digitsBackgroundColor ? `background-color: ${attributes.digitsBackgroundColor};` : ''}
 				${convertedStyle.digits || ''}
 			}`

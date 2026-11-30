@@ -44,8 +44,10 @@ function initMasonryGallery($galleryContainer) {
 		});
 
 	// Remove previous magnificPopup to avoid duplicates
+	// Magnific has no destroy method, so unbind its delegated click handler and drop its data;
+	// otherwise the lightbox keeps opening after it is turned off in the editor.
 	if ($this.data('magnificPopup')) {
-		$this.magnificPopup('destroy');
+		$this.off('click.magnificPopup').removeData('magnificPopup');
 	}
 
 	if (

@@ -29,6 +29,11 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 				max={ 10 }
 			/>
 			<ToggleControl
+				label={ __( 'Show Title', 'wpmozo-blocks-and-addons' ) }
+				checked={ attributes.showTitle }
+				onChange={ ( newValue ) => setAttributes( { showTitle: newValue } ) }
+			/>
+			<ToggleControl
 				label={ __( 'Show Caption', 'wpmozo-blocks-and-addons' ) }
 				checked={ attributes.showCaption }
 				onChange={ ( newValue ) => setAttributes( { showCaption: newValue } ) }

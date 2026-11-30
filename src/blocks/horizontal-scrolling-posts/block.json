@@ -72,7 +72,8 @@
 		"excerptTextLetterCase": { "type": "string" },
 		"excerptTextLineHeight": { "type": "string" },
 
-		"postItemWidth": {"type": "number","default": 300},
+		"postItemWidth": {"type": ["string","number"],"default": 300},
+		"postItemWidthUnit": {"type": "string","default": "px"},
 		"postItemColor": {"type": "string"},
 		"postItemborder": { "type": "object" },
 		"postItemborderRadius": { "type": "string" },
@@ -108,13 +109,15 @@
 		"catpadding": { "type": "object" },
 
 		"enableCustomHeight": {"type": "boolean","default": false},
-		"imageHeight": {"type": "number","default": 200},
+		"imageHeight": {"type": ["string","number"],"default": 200},
+		"imageHeightUnit": {"type": "string","default": "px"},
 		"postImageborder": { "type": "object" },
 		"postImageborderRadius": { "type": "string" },
 		"postImagemargin": { "type": "object"},
 		"postImagepadding": { "type": "object" },
 
-		"metaIconFontSize": {"type": "number","default": 16},
+		"metaIconFontSize": {"type": ["string","number"],"default": 16},
+		"metaIconFontSizeUnit": {"type": "string","default": "px"},
 		"metaIconColor": {"type": "string"},
 
 		"metaTextColor": {"type": "string"},
@@ -139,7 +142,8 @@
 
 		"buttonAlignment": {"type":"string","default": "left"},
 		"customButton": {"type": "boolean","default": false},
-		"buttonTextSize": {"type": "number"},
+		"buttonTextSize": {"type": ["string","number"]},
+		"buttonTextSizeUnit": {"type": "string","default": "px"},
 		"buttonTextColor": {"type": "string"},
 		"buttonTextBackground": {"type": "string"},
 		"buttonborder": { "type": "object" },

@@ -39,9 +39,22 @@ if ( ! function_exists( 'masonry_gallery_render_callback' ) ) {
 					$url     = esc_url( $image['attributes']['url'] );
 					$alt     = isset( $image['attributes']['alt'] ) ? esc_attr( $image['attributes']['alt'] ) : '';
 					$caption = isset( $image['attributes']['caption'] ) ? wp_kses_post( $image['attributes']['caption'] ) : '';
+					$title   = '';
+					if ( ! empty( $attributes['showTitle'] ) ) {
+						$image_id = isset( $image['attributes']['id'] ) ? absint( $image['attributes']['id'] ) : 0;
+						$title    = $image_id ? get_the_title( $image_id ) : '';
+						if ( '' === $title && ! empty( $image['attributes']['title'] ) ) {
+							$title = $image['attributes']['title'];
+						}
+						$title = esc_html( wp_strip_all_tags( $title ) );
+					}
+
+					// Items are links only when the lightbox is enabled; otherwise a plain container.
+					$item_open  = ! empty( $attributes['showLightbox'] ) ? '<a class="wpmozo_masonry_gallery_item" href="' . $url . '">' : '<div class="wpmozo_masonry_gallery_item">';
+					$item_close = ! empty( $attributes['showLightbox'] ) ? '</a>' : '</div>';
 
 					$gallery_images .= '
-					<a class="wpmozo_masonry_gallery_item" href="' . $url . '">
+					' . $item_open . '
 						<div class="wpmozo_masonry_gallery_image_wrapper">
 							<img src="' . $url . '" alt="' . $alt . '">
 							' . ( ! empty( $attributes['enableOverlay'] ) && true === $attributes['enableOverlay']
@@ -51,13 +64,14 @@ if ( ! function_exists( 'masonry_gallery_render_callback' ) ) {
 								: ''
 							) . '
 						</div>
-						' . ( ! empty( $caption )
+						' . ( ! empty( $title ) || ! empty( $caption )
 							? '<div class="wpmozo_masonry_gallery_title_caption_wrapper">
-									<figcaption class="wp-element-caption">' . $caption . '</figcaption>
+									' . ( ! empty( $title ) ? '<div class="wpmozo_masonry_gallery_title">' . $title . '</div>' : '' ) . '
+									' . ( ! empty( $caption ) ? '<figcaption class="wp-element-caption">' . $caption . '</figcaption>' : '' ) . '
 								</div>'
 							: ''
 						) . '
-					</a>';
+					' . $item_close;
 				}
 			}
 

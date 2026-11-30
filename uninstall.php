@@ -4,7 +4,8 @@
  * deactivation.
  *
  * Always clears the cached rewrite rules on every site of a network, so the
- * plugin's post type URLs are not kept.
+ * plugin's post type URLs are not kept, and always deletes the review
+ * notice's options (`wpmozo_bna_activated_at`, `wpmozo_bna_feedback_notice`).
  *
  * Only when the user chose "Remove settings" in Deactivate options (site
  * option `wpmozo_bna_delete_data_on_uninstall` = 'yes', default 'no'), it

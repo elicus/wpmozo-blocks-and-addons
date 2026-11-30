@@ -16,6 +16,9 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 
 	const rateIcon = ( attributes.rateIcon ) ?? 'default';
 
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+
 	let normalcss = [],
 	hovercss = [],
 	cssExtras = [];
@@ -80,17 +83,17 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		: ''
 	);
 
-	normalcss.push(attributes.starSpacing ? `.wpmozo_star_rating_star:not(:last-child){ margin-right:${attributes.starSpacing}px; }` : '');
+	normalcss.push(attributes.starSpacing ? `.wpmozo_star_rating_star:not(:last-child){ margin-right:${size( attributes.starSpacing )}; }` : '');
 	
 	// if svg icon.
 	if ( 'default' !== rateIcon ) {
-		normalcss.push(attributes.starFontSize ? `.wpmozo_star_rating_star svg{ width: ${attributes.starFontSize}px;}` : '');
+		normalcss.push(attributes.starFontSize ? `.wpmozo_star_rating_star svg{ width: ${size( attributes.starFontSize )};}` : '');
 
 		normalcss.push(attributes.rateIconFilledColor ? `.wpmozo_star_rating_filled svg, .wpmozo_star_rating_half_filled svg{ fill:${attributes.rateIconFilledColor}; }` : '');
 
 		normalcss.push(attributes.rateIconEmptyColor ? `.wpmozo_star_rating_empty svg{ fill: ${attributes.rateIconEmptyColor};}` : '' );
 	} else {
-		normalcss.push(attributes.starFontSize ? `.wpmozo_star_rating_star{ font-size: ${attributes.starFontSize}px;}` : '' );
+		normalcss.push(attributes.starFontSize ? `.wpmozo_star_rating_star{ font-size: ${size( attributes.starFontSize )};}` : '' );
 		
 		normalcss.push(attributes.rateIconFilledColor ? `.wpmozo_star_rating_filled_star, .wpmozo_star_rating_half_filled_star{ color: ${attributes.rateIconFilledColor}; }` : '' );
 

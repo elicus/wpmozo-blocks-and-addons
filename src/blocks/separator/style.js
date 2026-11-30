@@ -9,6 +9,12 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
     ];
     let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes );
 
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	// An empty string falls back to the old output too.
+	const isUnitStr = ( value ) => 'string' === typeof value && '' !== value;
+	const size = ( value ) => ( isUnitStr( value ) ? value : `${ value }px` );
+	// Hexagon wrapper width: icon size + icon size / 1.15.
+	const hexWidth = ( value ) => ( isUnitStr( value ) ? `calc(${ value } + ${ value } / 1.15)` : `calc(${ value }px + ${ value / 1.15 }px)` );
 	let normalcss = [],
 	hovercss = [],
 	cssExtras = [];
@@ -33,7 +39,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(
 			( attributes.separatorThickness || attributes.lineStyle ) 
 			? `.wpmozo-bna-line {
-					${attributes.separatorThickness ? `border-top-width: ${attributes.separatorThickness}px;` : ''}
+					${attributes.separatorThickness ? `border-top-width: ${size( attributes.separatorThickness )};` : ''}
 					${attributes.lineStyle ? `border-top-style: ${attributes.lineStyle};` : ''}
 				}`
 			: ''
@@ -43,7 +49,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 			normalcss.push(
 				( attributes.separatorThickness || attributes.separatorGradient || attributes.lineStyle ) 
 				? `.wpmozo-bna-line {
-						${attributes.separatorThickness ? `border-top-width: ${attributes.separatorThickness}px;` : ''}
+						${attributes.separatorThickness ? `border-top-width: ${size( attributes.separatorThickness )};` : ''}
 						${attributes.lineStyle ? `border-top-style: ${attributes.lineStyle};` : ''}
 						${attributes.separatorGradient ? `border-image-slice: 1; border-image-source: ${attributes.separatorGradient};` : ''}
 					}`
@@ -92,7 +98,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 						}`);
 					}
 
-					normalcss.push(attributes.iconFontSize ? `.wpmozo-bna-icon-wrapper { width: calc(${attributes.iconFontSize}px + ${attributes.iconFontSize / 1.15}px); } .wpmozo-bna-icon-wrapper i { font-size: ${attributes.iconFontSize}px; }` : '' );
+					normalcss.push(attributes.iconFontSize ? `.wpmozo-bna-icon-wrapper { width: ${hexWidth( attributes.iconFontSize )}; } .wpmozo-bna-icon-wrapper i { font-size: ${size( attributes.iconFontSize )}; }` : '' );
 					
 					normalcss.push(attributes.shapeBackground ? `.wpmozo-bna-icon-wrapper .hexagon, .wpmozo-bna-icon-wrapper .hexagon:before, .wpmozo-bna-icon-wrapper .hexagon:after { background-color: ${attributes.shapeBackground}; }` : '');
 				} else {
@@ -101,7 +107,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 							( attributes.shapeBorderColor || attributes.iconFontSize ) 
 							? `.wpmozo-bna-icon-wrapper i {
 									${attributes.shapeBorderColor ? `border: 2px solid ${attributes.shapeBorderColor};` : ''}
-									${attributes.iconFontSize ? `font-size: ${attributes.iconFontSize}px;` : ''}
+									${attributes.iconFontSize ? `font-size: ${size( attributes.iconFontSize )};` : ''}
 								}`
 							: ''
 						);
@@ -110,14 +116,14 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 					normalcss.push(
 						( attributes.iconFontSize || attributes.shapeBackground ) 
 						? `.wpmozo-bna-icon-wrapper i {
-								${attributes.iconFontSize ? `font-size: ${attributes.iconFontSize}px;` : ''}
+								${attributes.iconFontSize ? `font-size: ${size( attributes.iconFontSize )};` : ''}
 								${attributes.shapeBackground ? `background-color: ${attributes.shapeBackground};` : ''}
 							}`
 						: ''
 					);
 				}
 			} else if ( true === attributes.enableIconFontSize && true !== attributes.styleIcon ) {
-				normalcss.push(attributes.iconFontSize ? `.wpmozo-bna-icon-wrapper i { font-size: ${attributes.iconFontSize}px; }` : '' );
+				normalcss.push(attributes.iconFontSize ? `.wpmozo-bna-icon-wrapper i { font-size: ${size( attributes.iconFontSize )}; }` : '' );
 			} else if ( true !== attributes.enableIconFontSize && true === attributes.styleIcon ) {
 				if ( 'hexagon' === attributes.iconShape ) {
 					if ( true === attributes.enableShapeBorder ) {
@@ -182,7 +188,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 
 		if ( 'imageSeparator' === attributes.lineUseWith ) {
 			normalcss.push(attributes.imageWidth ? `.wpmozo-bna-separator-image {
-				width: ${attributes.imageWidth}px;
+				width: ${size( attributes.imageWidth )};
 			}` : '' );
 		}
 	}
@@ -191,7 +197,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(
 			( attributes.separatorThickness || attributes.separatorColor ) 
 			? `.wpmozo-bna-shadow { 
-					${attributes.separatorThickness ? `height: ${attributes.separatorThickness}px;` : ''} 
+					${attributes.separatorThickness ? `height: ${size( attributes.separatorThickness )};` : ''} 
 					${attributes.separatorColor ? `background: radial-gradient(ellipse at 50% -50%, ${attributes.separatorColor} 0%, rgba(0, 0, 0, 0) 75%), repeat scroll;` : ''} 
 				}`
 			: ''

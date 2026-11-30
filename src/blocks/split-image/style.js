@@ -1,6 +1,8 @@
 import { convertInlineStyleStr } from '../../common/utils.js';
 
 const generateDynamicStyle = ( { attributes } ) => {
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 	const toConvertStyles = [
 		'image','imageContainer'
 	];
@@ -17,7 +19,7 @@ const generateDynamicStyle = ( { attributes } ) => {
 		alignment = '';
 	}
 
-	let styles = `#block-${attributes.ID} { ${alignment || ''}.wpmozo_split_image_portion { ${attributes.splitImg ? `background-image: url(${attributes.splitImg});` : ''}${convertedStyle.image || ''} } .wpmozo_split_image_wrapper { aspect-ratio: 1/1; ${attributes.gap ? `gap: ${attributes.gap}px;` : ''} ${convertedStyle.imageContainer || ''} }`;
+	let styles = `#block-${attributes.ID} { ${alignment || ''}.wpmozo_split_image_portion { ${attributes.splitImg ? `background-image: url(${attributes.splitImg});` : ''}${convertedStyle.image || ''} } .wpmozo_split_image_wrapper { aspect-ratio: 1/1; ${attributes.gap ? `gap: ${size( attributes.gap )};` : ''} ${convertedStyle.imageContainer || ''} }`;
 
 	styles += `}`;
 	return styles;

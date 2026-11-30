@@ -462,6 +462,73 @@ export function wpmozo_get_box_shadow( shadow ) {
 }
 
 /**
+ * Transform functions in output order, with the value that leaves the element unchanged.
+ */
+const TRANSFORM_AXES = [
+	[ 'scaleX', 'scale', 'X', '1' ],
+	[ 'scaleY', 'scale', 'Y', '1' ],
+	[ 'rotateX', 'rotate', 'X', '0deg' ],
+	[ 'rotateY', 'rotate', 'Y', '0deg' ],
+	[ 'rotateZ', 'rotate', 'Z', '0deg' ],
+	[ 'translateX', 'translate', 'X', '0px' ],
+	[ 'translateY', 'translate', 'Y', '0px' ],
+	[ 'skewX', 'skew', 'X', '0deg' ],
+	[ 'skewY', 'skew', 'Y', '0deg' ],
+];
+
+/**
+ * Normal and Hover `transform` / `transform-origin` declarations.
+ *
+ * `transform` is one CSS property, so the Hover rule replaces the whole Normal value. An empty Hover axis
+ * therefore uses the Normal value, and a function only set in Hover gets its identity value in Normal,
+ * so both lists have the same functions and the transition animates each one.
+ * Mirrored in pro (src/common/common-settings/style.js, Mozo_BNA_Pro_Common_Settings::transform_pair()).
+ *
+ * @param {Object} normal { scale, rotate, translate, skew, origin } Normal values ({ X, Y[, Z] } each).
+ * @param {Object} hover  Same shape, Hover values.
+ * @return {{normal: string, hover: string}} Declarations ('' when not set).
+ */
+export function wpmozo_get_transform_pair( normal = {}, hover = {} ) {
+	const value = ( group, set, axis ) => {
+		const v = set?.[ group ]?.[ axis ];
+		return wpmozo_is_empty( v ) ? '' : String( v );
+	};
+	const hasHover = TRANSFORM_AXES.some( ( [ , group, axis ] ) => value( group, hover, axis ) );
+
+	const normalParts = [];
+	const hoverParts = [];
+	TRANSFORM_AXES.forEach( ( [ fn, group, axis, identity ] ) => {
+		const n = value( group, normal, axis );
+		const h = value( group, hover, axis );
+		if ( n ) {
+			normalParts.push( `${ fn }(${ n })` );
+		} else if ( h ) {
+			normalParts.push( `${ fn }(${ identity })` );
+		}
+		if ( hasHover && ( h || n ) ) {
+			hoverParts.push( `${ fn }(${ h || n })` );
+		}
+	} );
+
+	const nx = value( 'origin', normal, 'X' );
+	const ny = value( 'origin', normal, 'Y' );
+	const hx = value( 'origin', hover, 'X' );
+	const hy = value( 'origin', hover, 'Y' );
+
+	// Joined with a newline as getWrapperProps() always did, so saved `wrapStyle` stays the same without Hover values.
+	return {
+		normal: [
+			normalParts.length ? `transform:${ normalParts.join( ' ' ) };` : '',
+			nx || ny ? `transform-origin:${ nx || 'center' } ${ ny || 'center' };` : '',
+		].filter( Boolean ).join( '\n' ),
+		hover: [
+			hoverParts.length ? `transform:${ hoverParts.join( ' ' ) };` : '',
+			hx || hy ? `transform-origin:${ hx || nx || 'center' } ${ hy || ny || 'center' };` : '',
+		].filter( Boolean ).join( '\n' ),
+	};
+}
+
+/**
  * Build wrapper-level className + inline style from shared advanced attributes.
  * Empty strings collapse to `undefined` so block-specific CSS is not overridden.
  *
@@ -501,43 +568,24 @@ export function getWrapperProps( attributes = {} ) {
 	const convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
 	const uniqueClass = `wpmozo-wrap-${ ID }`;
 	const isObj = (val) => val !== null && typeof val === "object";
-	const buildTransform = (scale, rotate, translate, skew) => {
-		const parts = [
-			scale?.X     ? `scaleX(${scale.X})`       : '',
-			scale?.Y     ? `scaleY(${scale.Y})`        : '',
-			rotate?.X    ? `rotateX(${rotate.X})`      : '',
-			rotate?.Y    ? `rotateY(${rotate.Y})`      : '',
-			rotate?.Z    ? `rotateZ(${rotate.Z})`      : '',
-			translate?.X ? `translateX(${translate.X})`: '',
-			translate?.Y ? `translateY(${translate.Y})`: '',
-			skew?.X      ? `skewX(${skew.X})`          : '',
-			skew?.Y      ? `skewY(${skew.Y})`          : '',
-		].filter(Boolean);
-
-		return parts.length ? `transform:${parts.join(' ')};` : '';
-	};
-	const hoverTransform = buildTransform(wrapScaleHover, wrapRotateHover, wrapTranslateHover, wrapSkewHover);
-	const hoverOrigin = (wrapTransformOriginHover?.X || wrapTransformOriginHover?.Y)
-		? `transform-origin:${wrapTransformOriginHover?.X || 'center'} ${wrapTransformOriginHover?.Y || 'center'};`
-		: '';
+	const transformPair = wpmozo_get_transform_pair(
+		{ scale: wrapScale, rotate: wrapRotate, translate: wrapTranslate, skew: wrapSkew, origin: wrapTransformOrigin },
+		{ scale: wrapScaleHover, rotate: wrapRotateHover, translate: wrapTranslateHover, skew: wrapSkewHover, origin: wrapTransformOriginHover }
+	);
 	const hoverBg = wrapBackgroundHover ? `background:${wrapBackgroundHover};` : '';
 	const hoverConvertedStyle = convertedStyle.wrapHover ? `${convertedStyle.wrapHover};` : '';
 
 	const hoverShadow = wpmozo_get_box_shadow( wrapBoxShadowHover );
 
-	const hoverContent = [hoverBg, hoverConvertedStyle, hoverShadow, hoverTransform, hoverOrigin]
+	const hoverContent = [hoverBg, hoverConvertedStyle, hoverShadow, transformPair.hover]
 		.filter(Boolean).join('\n');
 
-	const normalTransform = buildTransform(wrapScale, wrapRotate, wrapTranslate, wrapSkew);
-	const normalOrigin = (wrapTransformOrigin?.X || wrapTransformOrigin?.Y)
-		? `transform-origin:${wrapTransformOrigin?.X || 'center'} ${wrapTransformOrigin?.Y || 'center'};`
-		: '';
 	const normalBg = wrapBackground ? `background:${wrapBackground};` : '';
 	const normalConvertedStyle = convertedStyle.wrap ? `${convertedStyle.wrap};` : '';
 
 	const normalShadow = wpmozo_get_box_shadow( wrapBoxShadow );
 
-	const normalContent = [ normalBg, normalConvertedStyle, normalShadow, normalTransform, normalOrigin]
+	const normalContent = [ normalBg, normalConvertedStyle, normalShadow, transformPair.normal]
 		.filter(Boolean).join('\n');
 	const duration = wpmozo_is_empty( wrapTransitionDuration ) ? 300 : parseInt( wrapTransitionDuration, 10 ) || 0;
 	let	style = normalContent ?  `body .${uniqueClass}#block-${ID} { ${normalContent} transition:all ${duration}ms;}` : `body .${uniqueClass}#block-${ID} {transition:all ${duration}ms;}`;

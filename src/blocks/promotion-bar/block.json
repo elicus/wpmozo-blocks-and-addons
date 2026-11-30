@@ -84,8 +84,10 @@
 		"imageAlt": { "type": "string", "default": "" },
 		"imagepadding": { "type": "object" },
 		"imageEnableCustomSize": { "type": "boolean", "default": false },
-		"imageMinWidth": { "type": "number", "default": 100 },
-		"imageMaxWidth": { "type": "number" },
+		"imageMinWidth": { "type": ["string","number"], "default": 100 },
+		"imageMinWidthUnit": { "type": "string", "default": "px" },
+		"imageMaxWidth": { "type": ["string","number"] },
+		"imageMaxWidthUnit": { "type": "string", "default": "px" },
 		"imageborder": { "type": "object" },
 		"imageborderRadius": { "type": "string" },
 
@@ -142,7 +144,8 @@
 		"stackLabel": { "type": "string", "default": true },
 
 		"contentBoxAlign": { "type": "string" },
-		"contentBoxWidth": { "type": "number", "default": 50 },
+		"contentBoxWidth": { "type": ["string","number"], "default": 50 },
+		"contentBoxWidthUnit": { "type": "string", "default": "%" },
 
 		"timerBoxAlign": { "type": "string" },
 		"timerBoxBackground": { "type": "string", "default": "" },
@@ -170,7 +173,8 @@
 		},
 		"digitsFontStyle": { "type": "string" },
 		"digitsFontWeight": { "type": "string" },
-		"digitsBoxWidth": { "type": "number", "default": 100 },
+		"digitsBoxWidth": { "type": ["string","number"], "default": 100 },
+		"digitsBoxWidthUnit": { "type": "string", "default": "px" },
 
 		"labelsBackgroundColor": { "type": "string" },
 		"labelspadding": { "type": "object" },

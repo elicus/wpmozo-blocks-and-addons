@@ -5,7 +5,6 @@ import {
 	BaseControl,
 	ButtonGroup,
 	Button,
-	RangeControl,
 	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
@@ -15,7 +14,8 @@ import {
 	WpmozoAlignment,
 	WpmozoBorder,
 	WpmozoColorPicker, WpmozoDimensions, WpmozoIconpicker,
-	WpmozoTypography
+	WpmozoTypography,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 import { headingLevelsList } from '../../../common/utils.js';
 
@@ -80,11 +80,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				/>
 			</PanelBody>
 			<PanelBody title={ __( 'Post Item', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={()=> handleToggle('panel3')}>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Post Item Width', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.postItemWidth }
-					onChange={ ( newValue ) => setAttributes( { postItemWidth: newValue } ) }
-					min={100} step={10} max={1000}
+					rangeSizeKey="postItemWidth"
+					min={ 100 } max={ 1000 } step={ 10 }
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					props={props}
@@ -152,11 +153,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					__nextHasNoMarginBottom
 				/>
 				{attributes.enableCustomHeight && (
-					<RangeControl
-						label={__('Images Height (px)', 'wpmozo-blocks-and-addons')}
-						value={attributes.imageHeight}
-						onChange={(newValue) => setAttributes({imageHeight: newValue})}
-						min={100} step={10} max={1000}
+					<WpmozoRangeSize
+						props={ props }
+						label={ __( 'Images Height', 'wpmozo-blocks-and-addons' ) }
+						rangeSizeKey="imageHeight"
+						min={ 100 } max={ 1000 } step={ 10 }
+						sliderOnlyLimits
 					/>
 				)}
 				<WpmozoBorder
@@ -170,11 +172,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				/>
 			</PanelBody>
 			<PanelBody title={ __( 'Meta Icon', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel7'} onToggle={()=> handleToggle('panel7')}>
-				<RangeControl
-					label={__('Meta Icon font Size Height (px)', 'wpmozo-blocks-and-addons')}
-					value={attributes.metaIconFontSize}
-					onChange={(newValue) => setAttributes({metaIconFontSize: newValue})}
-					min={10} step={1} max={100}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Meta Icon Font Size', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="metaIconFontSize"
+					min={ 10 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					props={props}
@@ -222,11 +225,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				/>
 				{attributes.customButton && (
 					<>
-						<RangeControl
-							label={__('Butoon Text Size', 'wpmozo-blocks-and-addons')}
-							value={attributes.buttonTextSize}
-							onChange={(newValue) => setAttributes({buttonTextSize: newValue})}
-							min={1} step={1} max={100}
+						<WpmozoRangeSize
+							props={ props }
+							label={ __( 'Button Text Size', 'wpmozo-blocks-and-addons' ) }
+							rangeSizeKey="buttonTextSize"
+							min={ 1 } max={ 100 } step={ 1 }
+							sliderOnlyLimits
 						/>
 						<WpmozoColorPicker
 							props={props}

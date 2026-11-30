@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import {
 	PanelBody,
 	ToggleControl,
-	RangeControl
 } from '@wordpress/components';
 import {
 	WpmozoDimensions,
@@ -11,6 +10,7 @@ import {
 	WpmozoTypography,
 	WpmozoIconpicker,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 import { useState } from 'react';
 
@@ -70,17 +70,49 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						value={attributes.overlayIcon}
 						onChange={(newValue) => setAttributes({overlayIcon: newValue})}
 					/>
-					<RangeControl
-						label={ __( 'Icon Size (px)', 'wpmozo-blocks-and-addons' ) }
-						value={ attributes.overlayIconSize }
-						onChange={ ( newValue ) => setAttributes( { overlayIconSize: newValue } ) }
-						min={ 1 }
-						step={ 1 }
-						max={ 500 }
+					<WpmozoRangeSize
+						props={ props }
+						label={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
+						rangeSizeKey="overlayIconSize"
+						min={ 1 } max={ 500 } step={ 1 }
+						sliderOnlyLimits
 					/>
 				</>
 			)}
 		</PanelBody>
+
+		{ true === attributes.showTitle && (
+			<PanelBody title={ __('Title', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel_title'} onToggle={()=> handleToggle('panel_title')}>
+				<MozoStates
+					value={hoverState}
+					title={ __( 'Title Style', 'wpmozo-blocks-and-addons' ) }
+					onChange={ ( isHover ) => (
+							isHover ? setHoverState(true) : setHoverState(false),
+							setAttributes({wrapIsHover: !hoverState})
+						)
+					}
+					control={ ( isHover ) => (
+						<>
+							<WpmozoColorPicker
+								ColorKey="title"
+								props={props}
+								ColorTypes={[
+									{
+										key: isHover ? 'HoverColor' : 'Color',
+										label: __( 'Title Color', 'wpmozo-blocks-and-addons' ),
+									}
+								]}
+							/>
+							<WpmozoTypography
+								TypographyKey={ isHover ? "titleHover" : "title" }
+								label={ __( 'Typography', 'wpmozo-blocks-and-addons' ) }
+								props={props}
+							/>
+						</>
+					) }
+				/>
+			</PanelBody>
+		)}
 
 		{ true === attributes.showCaption && (
 			<PanelBody title={ __('Caption', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel_caption'} onToggle={()=> handleToggle('panel_caption')}>
