@@ -300,4 +300,6 @@ class Mozo_Bna_Admin {
 	}
 }
 
+require_once WPMOZO_BNA_INC_DIR_PATH . 'admin/class-mozo-bna-starter-sites.php';
+
 return new Mozo_Bna_Admin();
