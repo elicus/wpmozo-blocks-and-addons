@@ -54,7 +54,7 @@ class Mozo_Bna_Starter_Sites {
 	public function maybe_open_starter() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET['page'] ) && self::PAGE === $_GET['page'] && 'active' === self::state() ) {
-			wp_safe_redirect( admin_url( 'themes.php?page=wpmozo-starter' ) );
+			wp_safe_redirect( admin_url( 'admin.php?page=wpmozo-starter' ) );
 			exit;
 		}
 	}
@@ -64,7 +64,7 @@ class Mozo_Bna_Starter_Sites {
 			'state'       => self::state(),
 			'slug'        => self::SLUG,
 			'activateUrl' => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( self::FILE ) ), 'activate-plugin_' . self::FILE ),
-			'screenUrl'   => admin_url( 'themes.php?page=wpmozo-starter' ),
+			'screenUrl'   => admin_url( 'admin.php?page=wpmozo-starter' ),
 			'i18n'        => array(
 				'install'    => __( 'Install WPMozo Starter', 'wpmozo-blocks-and-addons' ),
 				'activate'   => __( 'Activate WPMozo Starter', 'wpmozo-blocks-and-addons' ),
