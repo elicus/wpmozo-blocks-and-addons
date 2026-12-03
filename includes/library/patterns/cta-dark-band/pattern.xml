@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pattern schema="1">
+	<slug>cta-dark-band</slug>
+	<revision>1</revision>
+	<type>section</type>
+	<title>Call to action band</title>
+	<description>A gradient call-to-action card with a headline, a short text and a button on a dark band.</description>
+	<category>call-to-action</category>
+	<tags><tag>dark</tag></tags>
+	<keywords><keyword>call to action</keyword><keyword>cta</keyword><keyword>signup</keyword><keyword>banner</keyword></keywords>
+	<access>free</access>
+	<layout>full</layout>
+	<thumbnail file="previews/cta-dark-band.1.webp" width="800" height="600"/>
+	<preview file="previews/cta-dark-band.1-full.webp" width="1200" height="334"/>
+	<since>1.10.0</since>
+	<order>70</order>
+	<requires>
+		<wordpress>&gt;=7.1</wordpress>
+		<blocks>
+			<block>core/group</block>
+			<block>wpmozo/call-to-action</block>
+		</blocks>
+	</requires>
+</pattern>

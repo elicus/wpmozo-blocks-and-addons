@@ -180,6 +180,21 @@ class Mozo_Bna_Blocks_And_Addons {
 		 */
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-public.php';
 
+		/**
+		 * The integration contract used by add-ons.
+		 */
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-integration.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'mozo-bna-integration-functions.php';
+
+		/**
+		 * The Pattern Library (classes only; the registry is built on library REST requests).
+		 */
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-registry.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-resolver.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-validator.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-rest.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library.php';
+
 		$wpmozo_i18n   = new Mozo_Bna_Blocks_And_Addons_I18n();
 		$wpmozo_assets = new Mozo_Bna_Blocks_And_Addons_Assets();
 
@@ -227,6 +242,13 @@ class Mozo_Bna_Blocks_And_Addons {
 		// Use a higher priority to ensure our filter runs after others.
 		add_filter( 'upload_mimes', array( $this, 'wpmozo_custom_upload_mimes' ), 999 );
 		add_filter( 'wp_theme_json_data_theme', array( $this, 'wpmozo_override_theme_json' ), 20 );
+
+		// Early priority: the shared script must print before any block editor script.
+		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_shared_editor_script' ), 1 );
+		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_library_editor_script' ) );
+
+		// Pattern Library REST routes.
+		Mozo_Bna_Library::instance()->init_hooks();
 	}
 
 	/**
@@ -255,6 +277,14 @@ class Mozo_Bna_Blocks_And_Addons {
 			$this->load_admin_dependencies();
 			$this->add_admin_hooks();
 		}
+		/**
+		 * Fires once the plugin has loaded (plugins_loaded, priority 20).
+		 * Add-ons hooked later can check did_action( 'wpmozo_bna_loaded' ).
+		 *
+		 * @since n.e.x.t
+		 * @param Mozo_Bna_Integration $integration The integration contract.
+		 */
+		do_action( 'wpmozo_bna_loaded', wpmozo_bna_integration() );
 	}
 
 	/**

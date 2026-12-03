@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+	<!-- Original illustration for the "Three feature cards" pattern (lite/features-three-cards). Rendered to media/feature-support.<revision>.webp by render-art.cjs. -->
+	<defs>
+		<linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#6366f1"/>
+			<stop offset="1" stop-color="#8b5cf6"/>
+		</linearGradient>
+		<filter id="shadow" x="-20%" y="-20%" width="140%" height="170%">
+			<feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1e1b4b" flood-opacity="0.14"/>
+		</filter>
+	</defs>
+	<rect width="800" height="600" fill="#dcfce7"/>
+	<circle cx="660" cy="470" r="110" fill="#bbf7d0" opacity="0.7"/>
+	<!-- Incoming bubble -->
+	<g filter="url(#shadow)">
+		<path d="M140 130 h340 a24 24 0 0 1 24 24 v110 a24 24 0 0 1 -24 24 h-280 l-50 40 v-40 h-10 a24 24 0 0 1 -24 -24 v-110 a24 24 0 0 1 24 -24 z" fill="#ffffff"/>
+	</g>
+	<circle cx="190" cy="190" r="26" fill="#e0e7ff"/>
+	<rect x="234" y="174" width="220" height="16" rx="8" fill="#94a3b8"/>
+	<rect x="234" y="206" width="160" height="14" rx="7" fill="#cbd5e1"/>
+	<rect x="234" y="234" width="200" height="14" rx="7" fill="#cbd5e1"/>
+	<!-- Reply bubble -->
+	<g filter="url(#shadow)">
+		<path d="M320 340 h320 a24 24 0 0 1 24 24 v96 a24 24 0 0 1 -24 24 h-10 v40 l-50 -40 h-260 a24 24 0 0 1 -24 -24 v-96 a24 24 0 0 1 24 -24 z" fill="url(#brand)"/>
+	</g>
+	<rect x="350" y="380" width="240" height="16" rx="8" fill="#ffffff" opacity="0.9"/>
+	<rect x="350" y="412" width="180" height="14" rx="7" fill="#ffffff" opacity="0.65"/>
+	<circle cx="604" cy="446" r="18" fill="#34d399"/>
+	<path d="M595 446 l7 7 l12 -13" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+	<!-- Typing dots -->
+	<g fill="#64748b">
+		<circle cx="560" cy="200" r="8"/>
+		<circle cx="590" cy="200" r="8" opacity="0.6"/>
+		<circle cx="620" cy="200" r="8" opacity="0.3"/>
+	</g>
+</svg>

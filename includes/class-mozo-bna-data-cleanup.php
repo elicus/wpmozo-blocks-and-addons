@@ -63,11 +63,25 @@ if ( ! class_exists( 'Mozo_Bna_Data_Cleanup' ) ) {
 		 *
 		 * Deleting `rewrite_rules` makes WordPress rebuild them on the next
 		 * request, without this plugin's post types once it is inactive.
+		 * The Pattern Library's analysis cache is removed too: its transient
+		 * names end in an environment hash, so they are deleted by prefix.
 		 *
 		 * @return void
 		 */
 		public static function clear_site_caches() {
+			global $wpdb;
+
 			delete_option( 'rewrite_rules' );
+
+			// Pattern Library analysis cache (wpmozo_bna_lib_<hash>), and the matching timeout rows.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall cleanup by prefix.
+			$wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+					$wpdb->esc_like( '_transient_wpmozo_bna_lib_' ) . '%',
+					$wpdb->esc_like( '_transient_timeout_wpmozo_bna_lib_' ) . '%'
+				)
+			);
 		}
 
 		/**

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pattern schema="1">
+	<slug>hero-launch-rating</slug>
+	<revision>1</revision>
+	<type>section</type>
+	<title>Launch hero with rating</title>
+	<description>Two-column hero with a stacked headline, two buttons, a star rating and a product dashboard illustration.</description>
+	<category>hero</category>
+	<tags><tag>light</tag><tag>image-heavy</tag></tags>
+	<keywords><keyword>hero</keyword><keyword>launch</keyword><keyword>product</keyword><keyword>saas</keyword><keyword>rating</keyword></keywords>
+	<access>free</access>
+	<layout>full</layout>
+	<thumbnail file="previews/hero-launch-rating.1.webp" width="800" height="600"/>
+	<preview file="previews/hero-launch-rating.1-full.webp" width="1200" height="688"/>
+	<since>1.10.0</since>
+	<order>10</order>
+	<requires>
+		<wordpress>&gt;=7.1</wordpress>
+		<blocks>
+			<block>core/button</block>
+			<block>core/buttons</block>
+			<block>core/column</block>
+			<block>core/columns</block>
+			<block>core/group</block>
+			<block>core/image</block>
+			<block>core/paragraph</block>
+			<block>wpmozo/fancy-heading</block>
+			<block>wpmozo/star-rating</block>
+		</blocks>
+	</requires>
+</pattern>

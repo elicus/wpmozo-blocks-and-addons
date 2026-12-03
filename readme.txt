@@ -185,7 +185,7 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 * Initial release of the plugin.
 
 == Changelog ==
-2026-11-04 - Version 1.9.1
+2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
 * New: “Deactivate options” on the Plugins screen: choose whether deleting WPMozo Blocks and Addons clears its data.
 * FIXED: Block scripts not loading jQuery themselves.
@@ -362,7 +362,8 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 
 ### Like our Plugin?
 Do you like our plugin?
-- Connect with us on [Facebook](https://www.facebook.com/helloelicus "Facebook")!
-- Follow us on [Twitter](https://twitter.com/helloelicus "Twitter")!
-- Join our [YouTube](https://www.youtube.com/channel/UCOVS7z4-XeyiUcVDhYkIMNw "YouTube") channel.
+- Connect with us on [Facebook](https://www.facebook.com/hellowpmozo/ "Facebook")!
+- Follow us on [X](https://x.com/hellowpmozo "X")!
+- Follow us on [LinkedIn](https://www.linkedin.com/showcase/wpmozo "LinkedIn")!
+- Join our [YouTube](https://www.youtube.com/@wpmozo "YouTube") channel.
 - Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-blocks-and-addons/reviews/?rate=5#new-post "Rate our plugin").

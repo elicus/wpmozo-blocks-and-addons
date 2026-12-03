@@ -198,6 +198,10 @@ if ( ! class_exists( 'Mozo_Bna_Deactivation' ) ) {
 			$can_remove = self::can_choose_remove();
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag set by our own redirect.
 			$needs_confirm = ! empty( $_GET['wpmozo_bna_needs_confirmation'] );
+			// Coming back from "Remove" without the confirmation tick: keep that choice selected.
+			if ( $needs_confirm && $can_remove ) {
+				$remove = true;
+			}
 			?>
 				<?php if ( $needs_confirm ) : ?>
 					<div class="notice notice-error"><p><?php esc_html_e( 'Please tick the confirmation checkbox to remove the plugin settings when the plugin is deleted.', 'wpmozo-blocks-and-addons' ); ?></p></div>

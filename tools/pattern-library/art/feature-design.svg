@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+	<!-- Original illustration for the "Three feature cards" pattern (lite/features-three-cards). Rendered to media/feature-design.<revision>.webp by render-art.cjs. -->
+	<defs>
+		<linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#6366f1"/>
+			<stop offset="1" stop-color="#8b5cf6"/>
+		</linearGradient>
+		<filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+			<feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#1e1b4b" flood-opacity="0.14"/>
+		</filter>
+	</defs>
+	<rect width="800" height="600" fill="#fef3c7"/>
+	<circle cx="140" cy="480" r="100" fill="#fde68a" opacity="0.6"/>
+	<!-- Layout board -->
+	<g filter="url(#shadow)">
+		<rect x="150" y="110" width="500" height="380" rx="24" fill="#ffffff"/>
+	</g>
+	<rect x="190" y="150" width="420" height="120" rx="16" fill="url(#brand)"/>
+	<rect x="220" y="185" width="180" height="18" rx="9" fill="#ffffff" opacity="0.9"/>
+	<rect x="220" y="220" width="120" height="14" rx="7" fill="#ffffff" opacity="0.6"/>
+	<rect x="190" y="300" width="130" height="150" rx="14" fill="#eef2ff"/>
+	<rect x="335" y="300" width="130" height="150" rx="14" fill="#f1f5f9"/>
+	<rect x="480" y="300" width="130" height="150" rx="14" fill="#eef2ff"/>
+	<!-- Pen -->
+	<g transform="translate(600 360) rotate(-35)">
+		<rect x="-18" y="-160" width="36" height="200" rx="10" fill="#0f172a"/>
+		<rect x="-18" y="-160" width="36" height="40" rx="10" fill="#f59e0b"/>
+		<path d="M-18 40 L0 90 L18 40 Z" fill="#fcd34d"/>
+		<path d="M-6 70 L0 90 L6 70 Z" fill="#0f172a"/>
+	</g>
+	<!-- Cursor -->
+	<path d="M560 210 L560 270 L575 255 L588 284 L600 278 L587 250 L607 250 Z" fill="#0f172a"/>
+</svg>

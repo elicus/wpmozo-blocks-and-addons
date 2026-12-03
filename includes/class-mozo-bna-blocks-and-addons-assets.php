@@ -336,6 +336,83 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 	}
 
 	/**
+	 * Register and enqueue the shared editor script in every block editor.
+	 *
+	 * It sets the global components and utilities that add-ons read, even when
+	 * every block of this plugin is disabled, and prints the integration contract
+	 * as `window.WPMozoBNA`. It is printed in the head so it runs before block
+	 * editor scripts.
+	 *
+	 * @since n.e.x.t
+	 */
+	public function enqueue_shared_editor_script() {
+		$asset_file = WPMOZO_BNA_PLUGIN_DIR_PATH . 'build/shared/index.asset.php';
+		if ( ! file_exists( $asset_file ) ) {
+			return;
+		}
+
+		$asset  = require $asset_file;
+		$handle = $this->plugin_name . '-shared';
+
+		wp_register_script(
+			$handle,
+			WPMOZO_BNA_PLUGIN_DIR_URL . 'build/shared/index.js',
+			$asset['dependencies'],
+			$asset['version'],
+			false
+		);
+
+		$integration = wpmozo_bna_integration();
+		wp_add_inline_script(
+			$handle,
+			sprintf(
+				'window.WPMozoBNA = Object.assign( window.WPMozoBNA || {}, %s );',
+				wp_json_encode(
+					array(
+						'contractVersion' => $integration->contract_version(),
+						'version'         => $integration->version(),
+						'features'        => $integration->features(),
+					)
+				)
+			),
+			'before'
+		);
+
+		wp_enqueue_script( $handle );
+	}
+
+	/**
+	 * Enqueue the Pattern Library editor UI (post editor only, users who can use the library).
+	 *
+	 * The same conditions decide whether the placeholder block appears in the inserter: the
+	 * script shows it, so the Site Editor, widgets and Customizer never offer it.
+	 *
+	 * @since n.e.x.t
+	 */
+	public function enqueue_library_editor_script() {
+		if ( ! Mozo_Bna_Library::is_enabled() || ! current_user_can( Mozo_Bna_Library::capability() ) ) {
+			return;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'post' !== $screen->base ) {
+			return;
+		}
+		$asset_file = WPMOZO_BNA_PLUGIN_DIR_PATH . 'build/library/index.asset.php';
+		if ( ! file_exists( $asset_file ) ) {
+			return;
+		}
+
+		$asset  = require $asset_file;
+		$handle = $this->plugin_name . '-library';
+		wp_enqueue_script( $handle, WPMOZO_BNA_PLUGIN_DIR_URL . 'build/library/index.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( $handle, 'wpmozo-blocks-and-addons' );
+		if ( file_exists( WPMOZO_BNA_PLUGIN_DIR_PATH . 'build/library/style-index.css' ) ) {
+			wp_enqueue_style( $handle, WPMOZO_BNA_PLUGIN_DIR_URL . 'build/library/style-index.css', array( 'wp-components' ), $asset['version'] );
+			wp_style_add_data( $handle, 'rtl', 'replace' );
+		}
+	}
+
+	/**
 	 * Get font awesome icons array.
 	 * @return array $icons All icons.
 	 * @since 1.0.0
