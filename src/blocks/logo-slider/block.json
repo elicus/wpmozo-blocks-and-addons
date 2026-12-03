@@ -53,8 +53,10 @@
 		"arrowHoverFontSize": { "type": "string" },
 		"arrowpadding": { "type": "object" },
 
-		"logoWidth": { "type": "number", "default": 150 },
-		"logoHeight": { "type": "number", "default": 150 },
+		"logoWidth": { "type": ["string","number"], "default": 150 },
+		"logoWidthUnit": { "type": "string", "default": "px" },
+		"logoHeight": { "type": ["string","number"], "default": 150 },
+		"logoHeightUnit": { "type": "string", "default": "px" },
 
 		"tabletLogoPerSlide": { "type": "string", "default": "3" },
 		"tabletSlidesPerGroup": { "type": "string", "default": "1" },

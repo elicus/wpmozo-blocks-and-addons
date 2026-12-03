@@ -52,19 +52,24 @@ const WpmozoRangeSize = (args) => {
 	let unit = setValue('unit', props.attributes[rangeSizeKey + 'Unit']);
 	let getRange = setValue('value', props.attributes[rangeSizeKey]);
 
-	const defaultRange =
-		! wpmozo_is_empty(unit) && ! wpmozo_is_empty(getRange)
-			? parseFloat(getRange.replace(unit, ''))
-			: 0;
+	// Saved values may be a "34px"-style string or a bare number (attributes that were number-only before).
+	const toRange = (val) => {
+		const range = wpmozo_is_empty(val) ? NaN : parseFloat(String(val));
+		return Number.isFinite(range) ? range : 0;
+	};
+
+	// A bare number has no unit of its own: show it with the stored unit (px when none is stored).
+	const unitValue =
+		typeof getRange === 'number' ? `${getRange}${! wpmozo_is_empty(unit) ? unit : 'px'}` : getRange;
+
+	const defaultRange = toRange(getRange);
 
 	const [state, setState] = useState({
 		range: defaultRange,
 	});
 
 	const updateColSpacingRange = (val) => {
-		const unit = jQuery(`.wpmozo-range-size-${rangeSizeKey}-size .components-unit-control__select`).val();
-		const _range = parseFloat(val.replace(unit, ''));
-		setState({ ...state, range: _range });
+		setState({ ...state, range: toRange(val) });
 	};
 
 	const onChange = args.hasOwnProperty('onChange') ? args.onChange : sizeSetValue;
@@ -73,6 +78,13 @@ const WpmozoRangeSize = (args) => {
 	if ( args.min !== undefined ) rangeControlProps.min = args.min;
 	if ( args.max !== undefined ) rangeControlProps.max = args.max;
 	if ( args.step !== undefined ) rangeControlProps.step = args.step;
+
+	// sliderOnlyLimits: min/max bound the slider only, so the number box accepts any value in any unit.
+	const unitControlProps = { ...rangeControlProps };
+	if ( args.sliderOnlyLimits ) {
+		delete unitControlProps.min;
+		delete unitControlProps.max;
+	}
 
 	const rangeControl = (
 		<RangeControl
@@ -93,9 +105,9 @@ const WpmozoRangeSize = (args) => {
 	const unitControl = (
 		<__experimentalUnitControl
 			key={`wpmozo-range-size-${rangeSizeKey}-size`}
-			value={props.attributes[rangeSizeKey]}
+			value={unitValue}
 			className={`wpmozo-range-size-${rangeSizeKey}-size`}
-			{...rangeControlProps}
+			{...unitControlProps}
 			onChange={(newSpacing) => {
 				const unit = jQuery(`.wpmozo-range-size-${rangeSizeKey}-size .components-unit-control__select`).val();
 				sizeSetValue('value', newSpacing);

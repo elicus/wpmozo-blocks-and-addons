@@ -26,6 +26,11 @@ function initAdvancedButton($galleryContainer, source = 'load') {
 		triggerEl = ('load' === source ? $wrap.data('trigger-element')  : $wrap.attr('data-trigger-element')) || 'button',
 		triggerSelector = ('load' === source ? $wrap.data('trigger-selector')  : $wrap.attr('data-trigger-selector') ) || '';
 		
+	// Tooltip width: a number (or numeric string) is px, as before; a "20em"-style string is passed to tippy as CSS.
+	if ( 'number' !== typeof width && '' !== String( width ).trim() && ! isNaN( width ) ) {
+		width = Number( width );
+	}
+
 	// 🔧 Fix: Look inside current tooltip instance only
 	let $tooltipContent = $this.find('.wpmozo_advanced_tooltip_content_wrap');
 	if (!$tooltipContent.length) return;

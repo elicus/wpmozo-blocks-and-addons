@@ -13,6 +13,15 @@ if ( ! function_exists( 'horizontal_scrolling_posts_generate_dynamic_style' ) ) 
 		}
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number keeps px (same CSS as before); a "20rem"-style string from the unit control is used as it is,
+		// minus anything that could end the declaration or rule.
+		$size = static function ( $value ) {
+			if ( is_numeric( $value ) ) {
+				return $value . 'px';
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
 		$styles = '';
@@ -44,8 +53,8 @@ if ( ! function_exists( 'horizontal_scrolling_posts_generate_dynamic_style' ) ) 
 		$styles .= "}";
 		$styles .= "{$mainSelector} .item_layout1 .wpmozo_horizontal_scrolling_post_wrapper{";
 		$styles .= ( ! empty( $attrs['postItemColor'] ) ? "background-color: {$attrs['postItemColor']};" : '' );
-		$styles .= ( ! empty( $attrs['postItemWidth'] ) ? "width: {$attrs['postItemWidth']}px;" : '' );
-		$styles .= ( ! empty( $attrs['postItemWidth'] ) ? "min-width: {$attrs['postItemWidth']}px;" : '' );
+		$styles .= ( ! empty( $attrs['postItemWidth'] ) ? 'width: ' . $size( $attrs['postItemWidth'] ) . ';' : '' );
+		$styles .= ( ! empty( $attrs['postItemWidth'] ) ? 'min-width: ' . $size( $attrs['postItemWidth'] ) . ';' : '' );
 		$styles .= $block_helpers::get_padding_style( 'postItem', $attrs );
 		$styles .= $block_helpers::get_margin_style( 'postItem', $attrs );
 		$styles .= $block_helpers::get_border_style( 'postItem', $attrs );
@@ -83,7 +92,7 @@ if ( ! function_exists( 'horizontal_scrolling_posts_generate_dynamic_style' ) ) 
 
 		//Post Image
 		$styles .= "{$mainSelector} .wpmozo_horizontal_scrolling_post_wrapper .wpmozo_horizontal_scrolling_post_image{";
-		$styles .= ( ! empty( $attrs['imageHeight'] ) ? "height: {$attrs['imageHeight']}px;" : '' );
+		$styles .= ( ! empty( $attrs['imageHeight'] ) ? 'height: ' . $size( $attrs['imageHeight'] ) . ';' : '' );
 		$styles .= $block_helpers::get_padding_style( 'postImage', $attrs );
 		$styles .= $block_helpers::get_margin_style( 'postImage', $attrs );
 		$styles .= $block_helpers::get_border_style( 'postImage', $attrs );
@@ -91,7 +100,7 @@ if ( ! function_exists( 'horizontal_scrolling_posts_generate_dynamic_style' ) ) 
 
 		//Meta Icon
 		$styles .= "{$mainSelector} .wpmozo_horizontal_scrolling_post_meta_wrapper .wpmozo-bna-icon, {$mainSelector} .wpmozo_horizontal_scrolling_post_tag .wpmozo-bna-icon, {$mainSelector} .wpmozo_horizontal_scrolling_post_meta_wrapper .fas{";
-		$styles .= ( ! empty( $attrs['metaIconFontSize'] ) ? "font-size: {$attrs['metaIconFontSize']}px;" : '' );
+		$styles .= ( ! empty( $attrs['metaIconFontSize'] ) ? 'font-size: ' . $size( $attrs['metaIconFontSize'] ) . ';' : '' );
 		$styles .= ( ! empty( $attrs['metaIconColor'] ) ? "color: {$attrs['metaIconColor']};" : '' );
 		$styles .= "}";
 
@@ -114,7 +123,7 @@ if ( ! function_exists( 'horizontal_scrolling_posts_generate_dynamic_style' ) ) 
 		}
 		if($attrs['showButton']){
 			$styles .= "{$mainSelector} .wpmozo-bna-button {";
-			$styles .= ( ! empty( $attrs['buttonTextSize'] ) ? "font-size: {$attrs['buttonTextSize']}px;" : '' );
+			$styles .= ( ! empty( $attrs['buttonTextSize'] ) ? 'font-size: ' . $size( $attrs['buttonTextSize'] ) . ';' : '' );
 			$styles .= ( ! empty( $attrs['buttonTextColor'] ) ? "color: {$attrs['buttonTextColor']};" : '' );
 			$styles .= ( ! empty( $attrs['buttonTextBackground'] ) ? "background: {$attrs['buttonTextBackground']};" : '' );
 			$styles .= $block_helpers::get_font_style( 'button', $attrs );

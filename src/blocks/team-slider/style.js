@@ -21,6 +21,10 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		'arrow'
 	];
 	let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes );
+	// Sizes: a "2em"-style string from the unit control is used as it is; a number (or numeric string) keeps its old unit.
+	const isUnit = ( value ) => 'string' === typeof value && '' !== value && isNaN( value );
+	const size = ( value ) => ( isUnit( value ) ? value : `${ value }px` );
+	const percent = ( value ) => ( isUnit( value ) ? value : `${ value }%` );
 
 	let normalcss = [],
 	hovercss = [],
@@ -30,7 +34,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 	normalcss.push(
 		( attributes.imageHeight || convertedStyle.image ) 
 		? `.wpmozo_swiper_wrapper .wpmozo_bna_team_member_image img{
-				${attributes.imageHeight ? `height:${attributes.imageHeight}px;` : ''}
+				${attributes.imageHeight ? `height:${size( attributes.imageHeight )};` : ''}
 				${convertedStyle.image || ''}
 			}`
 		: ''
@@ -87,7 +91,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		normalcss.push(
 			( attributes.barHeight || attributes.barEmptyColor ) 
 			? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_empty_bar{
-					${attributes.barHeight ? `height:${attributes.barHeight}px;` : ''}
+					${attributes.barHeight ? `height:${size( attributes.barHeight )};` : ''}
 					${attributes.barEmptyColor ? `background-color:${attributes.barEmptyColor};` : ''}
 				}`
 			: ''
@@ -100,7 +104,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		normalcss.push(
 			( attributes.socialIconAlign || attributes.socialSeparatorColor || attributes.socialSeparatorSize ) 
 			? `.layout1 .wpmozo_bna_team_social_wrapper{
-				${'layout1' === attributes.layout ? `${attributes.socialSeparatorSize ? `border-width: ${attributes.socialSeparatorSize}px;` : ''}${attributes.socialSeparatorColor ? `border-color: ${attributes.socialSeparatorColor};` : ''}`: ''}
+				${'layout1' === attributes.layout ? `${attributes.socialSeparatorSize ? `border-width: ${size( attributes.socialSeparatorSize )};` : ''}${attributes.socialSeparatorColor ? `border-color: ${attributes.socialSeparatorColor};` : ''}`: ''}
 				justify-content: ${ ( 'left' === attributes.socialIconAlign ? 'flex-start' : ( ( 'right' === attributes.socialIconAlign ) ? 'flex-end' : attributes.socialIconAlign ) ) };
 			}`
 			: ''
@@ -113,7 +117,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		normalcss.push(
 			( attributes.socialIconSize || attributes.socialIconColor || attributes.socialIconBgColor || convertedStyle.socialIcon ) 
 			? `.wpmozo_bna_team_member_social_icon{
-					${attributes.socialIconSize ? `font-size:${attributes.socialIconSize}px;` : ''}
+					${attributes.socialIconSize ? `font-size:${size( attributes.socialIconSize )};` : ''}
 					${attributes.socialIconColor ? `color:${attributes.socialIconColor};` : ''}
 					${attributes.socialIconBgColor ? `background-color:${attributes.socialIconBgColor};` : ''}
 					${convertedStyle.socialIcon || ''}
@@ -156,7 +160,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 				}`
 			: ''
 		);
-		normalcss.push(attributes.arrowIconSize ? `.wpmozo_swiper_wrapper .swiper-button-next:before, .wpmozo_swiper_wrapper .swiper-button-prev:before{ font-size: ${attributes.arrowIconSize}px;}`: '');
+		normalcss.push(attributes.arrowIconSize ? `.wpmozo_swiper_wrapper .swiper-button-next:before, .wpmozo_swiper_wrapper .swiper-button-prev:before{ font-size: ${size( attributes.arrowIconSize )};}`: '');
 
 		normalcss.push(attributes.showArrowOnHover ? `
 			.swiper-button-next, .swiper-button-prev{ visibility: hidden; opacity: 0; transition: all 300ms ease; }
@@ -224,14 +228,14 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 			( attributes.popupCloseIconColor || attributes.popupCloseIconSize ) 
 			? `.mfp-close{
 					${attributes.popupCloseIconColor ? `color:${attributes.popupCloseIconColor};` : ''}
-					${attributes.popupCloseIconSize ? `font-size:${attributes.popupCloseIconSize}px;` : ''}
+					${attributes.popupCloseIconSize ? `font-size:${size( attributes.popupCloseIconSize )};` : ''}
 				}`
 			: ''
 		);
 		cssExtras.push(
 			( attributes.popupWidth || attributes.popupBackground || convertedStyle.popup ) 
 			? `.wpmozo_bna_team_member_wrapper_lightbox{
-					${attributes.popupWidth ? `width:${attributes.popupWidth}%;` : ''}
+					${attributes.popupWidth ? `width:${percent( attributes.popupWidth )};` : ''}
 					${attributes.popupBackground ? `background-color:${attributes.popupBackground};` : ''}
 					${convertedStyle.popup || ''}
 				}`
@@ -286,7 +290,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 			// Layout 2 skill bars.
 			if ( 'layout2' === attributes.popupBarLayout ) {
 				
-				cssExtras.push(attributes.popupBarHeight ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_bar_counter_chunks{ height: ${attributes.popupBarHeight}px; }` : '');
+				cssExtras.push(attributes.popupBarHeight ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_bar_counter_chunks{ height: ${size( attributes.popupBarHeight )}; }` : '');
 				
 				cssExtras.push(attributes.popupBarEmptyColor ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_bar_counter_empty_chunks{ background-color: ${attributes.popupBarEmptyColor}; }` : '');
 
@@ -294,7 +298,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 				
 			} else {
 
-				cssExtras.push(attributes.popupBarHeight ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_empty_bar{ height: ${attributes.popupBarHeight}px; }` : '');
+				cssExtras.push(attributes.popupBarHeight ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_empty_bar{ height: ${size( attributes.popupBarHeight )}; }` : '');
 
 				cssExtras.push(attributes.popupBarFilledColor ? `.wpmozo_bna_skill_bar_wrapper .wpmozo_bna_filled_bar{ background-color: ${attributes.popupBarFilledColor}; }` : '');
 				
@@ -329,7 +333,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 			cssExtras.push(
 				( attributes.popupSocialIconSize || attributes.popupSocialIconColor || attributes.popupSocialIconBgColor || convertedStyle.popupSocialIcon ) 
 				? `.wpmozo_bna_team_member_social_icon{
-						${attributes.popupSocialIconSize ? `font-size:${attributes.popupSocialIconSize}px;` : ''}
+						${attributes.popupSocialIconSize ? `font-size:${size( attributes.popupSocialIconSize )};` : ''}
 						${attributes.popupSocialIconColor ? `color:${attributes.popupSocialIconColor};` : ''}
 						${attributes.popupSocialIconBgColor ? `background-color:${attributes.popupSocialIconBgColor};` : ''}
 						${convertedStyle.popupSocialIcon || ''}

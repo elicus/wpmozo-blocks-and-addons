@@ -85,13 +85,17 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		: ''
 	);
 
+	// Button container width: a saved number keeps its % (same saved CSS);
+	// a "200px"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value, unit ) => ( 'string' === typeof value ? value : `${ value }${ unit }` );
+
 	// Button.
 	if ( attributes.showButton ) { 
 		normalcss.push(
 			(attributes.buttonAlign || attributes.buttonContainerSize) 
 			? `.wpmozo-bna-button-wrap{
 					${attributes.buttonAlign ? `text-align: ${attributes.buttonAlign}!important;` : ''}
-					${attributes.buttonContainerSize ? `width: ${attributes.buttonContainerSize}%;` : ''}
+					${attributes.buttonContainerSize ? `width: ${ size( attributes.buttonContainerSize, '%' ) };` : ''}
 				}`
 			: ''
 		);

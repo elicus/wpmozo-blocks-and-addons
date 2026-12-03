@@ -40,13 +40,15 @@
 		"textAlign": { "type": "string", "default": "center" },
 
 		"separatorImage": { "type": "string", "default": "" },
-		"imageWidth": { "type": "number" },
+		"imageWidth": { "type": ["string","number"] },
+		"imageWidthUnit": { "type": "string", "default": "px" },
 		"imagePosition": { "type": "string", "default": "center" },
 
 		"separatorIcon": { "type": "string", "default": "" },
 		"iconPosition": { "type": "string", "default": "center" },
 		"enableIconFontSize": { "type": "boolean", "default": false },
-		"iconFontSize": { "type": "number", "default": 32 },
+		"iconFontSize": { "type": ["string","number"], "default": 32 },
+		"iconFontSizeUnit": { "type": "string", "default": "px" },
 		"iconColor": { "type": "string" },
 		"styleIcon": { "type": "boolean", "default": false },
 		"iconShape": { "type": "string", "default": "square" },
@@ -54,7 +56,8 @@
 		"enableShapeBorder": { "type": "boolean", "default": false },
 		"shapeBorderColor": { "type": "string" },
 
-		"separatorThickness": { "type": "number", "default": 3 },
+		"separatorThickness": { "type": ["string","number"], "default": 3 },
+		"separatorThicknessUnit": { "type": "string", "default": "px" },
 		"separatorGradient": { "type": "string" },
 		"separatorColor": { "type": "string", "default": "#2b87da" }
 	},

@@ -6,6 +6,8 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		'containerHover'
 	];
 	let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes );
+	// Sizes: a "2em"-style string from the unit control is used as it is; anything else keeps the old `${ value }px`.
+	const size = ( value ) => ( 'string' === typeof value && '' !== value ? value : `${ value }px` );
 
 	let normalcss = [],
 		hovercss = [],
@@ -38,7 +40,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		if ( 'top' === attributes.marqueeDirection || 'bottom' === attributes.marqueeDirection ) {
 			normalcss.push(`
 				.wpmozo_image_card_ticker_inner{
-					height:${attributes.marquee_wrap_height}px;
+					height:${size( attributes.marquee_wrap_height )};
 				}
 			`);
 		}
@@ -47,7 +49,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	if('3d_circular'===attributes.tickerLayout){
 		normalcss.push(`
 			.wpmozo_image_card_ticker_inner{
-				height:${attributes.circle3d_wrap_height}px;
+				height:${size( attributes.circle3d_wrap_height )};
 			}
 		`);
 	}

@@ -19,7 +19,8 @@
 		"splitImg": { "type": "string", "default": "/wp-content/plugins/wpmozo-blocks-and-addons/includes/assets/images/placeholder.webp" },
 		"rows": {"type": "number","default": 3},
 		"columns": {"type": "number","default": 3},
-		"gap": {"type": "number","default": 10},
+		"gap": {"type": ["string","number"],"default": 10},
+		"gapUnit": {"type": "string","default": "px"},
 		"blockLink": {"type": "string"},
 		"blockLinkTarget": {"type": "string", "default": "external"},
 

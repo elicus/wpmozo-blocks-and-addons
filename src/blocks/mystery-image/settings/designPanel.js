@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { PanelBody, ToggleControl, RangeControl } from '@wordpress/components';
-import { WpmozoColorPicker, WpmozoIconpicker, MozoStates } from "../../../common/components";
+import { PanelBody, ToggleControl } from '@wordpress/components';
+import { WpmozoColorPicker, WpmozoIconpicker, MozoStates, WpmozoRangeSize } from "../../../common/components";
 import { useState } from 'react';
 
 export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverState } ) => {
@@ -32,11 +32,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					value={ attributes.overlayIcon }
 					onChange={ (newValue) => setAttributes( { overlayIcon: newValue } ) }
 				/>
-				<RangeControl
-					label={ __( 'Icon Size (px)', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.overlayIconSize }
-					onChange={ ( newValue ) => setAttributes( { overlayIconSize: newValue } ) }
-					min={ 1 } step={ 1 } max={ 500 }
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="overlayIconSize"
+					min={ 1 } max={ 500 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					ColorKey="overlay"

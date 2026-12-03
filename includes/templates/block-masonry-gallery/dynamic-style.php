@@ -43,6 +43,15 @@ if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
 
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
+		// Overlay icon size: a number keeps px (same CSS as before); a "2em"-style string from the unit control
+		// is used as it is, minus anything that could end the declaration or rule.
+		$size = static function ( $value ) {
+			if ( is_numeric( $value ) ) {
+				return intval( $value ) . 'px';
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$numberOfColumns = ! empty( $attrs['numberOfColumns'] ) ? intval( $attrs['numberOfColumns'] ) : 1;
 		$gutterSizeVal   = isset( $attrs['customGutterSize'] ) ? intval( $attrs['customGutterSize'] ) : 0;
 		$finalWidth      = 100 / $numberOfColumns;
@@ -122,12 +131,12 @@ if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
 		// Overlay (Native Static Behavior)
 		if ( ! empty( $attrs['enableOverlay'] ) ) {
 			$overlayBg = ! empty( $attrs['overlayBackgroundColor'] ) ? $attrs['overlayBackgroundColor'] : '';
-			$iconSize  = ! empty( $attrs['overlayIconSize'] ) ? intval( $attrs['overlayIconSize'] ) : 24;
+			$iconSize  = ! empty( $attrs['overlayIconSize'] ) ? $attrs['overlayIconSize'] : 24;
 			$iconColor = ! empty( $attrs['overlayIconColor'] ) ? $attrs['overlayIconColor'] : '';
 			
 			$overlayStyle = '';
 			if ( ! empty( $overlayBg ) ) $overlayStyle .= "background: {$overlayBg} !important;";
-			if ( ! empty( $iconSize ) ) $overlayStyle .= "font-size: {$iconSize}px;";
+			if ( ! empty( $iconSize ) ) $overlayStyle .= 'font-size: ' . $size( $iconSize ) . ';';
 			if ( ! empty( $iconColor ) ) $overlayStyle .= "color: {$iconColor} !important;";
 
 			if ( ! empty( $overlayStyle ) ) {
@@ -135,6 +144,27 @@ if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
 			}
 		} else {
 			$styles .= "{$mainSelector} .wpmozo_overlay.wpmozo_pb_inline_icon { background: transparent !important; color: transparent !important; }";
+		}
+
+		// Title Colors & Typography (Normal & Hover)
+		if ( ! empty( $attrs['showTitle'] ) ) {
+			$titleNormalCss = '';
+			if ( ! empty( $attrs['titleColor'] ) ) {
+				$titleNormalCss .= "color: {$attrs['titleColor']};";
+			}
+			$titleNormalCss .= \WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers::get_font_style( 'title', $attrs );
+			if ( ! empty( $titleNormalCss ) ) {
+				$styles .= "{$mainSelector} .wpmozo_masonry_gallery_title, .block-{$attrs['ID']}-lightbox .mfp-title .wpmozo_masonry_gallery_title { {$titleNormalCss} }";
+			}
+
+			$titleHoverCss = '';
+			if ( ! empty( $attrs['titleHoverColor'] ) ) {
+				$titleHoverCss .= "color: {$attrs['titleHoverColor']};";
+			}
+			$titleHoverCss .= \WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers::get_font_style( 'titleHover', $attrs );
+			if ( ! empty( $titleHoverCss ) ) {
+				$styles .= "{$mainSelector} .wpmozo_masonry_gallery_item:hover .wpmozo_masonry_gallery_title, .block-{$attrs['ID']}-lightbox .mfp-title .wpmozo_masonry_gallery_title:hover { {$titleHoverCss} }";
+			}
 		}
 
 		// Caption Colors & Typography (Normal)

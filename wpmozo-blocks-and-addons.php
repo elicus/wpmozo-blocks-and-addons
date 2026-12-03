@@ -10,9 +10,9 @@
  * Plugin URI:        https://wpmozo.com/product/wpmozo-blocks-and-addons
  * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor.
  * It provides a variety of blocks to help you create interactive content in WordPress.
- * Version:           1.9.0
- * Requires at least: 6.8
- * Requires PHP:      7.4
+ * Version:           1.9.1
+ * Requires at least: 5.0
+ * Requires PHP:      7.3
  * Author:            Elicus
  * Author URI:        https://elicus.com
  * License:           GPL-2.0-or-later
@@ -24,7 +24,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-define( 'WPMOZO_BNA_VERSION', '1.9.0' ); // Current plugin version.
+define( 'WPMOZO_BNA_VERSION', '1.9.1' ); // Current plugin version.
 define( 'WPMOZO_BNA_FILE', __FILE__ ); // Plugin main file.
 define( 'WPMOZO_BNA_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) ); // Plugin dir path.
 define( 'WPMOZO_BNA_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ) ); // Plugin dir url.
@@ -36,6 +36,47 @@ define( 'WPMOZO_BNA_OPTION', 'wpmozo-blocks-and-addons-option' ); // Option name
 define( 'WPMOZO_BNA_BASENAME', plugin_basename( __FILE__ ) ); // Plugin basename.
 
 require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-blocks-and-addons.php';
+
+// "Deactivate options" page (choose whether deleting the plugin removes its settings).
+if ( is_admin() ) {
+	require_once WPMOZO_BNA_INC_DIR_PATH . 'admin/class-mozo-bna-deactivation.php';
+
+	// Review and email notice (Plugins screen and settings page only).
+	require_once WPMOZO_BNA_INC_DIR_PATH . 'admin/class-mozo-bna-feedback-notice.php';
+}
+
+/**
+ * Runs on deactivation: clears caches only (settings and content are kept;
+ * uninstall.php handles opt-in removal).
+ *
+ * @param bool $network_wide Whether the plugin is being network-deactivated.
+ */
+function wpmozo_bna_deactivate( $network_wide = false ) {
+	require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-data-cleanup.php';
+
+	if ( $network_wide ) {
+		Mozo_Bna_Data_Cleanup::for_each_site( array( 'Mozo_Bna_Data_Cleanup', 'clear_site_caches' ) );
+	} else {
+		Mozo_Bna_Data_Cleanup::clear_site_caches();
+	}
+}
+register_deactivation_hook( __FILE__, 'wpmozo_bna_deactivate' );
+
+/**
+ * Runs on activation: reactivating cancels an earlier "Remove settings"
+ * choice, so deleting the plugin later keeps everything unless the user
+ * chooses it again in Deactivate options.
+ */
+function wpmozo_bna_activate() {
+	require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-data-cleanup.php';
+	update_site_option( Mozo_Bna_Data_Cleanup::DELETE_ON_UNINSTALL_OPTION, 'no' );
+
+	// Start the review notice's 7-day clock (kept if already set).
+	if ( class_exists( 'Mozo_Bna_Feedback_Notice' ) ) {
+		Mozo_Bna_Feedback_Notice::maybe_set_activation_time();
+	}
+}
+register_activation_hook( __FILE__, 'wpmozo_bna_activate' );
 
 /**
  * Registers the block using a `blocks-manifest.php` file, which improves the performance of block type registration.

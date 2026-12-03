@@ -12,34 +12,68 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	/* translators: Pattern Library: title of the pattern lite/hero-product-launch. */
-	__( 'Product launch hero', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: description of the pattern lite/hero-product-launch. */
-	__( 'Two-column launch hero with a stacked headline, two buttons, a star rating and a product illustration.', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/hero-product-launch. */
+	/* translators: Pattern Library: title of the pattern lite/contact-hours. */
+	__( 'Contact details and opening hours', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: description of the pattern lite/contact-hours. */
+	__( 'Contact heading, email, phone and address beside a card with opening hours.', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/contact-hours. */
+	__( 'contact', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/contact-hours. */
+	__( 'address', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/contact-hours. */
+	__( 'hours', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/contact-hours. */
+	__( 'location', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: title of the pattern lite/cta-dark-band. */
+	__( 'Call to action band', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: description of the pattern lite/cta-dark-band. */
+	__( 'A gradient call-to-action card with a headline, a short text and a button on a dark band.', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/cta-dark-band. */
+	__( 'call to action', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/cta-dark-band. */
+	__( 'cta', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/cta-dark-band. */
+	__( 'signup', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/cta-dark-band. */
+	__( 'banner', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: title of the pattern lite/features-three-cards. */
+	__( 'Three illustrated feature cards', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: description of the pattern lite/features-three-cards. */
+	__( 'Section header above three cards, each with an illustration, a title and a short text.', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/features-three-cards. */
+	__( 'features', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/features-three-cards. */
+	__( 'cards', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/features-three-cards. */
+	__( 'benefits', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/features-three-cards. */
+	__( 'illustration', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: title of the pattern lite/hero-launch-rating. */
+	__( 'Launch hero with rating', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: description of the pattern lite/hero-launch-rating. */
+	__( 'Two-column hero with a stacked headline, two buttons, a star rating and a product dashboard illustration.', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/hero-launch-rating. */
 	__( 'hero', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/hero-product-launch. */
+	/* translators: Pattern Library: search keyword of the pattern lite/hero-launch-rating. */
 	__( 'launch', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/hero-product-launch. */
+	/* translators: Pattern Library: search keyword of the pattern lite/hero-launch-rating. */
 	__( 'product', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/hero-product-launch. */
+	/* translators: Pattern Library: search keyword of the pattern lite/hero-launch-rating. */
 	__( 'saas', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/hero-product-launch. */
-	__( 'header', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: title of the pattern lite/pricing-three-plans. */
-	__( 'Three pricing plans', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: description of the pattern lite/pricing-three-plans. */
-	__( 'Three plan cards with prices, feature lists and buttons, with the middle plan highlighted.', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/pricing-three-plans. */
+	/* translators: Pattern Library: search keyword of the pattern lite/hero-launch-rating. */
+	__( 'rating', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: title of the pattern lite/pricing-plans-highlight. */
+	__( 'Pricing plans with highlight', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: description of the pattern lite/pricing-plans-highlight. */
+	__( 'Three pricing plans with feature lists and buttons; the middle plan stands out on a dark card.', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/pricing-plans-highlight. */
 	__( 'pricing', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/pricing-three-plans. */
+	/* translators: Pattern Library: search keyword of the pattern lite/pricing-plans-highlight. */
 	__( 'plans', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/pricing-three-plans. */
-	__( 'price', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/pricing-three-plans. */
+	/* translators: Pattern Library: search keyword of the pattern lite/pricing-plans-highlight. */
+	__( 'table', 'wpmozo-blocks-and-addons' ),
+	/* translators: Pattern Library: search keyword of the pattern lite/pricing-plans-highlight. */
 	__( 'subscription', 'wpmozo-blocks-and-addons' ),
-	/* translators: Pattern Library: search keyword of the pattern lite/pricing-three-plans. */
-	__( 'compare', 'wpmozo-blocks-and-addons' ),
 	/* translators: Pattern Library: category label (hero). */
 	__( 'Hero', 'wpmozo-blocks-and-addons' ),
 	/* translators: Pattern Library: category label (features). */

@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import {
     PanelBody,
     SelectControl,
-    RangeControl
 } from '@wordpress/components';
 import {
 	WpmozoAlignment,
@@ -10,6 +9,7 @@ import {
 	WpmozoColorPicker,
 	WpmozoTypography,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 import { wpmozo_is_empty } from '../../../common/utils.js';
 import { useState } from '@wordpress/element';
@@ -100,17 +100,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				) }
 			/>
 			{ ! wpmozo_is_empty( attributes.toggleOneIcon ) && ( <>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.titleOneIconSize }
-					onChange={ ( newValue ) => setAttributes( { titleOneIconSize: newValue } ) }
+					rangeSizeKey="titleOneIconSize"
 					min={ 0 } max={ 200 }
+					sliderOnlyLimits
 				/>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Icon Spacing', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.titleOneIconSpacing }
-					onChange={ ( newValue ) => setAttributes( { titleOneIconSpacing: newValue } ) }
+					rangeSizeKey="titleOneIconSpacing"
 					min={ 0 } max={ 200 }
+					sliderOnlyLimits
 				/>
 				<MozoStates
 					value={hoverState}
@@ -165,17 +167,19 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				) }
 			/>
 			{ ! wpmozo_is_empty( attributes.toggleTwoIcon ) && ( <>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.titleTwoIconSize }
-					onChange={ ( newValue ) => setAttributes( { titleTwoIconSize: newValue } ) }
+					rangeSizeKey="titleTwoIconSize"
 					min={ 0 } max={ 200 }
+					sliderOnlyLimits
 				/>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Icon Spacing', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.titleTwoIconSpacing }
-					onChange={ ( newValue ) => setAttributes( { titleTwoIconSpacing: newValue } ) }
+					rangeSizeKey="titleTwoIconSpacing"
 					min={ 0 } max={ 200 }
+					sliderOnlyLimits
 				/>
 				<MozoStates
 					value={hoverState}

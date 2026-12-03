@@ -9,7 +9,6 @@ import {
 	Button,
 	PanelBody,
 	ButtonGroup,
-	RangeControl,
 	ToggleControl,
 	BaseControl,
 } from '@wordpress/components';
@@ -19,7 +18,8 @@ import {
 	WpmozoTypography,
 	WpmozoDimensions,
 	WpmozoColorPicker,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverState } ) => {
@@ -215,11 +215,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		}
 		{/* Star Rating. */}
 		<PanelBody title={ __( 'Star Rating', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel7'} onToggle={()=> handleToggle('panel7')}>
-			<RangeControl
+			<WpmozoRangeSize
+				props={ props }
 				label={ __( 'Star Font Size', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.starFontSize }
-				onChange={ ( newValue ) => setAttributes( { starFontSize: newValue } ) }
+				rangeSizeKey="starFontSize"
 				min={ 10 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker props={props}
 				label={ __( 'Star Color', 'wpmozo-blocks-and-addons' ) }
@@ -252,11 +253,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						onChange={ ( newValue ) => setAttributes( { showOpenQuoteIcon: newValue } ) }
 					/>
 					{ attributes.showOpenQuoteIcon && <>
-						<RangeControl
+						<WpmozoRangeSize
+							props={ props }
 							label={ __( 'Quote Icon Size', 'wpmozo-blocks-and-addons' ) }
-							value={ attributes.openQuoteIconSize }
-							onChange={ ( newValue ) => setAttributes( { openQuoteIconSize: newValue } ) }
+							rangeSizeKey="openQuoteIconSize"
 							min={ 1 } max={ 350 } step={ 1 }
+							sliderOnlyLimits
 						/>
 						<WpmozoColorPicker ColorKey="openQuoteIcon"
 							label={ __( 'Quote Icon Color', 'wpmozo-blocks-and-addons' ) }
@@ -274,11 +276,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						onChange={ ( newValue ) => setAttributes( { showCloseQuoteIcon: newValue } ) }
 					/>
 					{ attributes.showCloseQuoteIcon && <>
-						<RangeControl
+						<WpmozoRangeSize
+							props={ props }
 							label={ __( 'Quote Icon Size', 'wpmozo-blocks-and-addons' ) }
-							value={ attributes.closeQuoteIconSize }
-							onChange={ ( newValue ) => setAttributes( { closeQuoteIconSize: newValue } ) }
+							rangeSizeKey="closeQuoteIconSize"
 							min={ 1 } max={ 350 } step={ 1 }
+							sliderOnlyLimits
 						/>
 						<WpmozoColorPicker ColorKey="closeQuoteIcon"
 							label={ __( 'Quote Icon Color', 'wpmozo-blocks-and-addons' ) }
@@ -299,11 +302,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					DimensionKey='arrow'
 					DimensionsTypes={ { padding: true } }
 				/>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Arrow Font Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.arrowIconSize }
-					onChange={ ( newValue ) => setAttributes( { arrowIconSize: newValue } ) }
+					rangeSizeKey="arrowIconSize"
 					min={10} max={100} step={1}
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker props={props}
 					label={ __( 'Arrows Color', 'wpmozo-blocks-and-addons' ) }

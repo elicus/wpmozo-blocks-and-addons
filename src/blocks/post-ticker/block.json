@@ -131,12 +131,14 @@
 		"postItemHoverpadding": { "type": "object" },
 		"postItemHovermargin": { "type": "object" },
 
-		"separatorFontSize": {"type": "number","default": 20},
+		"separatorFontSize": {"type": ["string","number"],"default": 20},
+		"separatorFontSizeUnit": {"type": "string","default": "px"},
 		"postSeparatorColor": {"type": "string"},
 		"postSeparatorpadding": { "type": "object" },
 		"postSeparatormargin": { "type": "object" },
 
-		"arrowFontSize": {"type": "number","default": 18},
+		"arrowFontSize": {"type": ["string","number"],"default": 18},
+		"arrowFontSizeUnit": {"type": "string","default": "px"},
 		"arrowColor": {"type": "string"},
 		"arrowBackground": {"type":"string"},
 		"arrowborder": { "type": "object" },

@@ -17,13 +17,15 @@
 		"className": { "type": "string" },
 		"isLastChild": { "type": "boolean", "default": false },
 
-		"dividerSize": { "type": "number", "default": 0 },
+		"dividerSize": { "type": [ "string", "number" ], "default": 0 },
+		"dividerSizeUnit": { "type": "string", "default": "px" },
 		"dividerStyle": { "type": "string", "default": "solid" },
 		"dividerColor": { "type": "string", "default": "#d3d3d3" },
 		"dividermargin": { "type": "object" },
 		"dividerHideLast": { "type": "boolean", "default": false },
 
-		"titleWidth": { "type": "number", "default": 20 },
+		"titleWidth": { "type": [ "string", "number" ], "default": 20 },
+		"titleWidthUnit": { "type": "string", "default": "%" },
 		"titleAlign": { "type": "string" },
 		"titleColor": { "type": "string" },
 		"titleFont": { "type": "string" },
@@ -81,7 +83,8 @@
 		"subtitleHoverFontStyle": { "type": "string" },
 		"subtitleHoverFontWeight": { "type": "string" },
 
-		"descriptionWidth": { "type": "number", "default": 40 },
+		"descriptionWidth": { "type": [ "string", "number" ], "default": 40 },
+		"descriptionWidthUnit": { "type": "string", "default": "%" },
 		"descriptionpadding": { "type": "object", "default": { "left": "10px", "right": "10px" } },
 		"descriptionColor": { "type": "string" },
 		"descriptionFont": { "type": "string" },
@@ -111,11 +114,13 @@
 		"descriptionHoverFontStyle": { "type": "string" },
 		"descriptionHoverFontWeight": { "type": "string" },
 
-		"hoverImageSize": { "type": "number", "default": 400 },
+		"hoverImageSize": { "type": [ "string", "number" ], "default": 400 },
+		"hoverImageSizeUnit": { "type": "string", "default": "px" },
 		"hoverImageborder": { "type": "object" },
 		"hoverImageborderRadius": { "type": "object" },
 
-		"iconFontsize": { "type": "number", "default": 28 },
+		"iconFontsize": { "type": [ "string", "number" ], "default": 28 },
+		"iconFontsizeUnit": { "type": "string", "default": "px" },
 		"iconColor": { "type": "string" },
 		"iconHoverColor": { "type": "string" },
 		"wrapIsHover": { "type": "boolean", "default": false }

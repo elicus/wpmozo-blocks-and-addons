@@ -5,9 +5,14 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		'image',
 		'imagehover',
 		'caption',
-		'captionHover'
+		'captionHover',
+		'title',
+		'titleHover'
 	];
 	let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
+
+	// Overlay icon size: a saved number keeps px; a "2em"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 	const numberOfColumns = attributes.numberOfColumns || 3;
 	let finalWidth = 100 / numberOfColumns;
@@ -56,7 +61,17 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(`${blockID} .wpmozo_overlay.wpmozo_pb_inline_icon { background: transparent !important; color: transparent !important; }`);
 	}
 
-	normalcss.push( attributes.overlayIconSize ? `${blockID} .wpmozo_overlay.wpmozo_pb_inline_icon { font-size: ${attributes.overlayIconSize}px; }` : '' );
+	normalcss.push( attributes.overlayIconSize ? `${blockID} .wpmozo_overlay.wpmozo_pb_inline_icon { font-size: ${ size( attributes.overlayIconSize ) }; }` : '' );
+
+	if ( true === attributes.showTitle ) {
+		if ( attributes.titleColor || convertedStyle.title ) {
+			normalcss.push( `${blockID} .wpmozo_masonry_gallery_title, .block-${attributes.ID || clientId}-lightbox .mfp-title .wpmozo_masonry_gallery_title { ${attributes.titleColor ? `color: ${attributes.titleColor};` : ''} ${convertedStyle.title || ''} }` );
+		}
+
+		if ( attributes.titleHoverColor || convertedStyle.titleHover ) {
+			hovercss.push( `${blockID} .wpmozo_masonry_gallery_item:hover .wpmozo_masonry_gallery_title, .block-${attributes.ID || clientId}-lightbox .mfp-title .wpmozo_masonry_gallery_title:hover, ${blockID}.is_hover .wpmozo_masonry_gallery_title { ${attributes.titleHoverColor ? `color: ${attributes.titleHoverColor};` : ''} ${convertedStyle.titleHover || ''} }` );
+		}
+	}
 
 	if ( attributes.captionColor || convertedStyle.caption ) {
 		normalcss.push( `${blockID} figcaption.wp-element-caption, .block-${attributes.ID || clientId}-lightbox .mfp-title figcaption.wp-element-caption { ${attributes.captionColor ? `color: ${attributes.captionColor};` : ''} ${convertedStyle.caption || ''} }` );

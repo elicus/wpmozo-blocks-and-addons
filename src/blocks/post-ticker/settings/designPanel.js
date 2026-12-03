@@ -3,7 +3,6 @@ import {useState} from "@wordpress/element";
 import {
 	Button,
 	PanelBody,
-	RangeControl,
 	BaseControl,
 	ButtonGroup
 } from '@wordpress/components';
@@ -13,7 +12,8 @@ import {
 	WpmozoTypography,
 	WpmozoColorPicker, 
 	WpmozoDimensions,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from "../../../common/components";
 import { headingLevelsList } from '../../../common/utils.js';
 
@@ -270,11 +270,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				/>
 			</PanelBody>
 			<PanelBody title={__('Post Item Separator','wpmozo-blocks-and-addons')} className="wpmozo-typography-panel" opened={openPanel === 'panel4'} onToggle={()=> handleToggle('panel4')}>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Separator Font Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.separatorFontSize }
-					onChange={ ( newValue ) => setAttributes( { separatorFontSize: newValue } ) }
-					min={0} max={100} step={1}
+					rangeSizeKey="separatorFontSize"
+					min={ 0 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					props={props}
@@ -291,11 +292,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 
 			</PanelBody>
 			<PanelBody title={__('Arrows','wpmozo-blocks-and-addons')} className="wpmozo-typography-panel" opened={openPanel === 'panel5'} onToggle={()=> handleToggle('panel5')}>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Arrow Font Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.arrowFontSize }
-					onChange={ ( newValue ) => setAttributes( { arrowFontSize: newValue } ) }
-					min={0} max={100} step={1}
+					rangeSizeKey="arrowFontSize"
+					min={ 0 } max={ 100 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					props={props}

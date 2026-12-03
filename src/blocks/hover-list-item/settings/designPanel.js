@@ -10,7 +10,6 @@ import {
 	PanelBody,
 	BaseControl,
 	ButtonGroup,
-	RangeControl,
 	ToggleControl,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
@@ -23,6 +22,7 @@ import {
 	WpmozoDimensions,
 	WpmozoColorPicker,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 import { headingLevelsList } from '../../../common/utils.js';
@@ -126,12 +126,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		{/* Icon. */}
 		{ attributes.showIcon && ( <>
 			<PanelBody title={ __( 'Icon', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel4'} onToggle={()=> handleToggle('panel4')}>
-				<RangeControl
+				<WpmozoRangeSize
+					props={ props }
 					label={ __( 'Icon Font Size', 'wpmozo-blocks-and-addons' ) }
-					value={ attributes.iconFontsize }
-					onChange={ ( newValue ) => setAttributes( { iconFontsize: newValue } ) }
+					rangeSizeKey="iconFontsize"
 					min={ 1 } max={ 250 } step={ 1 }
-					__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+					sliderOnlyLimits
 				/>
 				<MozoStates
 					value={hoverState}

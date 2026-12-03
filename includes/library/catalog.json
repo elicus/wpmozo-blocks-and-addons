@@ -6,10 +6,149 @@
     "patterns": [
         {
             "schema": 1,
-            "slug": "hero-product-launch",
+            "slug": "contact-hours",
             "revision": 1,
-            "title": "Product launch hero",
-            "description": "Two-column launch hero with a stacked headline, two buttons, a star rating and a product illustration.",
+            "type": "section",
+            "title": "Contact details and opening hours",
+            "description": "Contact heading, email, phone and address beside a card with opening hours.",
+            "category": "contact",
+            "tags": [
+                "light"
+            ],
+            "keywords": [
+                "contact",
+                "address",
+                "hours",
+                "location"
+            ],
+            "access": "free",
+            "layout": "full",
+            "thumbnail": {
+                "file": "previews/contact-hours.1.webp",
+                "width": 800,
+                "height": 600
+            },
+            "preview": {
+                "file": "previews/contact-hours.1-full.webp",
+                "width": 1200,
+                "height": 533
+            },
+            "since": "1.10.0",
+            "order": 90,
+            "requires": {
+                "plugins": {},
+                "lite": "",
+                "wp": ">=7.1"
+            },
+            "blocks": [
+                "core/button",
+                "core/buttons",
+                "core/column",
+                "core/columns",
+                "core/group",
+                "core/heading",
+                "core/paragraph",
+                "wpmozo/business-hours"
+            ],
+            "content_sha256": "1aa7d97c3a23c342cac58cb0baabfc69a9f153d11d2ba39270398da7f2ae2bc6"
+        },
+        {
+            "schema": 1,
+            "slug": "cta-dark-band",
+            "revision": 1,
+            "type": "section",
+            "title": "Call to action band",
+            "description": "A gradient call-to-action card with a headline, a short text and a button on a dark band.",
+            "category": "call-to-action",
+            "tags": [
+                "dark"
+            ],
+            "keywords": [
+                "call to action",
+                "cta",
+                "signup",
+                "banner"
+            ],
+            "access": "free",
+            "layout": "full",
+            "thumbnail": {
+                "file": "previews/cta-dark-band.1.webp",
+                "width": 800,
+                "height": 600
+            },
+            "preview": {
+                "file": "previews/cta-dark-band.1-full.webp",
+                "width": 1200,
+                "height": 334
+            },
+            "since": "1.10.0",
+            "order": 70,
+            "requires": {
+                "plugins": {},
+                "lite": "",
+                "wp": ">=7.1"
+            },
+            "blocks": [
+                "core/group",
+                "wpmozo/call-to-action"
+            ],
+            "content_sha256": "08eea0a3e0817c809d482be7a57cc78b8b008dafb13ae1087d8c9d3dca98d4c7"
+        },
+        {
+            "schema": 1,
+            "slug": "features-three-cards",
+            "revision": 1,
+            "type": "section",
+            "title": "Three illustrated feature cards",
+            "description": "Section header above three cards, each with an illustration, a title and a short text.",
+            "category": "features",
+            "tags": [
+                "light",
+                "image-heavy"
+            ],
+            "keywords": [
+                "features",
+                "cards",
+                "benefits",
+                "illustration"
+            ],
+            "access": "free",
+            "layout": "full",
+            "thumbnail": {
+                "file": "previews/features-three-cards.1.webp",
+                "width": 800,
+                "height": 600
+            },
+            "preview": {
+                "file": "previews/features-three-cards.1-full.webp",
+                "width": 1200,
+                "height": 807
+            },
+            "since": "1.10.0",
+            "order": 20,
+            "requires": {
+                "plugins": {},
+                "lite": "",
+                "wp": ">=7.1"
+            },
+            "blocks": [
+                "core/column",
+                "core/columns",
+                "core/group",
+                "core/heading",
+                "core/image",
+                "core/paragraph",
+                "wpmozo/fancy-heading"
+            ],
+            "content_sha256": "c930dc3ac33b25f16aa29f39e72792e3dd27735cc598073481d800f66087b1fb"
+        },
+        {
+            "schema": 1,
+            "slug": "hero-launch-rating",
+            "revision": 1,
+            "type": "section",
+            "title": "Launch hero with rating",
+            "description": "Two-column hero with a stacked headline, two buttons, a star rating and a product dashboard illustration.",
             "category": "hero",
             "tags": [
                 "light",
@@ -20,22 +159,27 @@
                 "launch",
                 "product",
                 "saas",
-                "header"
+                "rating"
             ],
             "access": "free",
             "layout": "full",
             "thumbnail": {
-                "file": "previews/hero-product-launch.1.webp",
+                "file": "previews/hero-launch-rating.1.webp",
                 "width": 800,
                 "height": 600
             },
             "preview": {
-                "file": "previews/hero-product-launch.1-full.webp",
+                "file": "previews/hero-launch-rating.1-full.webp",
                 "width": 1200,
-                "height": 677
+                "height": 688
             },
             "since": "1.10.0",
             "order": 10,
+            "requires": {
+                "plugins": {},
+                "lite": "",
+                "wp": ">=7.1"
+            },
             "blocks": [
                 "core/button",
                 "core/buttons",
@@ -47,14 +191,15 @@
                 "wpmozo/fancy-heading",
                 "wpmozo/star-rating"
             ],
-            "content_sha256": "4183e0f57f19704740153d1cb1f28931a36773a3722f247746cef4c381debdfb"
+            "content_sha256": "84428397e24d4fcdaf8b98c3dfe88455d266aef2c86355c99a37885508454d4e"
         },
         {
             "schema": 1,
-            "slug": "pricing-three-plans",
+            "slug": "pricing-plans-highlight",
             "revision": 1,
-            "title": "Three pricing plans",
-            "description": "Three plan cards with prices, feature lists and buttons, with the middle plan highlighted.",
+            "type": "section",
+            "title": "Pricing plans with highlight",
+            "description": "Three pricing plans with feature lists and buttons; the middle plan stands out on a dark card.",
             "category": "pricing",
             "tags": [
                 "light"
@@ -62,24 +207,28 @@
             "keywords": [
                 "pricing",
                 "plans",
-                "price",
-                "subscription",
-                "compare"
+                "table",
+                "subscription"
             ],
             "access": "free",
             "layout": "full",
             "thumbnail": {
-                "file": "previews/pricing-three-plans.1.webp",
+                "file": "previews/pricing-plans-highlight.1.webp",
                 "width": 800,
                 "height": 600
             },
             "preview": {
-                "file": "previews/pricing-three-plans.1-full.webp",
+                "file": "previews/pricing-plans-highlight.1-full.webp",
                 "width": 1200,
-                "height": 863
+                "height": 783
             },
             "since": "1.10.0",
-            "order": 20,
+            "order": 60,
+            "requires": {
+                "plugins": {},
+                "lite": "",
+                "wp": ">=7.1"
+            },
             "blocks": [
                 "core/button",
                 "core/buttons",
@@ -90,7 +239,7 @@
                 "core/paragraph",
                 "wpmozo/pricing-table"
             ],
-            "content_sha256": "38f0c96746b910506982b04b6ade73dc3bb1a211d7bc7b3d8a22ae1201d5ea3f"
+            "content_sha256": "1007dc39de4a7f24b7354c0ac054d3313df8934d17a96878038bcc8999ab3945"
         }
     ]
 }

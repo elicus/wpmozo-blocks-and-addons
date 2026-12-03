@@ -12,6 +12,9 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		];
 	let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
 
+	// Sizes: a number keeps px (same CSS as before); a "0.1em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+
 	let normalcss = [],
 	hovercss = [],
 	cssExtras = [];
@@ -62,7 +65,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		( attributes.highlighterColor || attributes.stockWidth || attributes.stockPaintAnimationDelay || attributes.strokePaintAnimationDuration )
 		? `.wpmozo-bna-text-highlighter-inner-wrapper svg path {
 				${attributes.highlighterColor ? `stroke: ${attributes.highlighterColor};` : ''}
-				${attributes.stockWidth ? `stroke-width: ${attributes.stockWidth}px;` : ''}
+				${attributes.stockWidth ? `stroke-width: ${size( attributes.stockWidth )};` : ''}
 				${attributes.stockPaintAnimationDelay ? `animation-delay: ${attributes.stockPaintAnimationDelay}s;` : ''}
 				${attributes.strokePaintAnimationDuration ? `animation-duration: ${attributes.strokePaintAnimationDuration}s;` : ''}
 			}`
@@ -72,7 +75,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		( attributes.highlighterHoverColor || attributes.stockWidthHover )
 		? `.wpmozo-bna-text-highlighter-wrapper:hover svg path${isEditor('.wpmozo-bna-text-highlighter-wrapper svg path')} {
 				${attributes.highlighterHoverColor ? `stroke: ${attributes.highlighterHoverColor};` : ''}
-				${attributes.stockWidthHover ? `stroke-width: ${attributes.stockWidthHover}px;` : ''}
+				${attributes.stockWidthHover ? `stroke-width: ${size( attributes.stockWidthHover )};` : ''}
 			}`
 		: ''
 	);

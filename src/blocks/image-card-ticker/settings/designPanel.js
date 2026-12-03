@@ -11,7 +11,8 @@ import {
 	WpmozoTypography,
 	WpmozoDimensions,
 	WpmozoBorder,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 export const DesignPanel = ({ attributes, setAttributes, hoverState, setHoverState }) => {
@@ -28,21 +29,23 @@ export const DesignPanel = ({ attributes, setAttributes, hoverState, setHoverSta
 			<PanelBody title={__('Container', 'wpmozo-blocks-and-addons')} className="wpmozo-typography-panel" opened={openPanel === 'panel1'} onToggle={()=> handleToggle('panel1')}>
 				{'marquee' === attributes.tickerLayout && ('top' === attributes.marqueeDirection || 'bottom' === attributes.marqueeDirection) && (
 					<>
-						<RangeControl
-							label={__('Container Box Height (px)', 'wpmozo-blocks-and-addons')}
-							value={attributes.marquee_wrap_height}
-							onChange={(newValue) => setAttributes({marquee_wrap_height: newValue})}
+						<WpmozoRangeSize
+							props={props}
+							label={__('Container Box Height', 'wpmozo-blocks-and-addons')}
+							rangeSizeKey="marquee_wrap_height"
 							min={1} step={1} max={1000}
+							sliderOnlyLimits
 						/>
 					</>
 				)}
 				{'3d_circular' === attributes.tickerLayout && (
 					<>
-						<RangeControl
-							label={__('Container Box Height (px)', 'wpmozo-blocks-and-addons')}
-							value={attributes.circle3d_wrap_height}
-							onChange={(newValue) => setAttributes({circle3d_wrap_height: newValue})}
+						<WpmozoRangeSize
+							props={props}
+							label={__('Container Box Height', 'wpmozo-blocks-and-addons')}
+							rangeSizeKey="circle3d_wrap_height"
 							min={1} step={1} max={1000}
+							sliderOnlyLimits
 						/>
 					</>
 				)}

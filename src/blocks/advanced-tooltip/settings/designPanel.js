@@ -20,7 +20,8 @@ import {
 	WpmozoColorPicker, 
 	WpmozoIconpicker, 
 	WpmozoDimensions,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from "../../../common/components";
 import {headingLevelsList} from '../../../common/utils.js';
 
@@ -177,11 +178,12 @@ export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverStat
 				)}
 				{'image' === attributes.trigerElement && (
 					<>
-						<RangeControl
-							label={__('Trigger Image Width (%)', 'wpmozo-blocks-and-addons')}
-							value={attributes.triggerImageWidth}
-							onChange={(newValue) => setAttributes({triggerImageWidth: newValue})}
+						<WpmozoRangeSize
+							props={props}
+							label={__('Trigger Image Width', 'wpmozo-blocks-and-addons')}
+							rangeSizeKey="triggerImageWidth"
 							min={1} step={1} max={100}
+							sliderOnlyLimits
 						/>
 					</>
 				)}
@@ -215,7 +217,7 @@ export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverStat
 						/>
 						<MozoStates
 							value = {hoverState}
-							title={ __( 'Icon Size(px)', 'wpmozo-blocks-and-addons' ) }
+							title={ __( 'Icon Size', 'wpmozo-blocks-and-addons' ) }
 							onChange={ ( isHover ) =>  (
 									isHover ?  setHoverState(true) : setHoverState(false),
 									setAttributes({wrapIsHover: !hoverState})
@@ -223,16 +225,12 @@ export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverStat
 									
 							}
 							control={ ( isHover ) => (
-								<RangeControl
-									label={__(' ', 'wpmozo-blocks-and-addons')}
-									value={ isHover ? attributes.triggerIconSizeHover : attributes.triggerIconSize }
-									onChange={ ( newValue ) => setAttributes(
-										isHover
-											? { triggerIconSizeHover: newValue }
-											: { triggerIconSize: newValue }
-									) }
+								<WpmozoRangeSize
+									key={ isHover ? 'triggerIconSizeHover' : 'triggerIconSize' }
+									props={props}
+									rangeSizeKey={ isHover ? 'triggerIconSizeHover' : 'triggerIconSize' }
 									min={0} step={2} max={200}
-									allowReset={true}
+									sliderOnlyLimits
 								/>
 							) }
 						/>
@@ -306,11 +304,12 @@ export const DesignPanel = ({attributes, setAttributes, hoverState, setHoverStat
 					checked={attributes.showSpeechBubble}
 					onChange={(newValue) => setAttributes({showSpeechBubble: newValue})}
 				/>
-				<RangeControl
-					label={__('Tooltip Width (px)', 'wpmozo-blocks-and-addons')}
-					value={attributes.tooltipWidth}
-					onChange={(newValue) => setAttributes({tooltipWidth: newValue})}
+				<WpmozoRangeSize
+					props={props}
+					label={__('Tooltip Width', 'wpmozo-blocks-and-addons')}
+					rangeSizeKey="tooltipWidth"
 					min={0} step={10} max={2000}
+					sliderOnlyLimits
 				/>
 				<WpmozoColorPicker
 					props={props}

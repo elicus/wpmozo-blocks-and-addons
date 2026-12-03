@@ -13,6 +13,15 @@ if ( ! function_exists( 'post_ticker_generate_dynamic_style' ) ) {
 		}
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is,
+		// minus anything that could end the declaration or rule.
+		$size = static function ( $value ) {
+			if ( is_numeric( $value ) ) {
+				return $value . 'px';
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 
 		$styles = '';
@@ -69,14 +78,14 @@ if ( ! function_exists( 'post_ticker_generate_dynamic_style' ) ) {
 			if('custom' ===  $attrs['separatorType']){
 				$styles .= "{$mainSelector} .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after{";
 				$styles .= ( ! empty( $attrs['customSeparator'] ) ? 'content: "' . ( $attrs['customSeparator'] ) . '" !important;' : '' );
-				$styles .= ( ! empty( $attrs['separatorFontSize'] ) ? "font-size: {$attrs['separatorFontSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['separatorFontSize'] ) ? 'font-size: ' . $size( $attrs['separatorFontSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['postSeparatorColor'] ) ? "color: {$attrs['postSeparatorColor']};" : '' );
 				$styles .= $block_helpers::get_padding_style( 'postSeparator', $attrs );
 				$styles .= $block_helpers::get_margin_style( 'postSeparator', $attrs );
 				$styles .= "}";
 			} else {
 				$styles .= "{$mainSelector} .wpmozo_ticker_icon_separator{vertical-align:top;";
-				$styles .= ( ! empty( $attrs['separatorFontSize'] ) ? "font-size: {$attrs['separatorFontSize']}px;" : '' );
+				$styles .= ( ! empty( $attrs['separatorFontSize'] ) ? 'font-size: ' . $size( $attrs['separatorFontSize'] ) . ';' : '' );
 				$styles .= ( ! empty( $attrs['postSeparatorColor'] ) ? "color: {$attrs['postSeparatorColor']};" : '' );
 				$styles .= $block_helpers::get_padding_style( 'postSeparator', $attrs );
 				$styles .= $block_helpers::get_margin_style( 'postSeparator', $attrs );
@@ -86,7 +95,7 @@ if ( ! function_exists( 'post_ticker_generate_dynamic_style' ) ) {
 
 		//arrow
 		$styles .= "{$mainSelector} .wpmozo_swiper_icon_prev i, {$mainSelector} .wpmozo_swiper_icon_next i{";
-		$styles .= ( ! empty( $attrs['arrowFontSize'] ) ? "font-size: {$attrs['arrowFontSize']}px;" : '' );
+		$styles .= ( ! empty( $attrs['arrowFontSize'] ) ? 'font-size: ' . $size( $attrs['arrowFontSize'] ) . ';' : '' );
 		$styles .= ( ! empty( $attrs['arrowColor'] ) ? "color: {$attrs['arrowColor']};" : '' );
 		$styles .= $block_helpers::get_border_style( 'arrow', $attrs );
 		$styles .= $block_helpers::get_padding_style( 'arrow', $attrs );

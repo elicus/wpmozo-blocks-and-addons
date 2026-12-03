@@ -21,7 +21,8 @@ import {
 	WpmozoDimensions,
 	WpmozoTypography,
 	WpmozoColorPicker,
-	MozoStates
+	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 import { headingLevelsList } from '../../../common/utils.js';
 import { useEffect, useState } from '@wordpress/element';
@@ -108,11 +109,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		</PanelBody>
 		{/* Timeline Stem. */}
 		<PanelBody title={ __( 'Timeline Stem', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={() => handleToggle('panel2')}>
-			<RangeControl
-				label={ __( 'Timeline Stem Width (px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.barSize }
-				onChange={ ( newValue ) => setAttributes( { barSize: newValue } ) }
-				min={1} step={1} max={10}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Timeline Stem Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="barSize"
+				min={ 1 } max={ 10 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker props={props}
 				label={ __( 'Stem Color', 'wpmozo-blocks-and-addons' ) }
@@ -126,11 +128,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		{/* Timeline Post. */}
 		<PanelBody title={ __( 'Timeline Post', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={() => handleToggle('panel3')}>
 			<br />
-			<RangeControl
-				label={ __( 'Featured Image Width (%)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.thumbnailSize }
-				onChange={ ( newValue ) => setAttributes( { thumbnailSize: newValue } ) }
-				min={1} step={1} max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Featured Image Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="thumbnailSize"
+				min={ 1 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoAlignment
 				label={ __( 'Featured Image Alignment', 'wpmozo-blocks-and-addons' ) }

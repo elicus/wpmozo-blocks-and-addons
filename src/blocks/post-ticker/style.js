@@ -1,6 +1,8 @@
 import { convertInlineStyleStr } from '../../common/utils.js';
 
 const generateDynamicStyle = ( { attributes, isEdit } ) => {
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 	const toConvertStyles = [
 		'tickerLabel','tickerLabelHover','postItems','postItemsHover','postItem','postItemHover','postSeparator','arrow'
 	];
@@ -72,7 +74,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 			? `.wpmozo_swiper_icon_prev i,
 				.wpmozo_swiper_icon_next i{
 					${attributes.arrowColor ? `color:${attributes.arrowColor};` : ''}
-					${attributes.arrowFontSize ? `font-size:${attributes.arrowFontSize}px;` : ''}
+					${attributes.arrowFontSize ? `font-size:${size( attributes.arrowFontSize )};` : ''}
 					${attributes.arrowBackground ? `background-color:${attributes.arrowBackground}` : ''}
 					;
 					${convertedStyle.arrow || ''}
@@ -96,7 +98,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 				(attributes.customSeparator || attributes.separatorFontSize || attributes.postSeparatorColor || convertedStyle.postSeparator)
 					? `.wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after{
 						${attributes.customSeparator ? `content: "${attributes.customSeparator}" !important;` : ''}
-						${attributes.separatorFontSize ? `font-size: ${attributes.separatorFontSize}px;` : ''}
+						${attributes.separatorFontSize ? `font-size: ${size( attributes.separatorFontSize )};` : ''}
 						${attributes.postSeparatorColor ? `color: ${attributes.postSeparatorColor};` : ''}
 						${convertedStyle.postSeparator || ''}
 					}`

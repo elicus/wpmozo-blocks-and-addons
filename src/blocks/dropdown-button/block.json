@@ -69,7 +69,8 @@
 		"buttonHoverFontStyle": { "type": "string" },
 		"buttonHoverFontWeight": { "type": "string" },
 
-		"submenuMinwidth": { "type": "number", "default": 180 },
+		"submenuMinwidth": { "type": [ "string", "number" ], "default": 180 },
+		"submenuMinwidthUnit": { "type": "string", "default": "px" },
 		"submenupadding": { "type": "object", "default": { "top": "5px", "bottom": "5px" } },
 		"submenuBackground": { "type": "string", "default": "" },
 		"submenuBGGradient": { "type": "string" },

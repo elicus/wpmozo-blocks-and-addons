@@ -14,6 +14,15 @@ if ( ! function_exists( 'advanced_tooltip_generate_dynamic_style' ) ) {
 
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
+		// Sizes: a number keeps its old unit (same CSS as before); a "2em"-style string from the unit control is used
+		// as it is, minus anything that could end the declaration or rule.
+		$clean_size = static function ( $value, $unit ) {
+			if ( is_numeric( $value ) ) {
+				return $value . $unit;
+			}
+			return trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $value ) ) );
+		};
+
 		$mainSelector = '#block-' . esc_attr( $attrs['ID'] );
 		$theme        = 'wpmozo-tippy-adt-block-' . esc_attr( $attrs['ID'] );
 
@@ -50,7 +59,7 @@ if ( ! function_exists( 'advanced_tooltip_generate_dynamic_style' ) ) {
 		if ( 'image' === $attrs['trigerElement'] ) {
 			$styles .= "{$mainSelector} .wpmozo_tooltip_trigger_image{";
 			$styles .= "cursor:pointer;";
-			$styles .= ( ! empty( $attrs['triggerImageWidth'] ) ? "cursor:pointer;width: {$attrs['triggerImageWidth']}%;" : '' );
+			$styles .= ( ! empty( $attrs['triggerImageWidth'] ) ? 'cursor:pointer;width: ' . $clean_size( $attrs['triggerImageWidth'], '%' ) . ';' : '' );
 			$styles .= "}";
 		}
 
@@ -62,12 +71,12 @@ if ( ! function_exists( 'advanced_tooltip_generate_dynamic_style' ) ) {
 			$styles .= "{$mainSelector} .wpmozo_tooltip_trigger_icon{";
 			$styles .= "cursor:pointer;transition:all 300ms;";
 			$styles .= ( ! empty( $attrs['triggerIconColor'] ) ? "color: {$attrs['triggerIconColor']};" : '' );
-			$styles .= ( ! empty( $attrs['triggerIconSize'] ) ? "font-size: {$attrs['triggerIconSize']}px;" : '' );
+			$styles .= ( ! empty( $attrs['triggerIconSize'] ) ? 'font-size: ' . $clean_size( $attrs['triggerIconSize'], 'px' ) . ';' : '' );
 			$styles .= "}";
 			$styles .= "{$mainSelector} .wpmozo_tooltip_trigger_icon:hover{";
 			$styles .= "cursor:pointer;transition:all 300ms;";
 			$styles .= ( ! empty( $attrs['triggerIconHoverColor'] ) ? "color: {$attrs['triggerIconHoverColor']};" : '' );
-			$styles .= ( ! empty( $attrs['triggerIconSizeHover'] ) ? "font-size: {$attrs['triggerIconSizeHover']}px;" : '' );
+			$styles .= ( ! empty( $attrs['triggerIconSizeHover'] ) ? 'font-size: ' . $clean_size( $attrs['triggerIconSizeHover'], 'px' ) . ';' : '' );
 			$styles .= "}";
 		}
 

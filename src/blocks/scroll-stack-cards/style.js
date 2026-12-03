@@ -89,7 +89,10 @@ const generateDynamicStyle = ({ attributes, isEdit }) => {
 
 	//Card Item style
 	normalcss.push(convertedStyle.cardItem ? `.wp-block-wpmozo-scroll-stack-cards-item{${convertedStyle.cardItem}}`: '');
-	normalcss.push('horizontal' === attributes.layout && attributes.cardItemWidth ? `.wpmozo-bna-scroll-stack-cards-item-inner { width: ${attributes.cardItemWidth}; `: '');
+	// cardItemWidth is a bare number (older posts, default) or a "350px"-style string from WpmozoRangeSize.
+	const cardItemWidth = wpmozo_is_empty( attributes.cardItemWidth ) ? '' : String( attributes.cardItemWidth ).trim();
+	const cardItemWidthCss = /^-?(\d+\.?\d*|\.\d+)$/.test( cardItemWidth ) ? `${ cardItemWidth }px` : cardItemWidth;
+	normalcss.push('horizontal' === attributes.layout && attributes.cardItemWidth && cardItemWidthCss ? `.wpmozo-bna-scroll-stack-cards-item-inner { width: ${cardItemWidthCss}; }`: '');
 
 	normalcss.push(
 		( attributes.buttonTextColor || attributes.buttonBackgroundColor || convertedStyle.button )

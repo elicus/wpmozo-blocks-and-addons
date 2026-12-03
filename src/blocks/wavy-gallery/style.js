@@ -1,6 +1,8 @@
 import { convertInlineStyleStr } from '../../common/utils.js';
 
 const generateDynamicStyle = ( { attributes } ) => {
+	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 	const toConvertStyles = [
 		'lightboxTitle','container'
 	];
@@ -14,13 +16,13 @@ const generateDynamicStyle = ( { attributes } ) => {
 	normalcss.push(
 		( attributes.imagesHeight || attributes.imagesWidth )
 		? `.wpmozo_wavy_gallery_item{
-			${attributes.imagesHeight ? `height:${attributes.imagesHeight}px;` : ''}
-			${attributes.imagesWidth ? `width:${attributes.imagesWidth}px;` : ''}
+			${attributes.imagesHeight ? `height:${size( attributes.imagesHeight )};` : ''}
+			${attributes.imagesWidth ? `width:${size( attributes.imagesWidth )};` : ''}
 		}`
 		: ''
 	);
 
-	normalcss.push( attributes.imagesGap ? `.wpmozo_wavy_gallery_items{ gap:${attributes.imagesGap}px; }` : '' );
+	normalcss.push( attributes.imagesGap ? `.wpmozo_wavy_gallery_items{ gap:${size( attributes.imagesGap )}; }` : '' );
 	
 	normalcss.push( convertedStyle.container ? `.wpmozo_wavy_gallery_wrapper{ ${convertedStyle.container} }` : '' );
 

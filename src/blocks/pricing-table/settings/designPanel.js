@@ -6,8 +6,7 @@ import {
 	ButtonGroup,
 	Button,
 	ToggleControl,
-	SelectControl,
-	RangeControl
+	SelectControl
 } from "@wordpress/components";
 import {
 	WpmozoAlignment,
@@ -226,23 +225,26 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				onChange={ ( newValue ) => setAttributes( { feturesAlign: newValue } ) }
 				value={ attributes.feturesAlign }
 			/>
-			<RangeControl
-				label={__('Features Spacing (px)', 'wpmozo-blocks-and-addons')}
-				value={attributes.featuresSpacing}
-				onChange={(newValue) => setAttributes({featuresSpacing: newValue})}
-				min={0} step={1} max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Features Spacing', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="featuresSpacing"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
-			<RangeControl
-				label={__('Features Margin (px)', 'wpmozo-blocks-and-addons')}
-				value={attributes.featuresMargin}
-				onChange={(newValue) => setAttributes({featuresMargin: newValue})}
-				min={0} step={1} max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Features Margin', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="featuresMargin"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
-			<RangeControl
-				label={__('Icon Font Size (px)', 'wpmozo-blocks-and-addons')}
-				value={attributes.featuresIconFontSize}
-				onChange={(newValue) => setAttributes({featuresIconFontSize: newValue})}
-				min={0} step={1} max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Icon Font Size', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="featuresIconFontSize"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 			<WpmozoColorPicker
 				ColorKey="featuresIcons"
@@ -277,11 +279,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				onChange={ ( newValue ) => setAttributes( { buttonAlign: newValue } ) }
 				value={ attributes.buttonAlign }
 			/>
-			<RangeControl
-				label={__('Button Font Size (px)', 'wpmozo-blocks-and-addons')}
-				value={attributes.buttonFontSize}
-				onChange={(newValue) => setAttributes({buttonFontSize: newValue})}
-				min={0} step={1} max={100}
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Button Font Size', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="buttonFontSize"
+				min={ 0 } max={ 100 } step={ 1 }
+				sliderOnlyLimits
 			/>
 
 

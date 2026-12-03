@@ -27,10 +27,12 @@
 
 		"itempadding": { "type": "object" },
 		"itemBorderType": { "type": "string", "default": "none" },
-		"itemBorderWidth": { "type": "number" },
+		"itemBorderWidth": { "type": [ "string", "number" ] },
+		"itemBorderWidthUnit": { "type": "string", "default": "px" },
 		"borderColor": { "type": "string" },
 		"borderHoverColor": { "type": "string" },
-		"itemBorderRadius": { "type": "object" },
+		"itemBorderRadius": { "type": [ "string", "number" ] },
+		"itemBorderRadiusUnit": { "type": "string", "default": "%" },
 
 		"tooltipColor": { "type": "string","default": "" },
 		"tooltipHoverColor": { "type": "string","default": "" },

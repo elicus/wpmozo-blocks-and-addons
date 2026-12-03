@@ -33,7 +33,8 @@
 		"lightboxHoverCloseIconColor": { "type": "string", "default": "" },
 		"enableOverlay": { "type": "boolean", "default": false },
 		"overlayBackgroundColor" : { "type": "string" },
-		"overlayIconSize" : { "type": "number" },
+		"overlayIconSize" : { "type": [ "string", "number" ] },
+		"overlayIconSizeUnit" : { "type": "string", "default": "px" },
 		"overlayIconColor" : { "type": "string" },
 		"overlayIcon": { "type": "string" }
 	},

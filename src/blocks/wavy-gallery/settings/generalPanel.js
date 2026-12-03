@@ -3,12 +3,12 @@ import { __ } from "@wordpress/i18n";
 import {
 	PanelBody,
 	Notice,
-	RangeControl,
 	ToggleControl,
 } from "@wordpress/components";
 import {
 	WpmozoIconpicker,
-	WpmozoMediaUploader
+	WpmozoMediaUploader,
+	WpmozoRangeSize,
 } from '../../../common/components/index';
 
 export const GeneralPanel = ( { attributes, setAttributes } ) => {
@@ -17,23 +17,26 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 	return (
 		<>
 			<PanelBody title={ __( 'Display', 'wpmozo-blocks-and-addons' ) } initialOpen={true}>
-				<RangeControl
-					label={__('Images Width', 'wpmozo-blocks-and-addons')}
-					value={attributes.imagesWidth}
-					onChange={(newValue) => setAttributes({imagesWidth: newValue})}
-					min={10} step={1} max={300}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Images Width', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="imagesWidth"
+					min={ 10 } max={ 300 } step={ 1 }
+					sliderOnlyLimits
 				/>
-				<RangeControl
-					label={__('Images Height', 'wpmozo-blocks-and-addons')}
-					value={attributes.imagesHeight}
-					onChange={(newValue) => setAttributes({imagesHeight: newValue})}
-					min={10} step={1} max={700}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Images Height', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="imagesHeight"
+					min={ 10 } max={ 700 } step={ 1 }
+					sliderOnlyLimits
 				/>
-				<RangeControl
-					label={__('Images Gap', 'wpmozo-blocks-and-addons')}
-					value={attributes.imagesGap}
-					onChange={(newValue) => setAttributes({imagesGap: newValue})}
-					min={0} step={1} max={150}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Images Gap', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="imagesGap"
+					min={ 0 } max={ 150 } step={ 1 }
+					sliderOnlyLimits
 				/>
 				<ToggleControl
 					label={__('Show Caption on Lightbox', 'wpmozo-blocks-and-addons')}

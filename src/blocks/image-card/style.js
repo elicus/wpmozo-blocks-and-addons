@@ -18,7 +18,14 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 		'containerHover',
 		'icon'
     ];
-    let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
+	// Icon size: a "2em"-style string from the unit control is used as it is; a number (or numeric string) keeps px.
+	const isUnit = ( value ) => 'string' === typeof value && '' !== value && isNaN( value );
+	const size = ( value ) => ( isUnit( value ) ? value : `${ value }px` );
+	// Half of the icon size, negated, for the margin-top calc(): numbers keep the old `-Npx`; unit strings divide in CSS.
+	const negHalf = ( value ) => ( isUnit( value ) ? `${ value } / -2` : `-${ value / 2 }px` );
+	// The `icon` style key also picks up iconFontSize (a unitless font-size on the wrapper, ignored by browsers). Keep that
+	// for numbers, but leave a unit string out so it cannot set the wrapper's font-size and make an em icon size compound.
+    let convertedStyle = convertInlineStyleStr(toConvertStyles, isUnit( attributes.iconFontSize ) ? { ...attributes, iconFontSize: undefined } : attributes);
 
     let buttonMediaPosition = attributes.buttonMediaPosition,
     	buttonAddi = convertedStyle.buttonText + convertedStyle.buttonDimensions;
@@ -277,7 +284,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 						normalcss.push(
 							( attributes.iconFontSize || attributes.contentpadding?.top ) 
 							? `.wpmozo-bna-image-card-icon-wrapper {
-									margin-top : calc( ${(attributes.iconFontSize ? "-"+attributes.iconFontSize/2+"px" : "-16px") + " - " + (attributes.contentpadding?.top ? attributes.contentpadding.top : "0px") } ) ;
+									margin-top : calc( ${(attributes.iconFontSize ? negHalf( attributes.iconFontSize ) : "-16px") + " - " + (attributes.contentpadding?.top ? attributes.contentpadding.top : "0px") } ) ;
 								}`
 							: ''
 						);
@@ -287,7 +294,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 					normalcss.push(
 						( attributes.iconFontSize || attributes.contentpadding.top ) 
 						? `.wpmozo-bna-image-card-icon-wrapper {
-								margin-top : calc( ${(attributes.iconFontSize ? "-"+attributes.iconFontSize/2+"px" : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
+								margin-top : calc( ${(attributes.iconFontSize ? negHalf( attributes.iconFontSize ) : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
 							}`
 						: ''
 					);
@@ -297,7 +304,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 					normalcss.push(
 						( attributes.iconFontSize || attributes.contentpadding.top ) 
 						? `.wpmozo-bna-image-card-icon-wrapper {
-								margin-top : calc( ${(attributes.iconFontSize ? "-"+attributes.iconFontSize/2+"px" : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
+								margin-top : calc( ${(attributes.iconFontSize ? negHalf( attributes.iconFontSize ) : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
 							}`
 						: ''
 					);
@@ -305,10 +312,10 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 				normalcss.push(
 					( fontSize ) 
 					? `.wpmozo-bna-image-card-icon-inner-wrap {
-							width: calc(${fontSize}px + ${fontSize / 1.15}px);
+							width: ${ isUnit( fontSize ) ? `calc(${fontSize} + ${fontSize} / 1.15)` : `calc(${fontSize}px + ${fontSize / 1.15}px)` };
 						}
 						.wpmozo-bna-image-card-icon-inner-wrap i {
-							font-size: ${fontSize}px;
+							font-size: ${size( fontSize )};
 						}`
 					: ''
 				);
@@ -327,7 +334,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 					( fontSize || (showBorder && borderColor) || iconBg ) 
 					? `.wpmozo-bna-image-card-icon-wrapper i {
 							${showBorder && borderColor ? `border: 2px solid ${borderColor};` : ''}
-							${fontSize ? `font-size: ${fontSize}px;` : ''}
+							${fontSize ? `font-size: ${size( fontSize )};` : ''}
 							${iconBg ? `background-color: ${iconBg};` : ''}
 						}`
 					: ''
@@ -335,14 +342,14 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 				normalcss.push(
 					( attributes.iconFontSize || attributes.contentpadding.top || showBorder ) 
 					? `.wpmozo-bna-image-card-icon-wrapper {
-							margin-top : calc( ${(attributes.iconFontSize ? "-"+attributes.iconFontSize/2+"px" : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } - ${showBorder ? "18px" : "16px"} ) ;
+							margin-top : calc( ${(attributes.iconFontSize ? negHalf( attributes.iconFontSize ) : "-16px") + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } - ${showBorder ? "18px" : "16px"} ) ;
 						}`
 					: ''
 				);
 			}
 		} else if ( ! hasStyleIcon ) {
 			if ( hasFontSize ) {
-				normalcss.push(fontSize ? `.wpmozo-bna-image-card-icon-wrapper i { font-size: ${fontSize}px; }` : '');
+				normalcss.push(fontSize ? `.wpmozo-bna-image-card-icon-wrapper i { font-size: ${size( fontSize )}; }` : '');
 				
 				if ( showBorder ) {
 					normalcss.push(attributes.shapeBorderColor ? `.wpmozo-bna-image-card-icon-wrapper i {
@@ -351,7 +358,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 					normalcss.push(
 						( attributes.iconFontSize || attributes.contentpadding.top ) 
 						? `.wpmozo-bna-image-card-icon-wrapper {
-								margin-top : calc( -${attributes.iconFontSize/2 + "px - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } - 7px ) ;
+								margin-top : calc( ${negHalf( attributes.iconFontSize ) + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } - 7px ) ;
 							}`
 						: ''
 					);
@@ -359,7 +366,7 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 					normalcss.push(
 						( attributes.iconFontSize || attributes.contentpadding.top ) 
 						? `.wpmozo-bna-image-card-icon-wrapper {
-								margin-top : calc( -${attributes.iconFontSize/2 + "px - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
+								margin-top : calc( ${negHalf( attributes.iconFontSize ) + " - " + (attributes.contentpadding.top ? attributes.contentpadding.top : "0px") } ) ;
 							}`
 						: ''
 					);

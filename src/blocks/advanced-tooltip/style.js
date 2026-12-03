@@ -1,5 +1,5 @@
 import {convertInlineStyleStr} from '../../common/utils.js';
-const generateDynamicStyle = ({attributes}) => {
+const generateDynamicStyle = ({attributes, isEdit}) => {
 
     const toConvertStyles = [
             'button',
@@ -9,6 +9,9 @@ const generateDynamicStyle = ({attributes}) => {
 			'tooltip'
         ];
     let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
+	// Sizes: a "2em"-style string from the unit control is used as it is; a bare number keeps its old unit.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
+	const percent = ( value ) => ( 'string' === typeof value ? value : `${ value }%` );
 
     let normalcss = [],
 		hovercss = [],
@@ -50,7 +53,7 @@ const generateDynamicStyle = ({attributes}) => {
 
 		normalcss.push( 
 			attributes.triggerImageWidth 
-			? `.wpmozo_tooltip_trigger_image{cursor:pointer; width:${attributes.triggerImageWidth}%;}` 
+			? `.wpmozo_tooltip_trigger_image{cursor:pointer; width:${percent( attributes.triggerImageWidth )};}` 
 			: '' 
 		);
 	}
@@ -69,7 +72,7 @@ const generateDynamicStyle = ({attributes}) => {
 			? `.wpmozo_tooltip_trigger_icon{
 				cursor:pointer;
 					${attributes.triggerIconColor ? `color:${attributes.triggerIconColor};` : ''} 
-					${attributes.triggerIconSize ? `font-size:${attributes.triggerIconSize}px;` : ''} 
+					${attributes.triggerIconSize ? `font-size:${size( attributes.triggerIconSize )};` : ''} 
 					transition:all 300ms;
 				}` 
 			: `.wpmozo_tooltip_trigger_icon{
@@ -81,7 +84,7 @@ const generateDynamicStyle = ({attributes}) => {
 			(attributes.triggerIconHoverColor || attributes.triggerIconSizeHover) 
 			? `.wpmozo_tooltip_trigger_icon:hover${isEditor('.wpmozo_tooltip_trigger_icon')}{
 					${attributes.triggerIconHoverColor ? `color:${attributes.triggerIconHoverColor};` : ''} 
-					${attributes.triggerIconSizeHover ? `font-size:${attributes.triggerIconSizeHover}px;` : ''} 
+					${attributes.triggerIconSizeHover ? `font-size:${size( attributes.triggerIconSizeHover )};` : ''} 
 				}` 
 			: ''
 		);

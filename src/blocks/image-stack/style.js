@@ -16,6 +16,9 @@ const generateDynamicStyle = ({attributes, clientId, isEdit}) => {
 		? `.wpmozo-image-stack-wrap{justify-content: ${alignment};}` : ''
 	);
 
+	// Border width and radius: a saved number keeps its old unit (same saved CSS);
+	// a "2px"/"1rem"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value, unit ) => ( 'string' === typeof value ? value : `${ value }${ unit }` );
 	const borderWidth = attributes.itemBorderWidth ?? 1;
 	const borderType = (attributes.itemBorderType && 'none' !== attributes.itemBorderType) ? attributes.itemBorderType : 'solid';
 	const hasBorderConfig = attributes.itemBorderWidth || (attributes.itemBorderType && 'none' !== attributes.itemBorderType) || attributes.borderColor || attributes.borderHoverColor;
@@ -25,9 +28,9 @@ const generateDynamicStyle = ({attributes, clientId, isEdit}) => {
 		? `.wpmozo-image-stack-item{
 				${attributes.stackItemSize ? `width: ${attributes.stackItemSize}; height: ${attributes.stackItemSize};` : ''}
 				height: ${attributes.stackItemSize || "40px"};
-				${hasBorderConfig ? `border-width: ${borderWidth}px; border-style: ${borderType};` : ''}
+				${hasBorderConfig ? `border-width: ${ size( borderWidth, 'px' ) }; border-style: ${borderType};` : ''}
 				${attributes.borderColor ? `border-color: ${attributes.borderColor};` : ''}
-				${attributes.itemBorderRadius ? `border-radius: ${attributes.itemBorderRadius}%;` : ''}
+				${attributes.itemBorderRadius ? `border-radius: ${ size( attributes.itemBorderRadius, '%' ) };` : ''}
 				${convertedStyle.item || ''}
 			}`
 		: ''

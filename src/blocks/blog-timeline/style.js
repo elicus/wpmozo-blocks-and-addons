@@ -21,6 +21,9 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	    hovercss = [],
 	    cssExtras = [];
 	const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
+	// Stem and featured image widths: a saved number keeps its old unit (same saved CSS);
+	// a "1em"/"80%"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value, unit ) => ( 'string' === typeof value ? value : `${ value }${ unit }` );
 	let iconWidth = attributes.timelineIconFontSize ?? 22;
 	if ( 'none' !== attributes.tlIconShape ) {
 		// Add default 10px padding on all side.
@@ -71,7 +74,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 		( attributes.barSize || attributes.barColor )
 		? `.wpmozo_bna_stem_wrapper{
-				${attributes.barSize ? `width:${attributes.barSize}px;` : ''}
+				${attributes.barSize ? `width:${ size( attributes.barSize, 'px' ) };` : ''}
 				${attributes.barColor ? `background:${attributes.barColor};` : ''}
 			}`
 		: ''
@@ -96,7 +99,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
     normalcss.push( attributes.barFillColor ? `.wpmozo_bna_blog_stem{background: ${attributes.barFillColor}; }` : '' );
 	
 	if ( attributes.showThumbnail ) {
-		normalcss.push( attributes.thumbnailSize ? `.wpmozo_bna_blog_timeline_image_wrapper .wpmozo_bna_blog_timeline_image_link{width: ${attributes.thumbnailSize}%; }` : '' );
+		normalcss.push( attributes.thumbnailSize ? `.wpmozo_bna_blog_timeline_image_wrapper .wpmozo_bna_blog_timeline_image_link{width: ${ size( attributes.thumbnailSize, '%' ) }; }` : '' );
 
 		normalcss.push( attributes.thumbnailAlign ? `.wpmozo_bna_blog_timeline_image_wrapper{text-align: ${attributes.thumbnailAlign}; }` : '' );
 	}

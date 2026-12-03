@@ -9,6 +9,8 @@ const generateDynamicStyle = ({attributes, clientId, isEdit}) => {
 			'arrow'
 		];
 	let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
+	// Sizes: a "2em"-style string from the unit control is used as it is; a bare number keeps px.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 	let normalcss = [],
 	hovercss = [],
@@ -19,8 +21,8 @@ const generateDynamicStyle = ({attributes, clientId, isEdit}) => {
 	normalcss.push(
 		( attributes.logoWidth || attributes.logoHeight )
 		? `${blockID} .logo-img {
-				${attributes.logoWidth ? `width: ${attributes.logoWidth}px;` : ''}
-				${attributes.logoHeight ? `height: ${attributes.logoHeight}px;` : ''}
+				${attributes.logoWidth ? `width: ${size( attributes.logoWidth )};` : ''}
+				${attributes.logoHeight ? `height: ${size( attributes.logoHeight )};` : ''}
 			}`
 		: ''
 	);

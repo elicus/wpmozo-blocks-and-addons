@@ -21,12 +21,14 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		hovercss = [],
 		cssExtras = [];
 	const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
+	// Sizes: a saved number keeps its old unit (same saved CSS); a "12rem"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value, unit ) => ( 'string' === typeof value ? value : `${ value }${ unit }` );
 	
 	normalcss.push(
 		( titleAlign || attributes.titleWidth ) 
 		? `.wpmozo_bna_hover_list_title_wrapper{
 				${ titleAlign ? `justify-content: ${ titleAlign } !important;` : '' }
-				${ attributes.titleWidth ? `flex: 0 0 ${attributes.titleWidth}% !important;` : '' }
+				${ attributes.titleWidth ? `flex: 0 0 ${ size( attributes.titleWidth, '%' ) } !important;` : '' }
 			}`
 		: ''
 	);
@@ -68,7 +70,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 		( attributes.descriptionWidth ) 
 		? `.wpmozo_bna_hover_list_description{
-				${ attributes.descriptionWidth ? `flex: 0 0 ${attributes.descriptionWidth}% !important;` : '' }
+				${ attributes.descriptionWidth ? `flex: 0 0 ${ size( attributes.descriptionWidth, '%' ) } !important;` : '' }
 			}`
 		: ''
 	);
@@ -93,8 +95,8 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 		( attributes.hoverImageSize || convertedStyle.hoverImage ) 
 		? `.wpmozo-bna-hover-list-cursor{
-				${ attributes.hoverImageSize ? `width: ${attributes.hoverImageSize}px;` : '' }
-				${ attributes.hoverImageSize ? `height: ${attributes.hoverImageSize}px;` : '' }
+				${ attributes.hoverImageSize ? `width: ${ size( attributes.hoverImageSize, 'px' ) };` : '' }
+				${ attributes.hoverImageSize ? `height: ${ size( attributes.hoverImageSize, 'px' ) };` : '' }
 				${ convertedStyle.hoverImage || '' }
 			}`
 		: ''
@@ -105,7 +107,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		normalcss.push(
 			( attributes.dividerSize || attributes.dividerStyle || attributes.dividerColor || convertedStyle.divider ) 
 			? `.wpmozo-bna-hover-list-item-divider{
-					${ attributes.dividerSize ? `border-top-width: ${attributes.dividerSize}px;` : '' }
+					${ attributes.dividerSize ? `border-top-width: ${ size( attributes.dividerSize, 'px' ) };` : '' }
 					${ attributes.dividerStyle ? `border-style: ${attributes.dividerStyle};` : '' }
 					${ attributes.dividerColor ? `border-color: ${attributes.dividerColor};` : '' }
 					${ convertedStyle.divider || '' }
@@ -120,7 +122,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 		( attributes.iconFontsize || attributes.iconColor ) 
 		? `.wpmozo_bna_hover_list_icon{
-				${ attributes.iconFontsize ? `font-size: ${attributes.iconFontsize}px;` : '' }
+				${ attributes.iconFontsize ? `font-size: ${ size( attributes.iconFontsize, 'px' ) };` : '' }
 				${ attributes.iconColor ? `color: ${attributes.iconColor};` : '' }
 			}`
 		: ''

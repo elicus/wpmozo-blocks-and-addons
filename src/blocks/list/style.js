@@ -18,6 +18,9 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	cssExtras = [];
 
 	const blockID = `#block-${attributes.ID}`;
+	// Indentation, thumbnail width, divider size: a saved number keeps px (same saved CSS);
+	// a "2em"-style string from WpmozoRangeSize is used as it is.
+	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
 	normalcss.push(
 		( attributes.iconColor || attributes.iconFontSize )
@@ -58,7 +61,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		( attributes.textColor || attributes.indentation || convertedStyle.text )
 		? `${blockID} .wpmozo-bna-list-item-text { 
 				${attributes.textColor ? `color: ${attributes.textColor};` : ''} 
-				${attributes.indentation ? `text-indent: ${attributes.indentation}px;` : ''} 
+				${attributes.indentation ? `text-indent: ${ size( attributes.indentation ) };` : ''} 
 				${convertedStyle.text || ''} 
 			}`
 		: ''
@@ -91,13 +94,13 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		: ''
 	);
 
-	normalcss.push( attributes.imageWidth ? `${blockID} .wpmozo-bna-marker-image { width: ${attributes.imageWidth}px; }` : '' );
+	normalcss.push( attributes.imageWidth ? `${blockID} .wpmozo-bna-marker-image { width: ${ size( attributes.imageWidth ) }; }` : '' );
 	
 	if ( 'default' === attributes.layout ) {
 		normalcss.push(
 			( attributes.dividerSize || attributes.dividerStyle || attributes.dividerColor || convertedStyle.divider )
 			? `${blockID} .wpmozo-bna-list-divider { 
-					${attributes.dividerSize ? `border-top-width: ${attributes.dividerSize}px;` : ''} 
+					${attributes.dividerSize ? `border-top-width: ${ size( attributes.dividerSize ) };` : ''} 
 					${attributes.dividerStyle ? `border-style: ${attributes.dividerStyle};` : ''} 
 					${attributes.dividerColor ? `border-color: ${attributes.dividerColor};` : ''} 
 					${convertedStyle.divider || ''} 
@@ -116,7 +119,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(
 			( attributes.dividerSize || attributes.dividerStyle || attributes.dividerColor || convertedStyle.divider )
 			? `${blockID} .wpmozo-bna-list-divider { 
-					${attributes.dividerSize ? `border-right-width: ${attributes.dividerSize}px;` : ''} 
+					${attributes.dividerSize ? `border-right-width: ${ size( attributes.dividerSize ) };` : ''} 
 					${attributes.dividerStyle ? `border-style: ${attributes.dividerStyle};` : ''} 
 					${attributes.dividerColor ? `border-color: ${attributes.dividerColor};` : ''} 
 					${convertedStyle.divider || ''} 
@@ -165,11 +168,12 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	} else {
 		normalcss.push(`${blockID} .list-item-wrap {align-items: center;width: 100%;}`);
 		if('right'=== attributes.listAlignment){
-			normalcss.push(`${blockID} .list-item-wrap {grid-template-columns: 1fr auto auto;} ${blockID} .wpmozo-bna-list-icon.use-icon {justify-content: flex-end; justify-self: end;} ${blockID} .wpmozo-bna-list-item-text {justify-content: flex-end; justify-self: end;}`);
+			normalcss.push(`
+				${blockID} .list-item-wrap {grid-template-columns: 1fr auto auto;} ${blockID} .wpmozo-bna-list-icon.use-icon,${blockID} .wpmozo-bna-marker-image {justify-content: flex-end; justify-self: end;} ${blockID} .wpmozo-bna-list-item-text {justify-content: flex-end; justify-self: end;}`);
 		} else if('left' === attributes.listAlignment){
-			normalcss.push(`${blockID} .list-item-wrap {grid-template-columns: auto 1fr;} ${blockID} .wpmozo-bna-list-icon.use-icon {align-items: center;justify-content: flex-start; justify-self: start;} ${blockID} .wpmozo-bna-list-item-text {align-items: center;justify-content: flex-start; justify-self: start;}`);
+			normalcss.push(`${blockID} .list-item-wrap {grid-template-columns: auto 1fr;} ${blockID} .wpmozo-bna-list-icon.use-icon,${blockID} .wpmozo-bna-marker-image {align-items: center;justify-content: flex-start; justify-self: start;} ${blockID} .wpmozo-bna-list-item-text {align-items: center;justify-content: flex-start; justify-self: start;}`);
 		} else {
-			normalcss.push(`${blockID} .list-item-wrap {grid-template-columns: 1fr 1fr;} ${blockID} .wpmozo-bna-list-icon.use-icon {align-items: center;justify-content: flex-end; justify-self: end;} ${blockID} .wpmozo-bna-list-item-text {align-items: center;justify-content: flex-start; justify-self: start;}`);
+			normalcss.push(`${blockID} .list-item-wrap {grid-template-columns: 1fr 1fr;} ${blockID} .wpmozo-bna-list-icon.use-icon,${blockID} .wpmozo-bna-marker-image {align-items: center;justify-content: flex-end; justify-self: end;} ${blockID} .wpmozo-bna-list-item-text {align-items: center;justify-content: flex-start; justify-self: start;}`);
 		}
 	}
 

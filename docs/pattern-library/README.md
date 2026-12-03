@@ -1,5 +1,7 @@
 # Pattern Library documentation (Lite)
 
+> **Project integration note (2026-12-03):** these docs come from an earlier copy of the Pattern Library and are kept as its history. What differs in this plugin (what was copied, merged and left out, and the leftovers) is listed at the top of [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+
 The Pattern Library lets editors browse ready-made sections and insert them into the block editor. Lite (`wpmozo-blocks-and-addons`) owns the library: catalog, REST routes, validation, import and UI. The Pro plugin adds its patterns through a documented contract.
 
 **Start every task with [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)**, then [handoff.md](handoff.md).

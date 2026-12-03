@@ -233,23 +233,22 @@ class Mozo_Bna_Blocks_And_Addons {
 	public function add_hooks() {
 		add_action( 'plugins_loaded', array( $this->classes['i18n'], 'load_plugin_textdomain' ) );
 		add_action( 'init', array( $this->classes['astreg'], 'wpmozo_register_scripts_and_styles' ) );
-
-		// Early priority: the shared script must print before any block editor script.
-		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_shared_editor_script' ), 1 );
 		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_block_editor_assets' ) );
-		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_library_editor_script' ) );
 		add_action( 'wp_enqueue_scripts', array( $this->classes['astreg'], 'enqueue_block_assets' ) );
-		add_action( 'enqueue_block_assets', array( $this->classes['astreg'], 'enqueue_editor_style' ) );
 
 		// Load all script.js file in footer.
 		add_action( 'wp_enqueue_scripts', array( $this->classes['astreg'], 'enqueue_block_script_in_footer' ), 20 );
 
-		// Pattern Library REST routes.
-		Mozo_Bna_Library::instance()->init_hooks();
-
 		// Use a higher priority to ensure our filter runs after others.
 		add_filter( 'upload_mimes', array( $this, 'wpmozo_custom_upload_mimes' ), 999 );
 		add_filter( 'wp_theme_json_data_theme', array( $this, 'wpmozo_override_theme_json' ), 20 );
+
+		// Early priority: the shared script must print before any block editor script.
+		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_shared_editor_script' ), 1 );
+		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_library_editor_script' ) );
+
+		// Pattern Library REST routes.
+		Mozo_Bna_Library::instance()->init_hooks();
 	}
 
 	/**
@@ -278,7 +277,6 @@ class Mozo_Bna_Blocks_And_Addons {
 			$this->load_admin_dependencies();
 			$this->add_admin_hooks();
 		}
-
 		/**
 		 * Fires once the plugin has loaded (plugins_loaded, priority 20).
 		 * Add-ons hooked later can check did_action( 'wpmozo_bna_loaded' ).

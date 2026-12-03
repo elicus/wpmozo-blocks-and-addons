@@ -57,7 +57,7 @@ function wpmozo_tool_map( $file ) {
 	if ( ! is_file( $file ) ) {
 		return array();
 	}
-	$map = wpmozo_pl_read_json( $file, false, $error );
+	$map = wpmozo_pl_read_json( $file, $error );
 	if ( null === $map ) {
 		fwrite( STDERR, "$file: $error\n" );
 		exit( 1 );

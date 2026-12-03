@@ -18,8 +18,10 @@
 
 		"switcherOrientation": { "type": "string", "default": "row" },
 		"contentValign": { "type": "string", "default": "flex-end" },
-		"itemHeight": { "type": "number", "default": 350 },
-		"responsiveHeight": { "type": "number", "default": 200 },
+		"itemHeight": { "type": [ "string", "number" ], "default": 350 },
+		"itemHeightUnit": { "type": "string", "default": "px" },
+		"responsiveHeight": { "type": [ "string", "number" ], "default": 200 },
+		"responsiveHeightUnit": { "type": "string", "default": "px" },
 
 		"hoverBlurLevel": { "type": "number", "default": 5 },
 		"transitionDuration": { "type": "number", "default": 300 },

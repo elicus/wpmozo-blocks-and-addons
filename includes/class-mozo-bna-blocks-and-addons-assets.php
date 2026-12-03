@@ -60,6 +60,14 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 			true
 		);
 
+		wp_register_script(
+			$this->plugin_name . '-editor-link-guard',
+			WPMOZO_BNA_ASSETS_DIR_URL . 'js/editor/link-guard.js',
+			array( 'wp-hooks', 'wp-compose', 'wp-element' ),
+			WPMOZO_BNA_VERSION,
+			true
+		);
+
 		wp_register_style(
 			$this->plugin_name . '-swiper-style',
 			WPMOZO_BNA_ASSETS_DIR_URL . 'css/vendors/swiper-bundle.css',
@@ -263,8 +271,9 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 
 		wp_localize_script( $this->plugin_name . '-editor-script', 'wpmozo_bna_editor_object', $all_options );
 
-		// The editor stylesheet is enqueued in enqueue_editor_style() for the editor and its canvas.
+		wp_enqueue_style( $this->plugin_name . '-editor-style' );
 		wp_enqueue_script( $this->plugin_name . '-editor-script' );
+		wp_enqueue_script( $this->plugin_name . '-editor-link-guard' );
 		wp_enqueue_style( $this->plugin_name . '-blocks-style' );
 		wp_enqueue_script( $this->plugin_name . '-tilt-script' );
 		wp_enqueue_script( $this->plugin_name . '-popper-script' );
@@ -272,22 +281,58 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 
 		// Load frontend localize variables.
 		$this->load_block_localize_variables();
+
+		// Pro plugin state for the pro controls in the Advanced tab.
+		$this->pro_status_data();
 	}
 
 	/**
-	 * Enqueue the editor stylesheet in the block editor: in the editor page (Inspector controls)
-	 * and in the editor canvas (block placeholders and appenders).
+	 * Pro plugin state for the pro controls in every block's Advanced tab
+	 * (src/common/components/advanced-panel/pro-controls.js reads `window.wpmozoBnaPro`).
 	 *
-	 * Hooked to enqueue_block_assets, which WordPress fires for both. Enqueued on
-	 * enqueue_block_editor_assets instead, the canvas only got a copy WordPress makes with a
-	 * warning that it may stop doing so. Never loaded on the front end.
+	 * status: active | inactive (installed) | missing. A control unlocks only when pro is active and at least the
+	 * control's `since` version, so controls from later pro releases stay locked on sites that didn't update pro.
 	 *
-	 * @since n.e.x.t
+	 * @since 1.9.1
 	 */
-	public function enqueue_editor_style() {
-		if ( is_admin() ) {
-			wp_enqueue_style( $this->plugin_name . '-editor-style' );
+	public function pro_status_data() {
+		$pro_file = 'wpmozo-blocks-and-addons-pro/wpmozo-blocks-and-addons-pro.php';
+
+		if ( defined( 'WPMOZO_BNA_PRO_VERSION' ) ) {
+			$status = 'active';
+		} elseif ( file_exists( WP_PLUGIN_DIR . '/' . $pro_file ) ) {
+			$status = 'inactive';
+		} else {
+			$status = 'missing';
 		}
+
+		$roles = array();
+		foreach ( wp_roles()->get_names() as $slug => $name ) {
+			$roles[] = array(
+				'slug' => $slug,
+				'name' => translate_user_role( $name ),
+			);
+		}
+
+		$data = array(
+			'status'      => $status,
+			'version'     => defined( 'WPMOZO_BNA_PRO_VERSION' ) ? WPMOZO_BNA_PRO_VERSION : '',
+			'upgradeUrl'  => 'https://wpmozoblocks.com/pricing/',
+			'activateUrl' => ( 'inactive' === $status && current_user_can( 'activate_plugins' ) )
+				? add_query_arg(
+					array(
+						'action'   => 'activate',
+						'plugin'   => rawurlencode( $pro_file ),
+						'_wpnonce' => wp_create_nonce( 'activate-plugin_' . $pro_file ),
+					),
+					self_admin_url( 'plugins.php' )
+				)
+				: '',
+			'updateUrl'   => current_user_can( 'update_plugins' ) ? self_admin_url( 'plugins.php' ) : '',
+			'roles'       => $roles,
+		);
+
+		wp_add_inline_script( 'wp-blocks', 'window.wpmozoBnaPro = ' . wp_json_encode( $data ) . ';', 'before' );
 	}
 
 	/**

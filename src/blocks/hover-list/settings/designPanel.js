@@ -6,7 +6,6 @@ import {
 	PanelBody,
 	ButtonGroup,
 	BaseControl,
-	RangeControl,
 } from '@wordpress/components';
 import {
 	WpmozoBorder,
@@ -15,6 +14,7 @@ import {
 	WpmozoTypography,
 	WpmozoColorPicker,
 	MozoStates,
+	WpmozoRangeSize,
 } from '../../../common/components';
 
 export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverState } ) => {
@@ -29,12 +29,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 	return ( <>
 		{/* Title Text. */}
 		<PanelBody title={ __( 'Title', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel1'} onToggle={()=> handleToggle('panel1')}>
-			<RangeControl
-				label={ __( 'Title Width(%)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.titleWidth }
-				onChange={ ( newValue ) => setAttributes( { titleWidth: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Title Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="titleWidth"
 				min={ 1 } max={ 100 } step={ 1 }
-				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				sliderOnlyLimits
 			/>
 			<WpmozoAlignment
 				label={ __( 'Title Alignment', 'wpmozo-blocks-and-addons' ) }
@@ -88,12 +88,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		</PanelBody>
 		{/* Description. */}
 		<PanelBody title={ __( 'Description', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={()=> handleToggle('panel3')}>
-			<RangeControl
-				label={ __( 'Description Width(%)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.descriptionWidth }
-				onChange={ ( newValue ) => setAttributes( { descriptionWidth: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Description Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="descriptionWidth"
 				min={ 1 } max={ 100 } step={ 1 }
-				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				sliderOnlyLimits
 			/>
 			<WpmozoDimensions props={ props }
 				label={ __( 'Description Padding', 'wpmozo-blocks-and-addons' ) }
@@ -124,12 +124,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		</PanelBody>
 		{/* Hover Image. */}
 		<PanelBody title={ __( 'Hover Image', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel4'} onToggle={()=> handleToggle('panel4')}>
-			<RangeControl
-				label={ __( 'Image Width(px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.hoverImageSize }
-				onChange={ ( newValue ) => setAttributes( { hoverImageSize: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="hoverImageSize"
 				min={ 10 } max={ 1000 } step={ 1 }
-				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				sliderOnlyLimits
 			/>
 			<WpmozoBorder props={props}
 				label={ __( 'Image Border', 'wpmozo-blocks-and-addons' ) }
@@ -138,12 +138,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		</PanelBody>
 		{/* Icon. */}
 		<PanelBody title={ __( 'Icon', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel5'} onToggle={()=> handleToggle('panel5')}>
-			<RangeControl
-				label={ __( 'Icon Font Size(px)', 'wpmozo-blocks-and-addons' ) }
-				value={ attributes.iconFontsize }
-				onChange={ ( newValue ) => setAttributes( { iconFontsize: newValue } ) }
+			<WpmozoRangeSize
+				props={ props }
+				label={ __( 'Icon Font Size', 'wpmozo-blocks-and-addons' ) }
+				rangeSizeKey="iconFontsize"
 				min={ 1 } max={ 250 } step={ 1 }
-				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
+				sliderOnlyLimits
 			/>
 			<MozoStates
 				value={hoverState}
