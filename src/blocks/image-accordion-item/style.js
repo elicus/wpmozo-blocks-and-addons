@@ -1,4 +1,4 @@
-import {convertInlineStyleStr, wpmozo_is_empty} from '../../common/utils.js';
+import {convertInlineStyle, convertInlineStyleStr, wpmozo_is_empty} from '../../common/utils.js';
 
 const generateDynamicStyle = ({ attributes }) => {
 
@@ -59,6 +59,9 @@ const generateDynamicStyle = ({ attributes }) => {
 		${attributes.normalItemBGImageRepeat ? `background-repeat: ${attributes.normalItemBGImageRepeat};` : '' }
 		${attributes.normalItemBGImageBlend ? `background-blend-mode: ${attributes.normalItemBGImageBlend};` : '' }
 	`);
+
+	// Border radius rounds the item panel itself (the panel clips its image and content).
+	normalcss.push( convertInlineStyle( { borderRadius: attributes.ContainerborderRadius } ) );
 
 	normalcss.push(
 		( convertedStyle.contentWrapper || convertedStyle.Container ) 
