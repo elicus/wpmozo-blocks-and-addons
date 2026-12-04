@@ -55,6 +55,12 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		cssExtras = [];
 	const isEditor = (selector) => {return isEdit ? `,&.is_hover ${selector}` : ''};
 
+	// A size with its unit: a bare number gets the size's own unit setting (px when none is set).
+	const withUnit = ( value, unit ) => {
+		const size = ( undefined === value || null === value ) ? '' : String( value ).trim();
+		return /^-?(\d+\.?\d*|\.\d+)$/.test( size ) ? `${size}${unit || 'px'}` : size;
+	};
+
 
 	normalcss.push( (attributes.flipboxWidth) ? ` .wpmozo-bna-flip-box-wrap { width: ${attributes.flipboxWidth} ; }` : '' );
 
@@ -274,7 +280,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(
 			`.wpmozo-bna-flip-box-front .wpmozo-bna-flip-box-icon-wrap i {
 				color: ${attributes.frontIconColor || 'inherit'};
-				font-size: ${attributes.frontIconSize || 'inherit'};
+				font-size: ${withUnit( attributes.frontIconSize, attributes.frontIconSizeUnit ) || 'inherit'};
 			}`
 		);
 
@@ -312,7 +318,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		normalcss.push(
 			`.wpmozo-bna-flip-box-back .wpmozo-bna-flip-box-icon-wrap i {
 				color: ${attributes.backIconColor || 'inherit'};
-				font-size: ${attributes.backIconSize || 'inherit'};
+				font-size: ${withUnit( attributes.backIconSize, attributes.backIconSizeUnit ) || 'inherit'};
 			}`
 		);
 
@@ -366,8 +372,8 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	normalcss.push(( 'image' === attributes.frontElType )
 		? 
 		`.wpmozo-bna-flip-box-front .wpmozo-bna-flip-box-image-wrap img {
-			width: ${attributes.frontImageWidth || 'auto'};
-			height: ${attributes.frontImageWidth || 'auto'};
+			width: ${withUnit( attributes.frontImageWidth, attributes.frontImageWidthUnit ) || 'auto'};
+			height: auto;
 			object-fit: cover;
 			display: block;
 			${attributes.frontImageAlignment === 'left' ? 'margin-right: auto;' : ''}
@@ -380,8 +386,8 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	normalcss.push(( 'image' === attributes.backElType )
 		? 
 		`.wpmozo-bna-flip-box-back .wpmozo-bna-flip-box-image-wrap img {
-			width: ${attributes.backImageWidth || 'auto'};
-			height: ${attributes.backImageWidth || 'auto'};
+			width: ${withUnit( attributes.backImageWidth, attributes.backImageWidthUnit ) || 'auto'};
+			height: auto;
 			object-fit: cover;
 			display: block;
 			${attributes.backImageAlignment === 'left' ? 'margin-right: auto;' : ''}
