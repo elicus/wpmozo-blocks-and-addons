@@ -7,8 +7,10 @@ export default function save({ attributes }) {
         TEMPLATE = [
             [ 'wpmozo/price-list-item', {} ] // Prefills a child block when parent is inserted
         ],
+        // Same class the editor adds, so the currency position also applies on the front end.
+        currencyPosition = ( 'right' === attributes.currencySymbolPosition ) ? ' wpmozo-bna-currency-pos-right' : '',
         wrapArgs = attributes?.ID && mergeWrapperProps( { 
-			className: 'wpmozo-bna-price-list' ,
+			className: `wpmozo-bna-price-list${currencyPosition}` ,
 			style: {}
 		}, attributes ),
 		wrapProps = wrapArgs?.wrapprops,

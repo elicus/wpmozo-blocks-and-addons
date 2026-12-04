@@ -72,7 +72,7 @@ html:not(.block-editor-iframe__html) .wpmozo-bna-price-list{
 }
 .wpmozo-bna-price-list.wpmozo-bna-currency-pos-right .wpmozo-bna-price-list-item-price-wrap {
     display: inline-flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     flex-direction: row-reverse;
     align-items: center;
 }
