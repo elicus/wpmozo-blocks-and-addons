@@ -13,7 +13,8 @@ import {
 	WpmozoColorPicker,
 	WpmozoTypography,
 	WpmozoRangeSize,
-	WpmozoBorder
+	WpmozoBorder,
+	WpmozoDimensions
 } from '../../../common/components/index';
 import { headingLevelsList } from '../../../common/utils.js';
 
@@ -80,6 +81,10 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 			<WpmozoBorder props={props}
 				BorderKey="item"
 				BorderTypes={ { border: true,radius: true } }
+			/>
+			<WpmozoDimensions props={props}
+				DimensionKey='item'
+				DimensionsTypes={ { padding: true } }
 			/>
 		</PanelBody>
 		<PanelBody title={ __( 'Icon', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel3'} onToggle={()=> handleToggle('panel3')}>
