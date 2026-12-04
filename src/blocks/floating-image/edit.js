@@ -8,6 +8,7 @@ import Inspector from './inspector';
 import generateDynamicStyle from './style';
 import { Fragment, useMemo, useEffect } from "@wordpress/element";
 import { wpmozo_is_empty, mergeWrapperProps } from '../../common/utils.js';
+import { useSelect } from '@wordpress/data';
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
  * Those files can contain any CSS code that gets applied to the editor.
@@ -27,6 +28,10 @@ export default function Edit(props) {
     wrapStyle = wrapArgs?.wrapStyle;
     
     const { images = [] } = attributes;
+    // Items inserted through a pattern or code can exist while `images` is empty. Show them instead of
+    // the image picker: hidden, they never got their IDs and were saved as "block-undefined".
+    const hasItems = useSelect( ( select ) => select( 'core/block-editor' ).getBlockCount( clientId ) > 0, [ clientId ] );
+    const showItems = ! wpmozo_is_empty( images ) || hasItems;
     const TEMPLATE = useMemo(() => {
         if (!wpmozo_is_empty(images)) {
             return images.map((image) => [
@@ -59,7 +64,7 @@ export default function Edit(props) {
     
     return (
         <Fragment>
-            { wpmozo_is_empty(images) &&
+            { ! showItems &&
                 <MediaPlaceholder
                     multiple={true}
                     gallery={false}
@@ -78,7 +83,7 @@ export default function Edit(props) {
                 />
             }
 
-            { !wpmozo_is_empty(images) &&
+            { showItems &&
                 <Fragment>
                     <Inspector attributes={attributes} setAttributes={setAttributes} />
                     <div {...blockProps}>
