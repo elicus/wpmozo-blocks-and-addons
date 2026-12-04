@@ -31,6 +31,23 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 	);
 	hovercss.push( attributes.globalTextHoverColor? `.wpmozo-bna-text-highlighter-wrapper:hover${isEditor('.wpmozo-bna-text-highlighter-wrapper')} { color: ${attributes.globalTextHoverColor};}` : '' );
 
+	// With "Wrap in heading tag", the theme styles the heading itself (colour, font size, font family),
+	// which beats the global text settings the heading would inherit from the wrapper. So the heading
+	// gets the selected colours directly, and inherits each global typography value that is set
+	// (inherit rather than a copy, so an em or % font size is not applied twice).
+	if ( attributes.wrapInHeadingTag ) {
+		const headingTypography = ( convertedStyle.global || '' ).replace( /([a-z-]+)\s*:[^;]*;/g, '$1: inherit;' );
+		normalcss.push(
+			( attributes.globalTextColor || headingTypography )
+			? `.wpmozo-bna-text-highlighter-title{
+					${attributes.globalTextColor ? `color: ${attributes.globalTextColor};` : ''}
+					${headingTypography}
+				}`
+			: ''
+		);
+		hovercss.push( attributes.globalTextHoverColor ? `.wpmozo-bna-text-highlighter-wrapper:hover .wpmozo-bna-text-highlighter-title${isEditor('.wpmozo-bna-text-highlighter-wrapper .wpmozo-bna-text-highlighter-title')} { color: ${attributes.globalTextHoverColor};}` : '' );
+	}
+
 	normalcss.push(
 		( attributes.preTextColor || convertedStyle.pre )
 		? `.wpmozo-bna-text-highlighter-pre-inner-wrapper{
