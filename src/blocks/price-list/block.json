@@ -24,7 +24,7 @@
 
         "itemBackground": { "type": "string" },
         "itemborder": { "type": "object" },
-        "itemborderRadius": { "type": "string" },
+        "itemborderRadius": { "type": [ "string", "object" ] },
 
         "dividerColor": { "type": "string" },
         "textAlignment": { "type": "string" },
@@ -39,7 +39,7 @@
 
         "thumbnailWidth": { "type": "string", "default": "100px" },
         "thumbnailborder": { "type": "object" },
-        "thumbnailborderRadius": { "type": "string" },
+        "thumbnailborderRadius": { "type": [ "string", "object" ] },
 
         "nameColor": { "type": "string" },
         "nameFont": { "type": "string" },

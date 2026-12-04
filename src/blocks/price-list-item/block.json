@@ -32,7 +32,7 @@
 
         "itemBackground": { "type": "string" },
         "itemborder": { "type": "object" },
-        "itemborderRadius": { "type": "string" },
+        "itemborderRadius": { "type": [ "string", "object" ] },
 
         "iconColor": { "type": "string" },
         "iconShapBackground": { "type": "string" },
@@ -43,7 +43,7 @@
 
 		"thumbnailAlignment": {"type": "string","default": "center"},
         "thumbnailborder": { "type": "object" },
-        "thumbnailborderRadius": { "type": "string" },
+        "thumbnailborderRadius": { "type": [ "string", "object" ] },
 
         "nameHeadingLavel": { "type": "string", "default": "h4" },
         "nameColor": { "type": "string" },
