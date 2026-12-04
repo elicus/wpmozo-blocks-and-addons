@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wpmozo_bna_panel_wrapper <?php echo esc_attr($this->proactive)?>">
 	<div class="wpmozo_bna_panel_header">
 		<div class="wpmozo_bna_panel_logo">
-			<img src="<?php echo esc_url( 'https://wpmozoblocks.com/wp-content/uploads/2025/07/wpmozo-blocks-logo.webp' ); ?>" />
+			<img src="<?php echo esc_url( WPMOZO_BNA_PLUGIN_DIR_URL . 'includes/admin/assets/images/wpmozo-blocks-logo.webp' ); ?>" alt="<?php echo esc_attr__( 'WPMozo Blocks and Addons', 'wpmozo-blocks-and-addons' ); ?>" />
 		</div>
 		<ul class="wpmozo_bna_panel_menu">
 			<?php if (!defined('WPMOZO_BNA_PRO_VERSION')){ ?>
@@ -39,13 +39,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 		</ul>
 	</div>
-	<?php //if ( !defined( 'WPMOZO_BNA_PRO_VERSION' ) ) { ?>
-	<!-- <div class="wpmozo_bna_banner">
-		<a href="https://wpmozo.com/black-friday#wpmz-bna-bf-sale" target="_blank">
-			<img src="https://cdn.wpmozoblocks.com/wpmozo-blocks-and-addons/thumbnails/sale-banner/wpmozo-sale-banner.webp">
-		</a>
-	</div> -->
-	<?php // } ?>
 	<div class="wpmozo_bna_panel_section_wrapper" >
 
 		<!-- Generatl tab. -->

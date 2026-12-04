@@ -7,6 +7,10 @@
  * @version    1.1.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 $post_title = sprintf(
 	'<a href="%1$s">%2$s</a>',
 	esc_url( get_permalink( $post_id ) ),

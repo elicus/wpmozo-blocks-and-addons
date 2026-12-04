@@ -7,6 +7,10 @@
  * @version    1.1.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 $author_id       = get_post_field( 'post_author', $post_id );
 $author_name     = get_the_author_meta( 'display_name', $author_id );
 $author_link     = get_author_posts_url( $author_id );

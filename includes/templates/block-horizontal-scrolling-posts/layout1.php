@@ -6,6 +6,11 @@
  * @copyright  2025 Elicus Technologies Private Limited
  * @version    1.1.0
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 $post_tag = '';
 if ( ! empty( $attributes['showCategories'] ) ) {
 	$categories = get_the_category( $post_id );

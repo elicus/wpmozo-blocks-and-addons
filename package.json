@@ -7,11 +7,12 @@
 	"main": "build/index.js",
 	"scripts": {
 		"build": "wp-scripts build --blocks-manifest",
+		"postbuild": "node tools/build/add-abspath-guard.js",
 		"format": "wp-scripts format",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
 		"packages-update": "wp-scripts packages-update",
-		"plugin-zip": "wp-scripts build --blocks-manifest && wp-scripts plugin-zip",
+		"plugin-zip": "npm run build && wp-scripts plugin-zip",
 		"start": "wp-scripts start --blocks-manifest"
 	},
 	"devDependencies": {
