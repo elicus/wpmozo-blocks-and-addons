@@ -33,6 +33,7 @@
         "itemBackground": { "type": "string" },
         "itemborder": { "type": "object" },
         "itemborderRadius": { "type": [ "string", "object" ] },
+        "itempadding": { "type": "object" },
 
         "iconColor": { "type": "string" },
         "iconShapBackground": { "type": "string" },
