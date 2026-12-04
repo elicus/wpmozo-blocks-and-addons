@@ -30,7 +30,7 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 					type="number"
 					min={ 0 }
 					max={ attributes.ratingOutOf || 5 }
-					step={ 0.5 }
+					step={ 0.1 }
 					onChange={ ( newValue ) => {
 						if ( newValue === '' ) {
 							setAttributes( { rating: '' } );
