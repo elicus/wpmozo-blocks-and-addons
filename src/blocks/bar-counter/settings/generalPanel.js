@@ -27,6 +27,7 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 					{ value: 'layout1', label: __( 'Bar', 'wpmozo-blocks-and-addons' ) },
 					{ value: 'layout2', label: __( 'Chunks', 'wpmozo-blocks-and-addons' ) }
 				] }
+				help={ 'layout2' === attributes.layoutType ? __( 'Shows the value as 10 separate segments, 10% each.', 'wpmozo-blocks-and-addons' ) : undefined }
 				onChange={ (newValue) => setAttributes( { layoutType: newValue } ) }
 				__next40pxDefaultSize={true} __nextHasNoMarginBottom={true}
 			/>
@@ -80,15 +81,16 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 					label={ __( 'Enable Custom Chunks Size', 'wpmozo-blocks-and-addons' ) }
 					checked={ attributes.useCustomChunksSize }
 					onChange={ (newValue) => setAttributes( { useCustomChunksSize: newValue } ) }
+					help={ true === attributes.useCustomChunksSize ? __( 'Chunk Width sets the width of each segment, so the full bar is 10 segments long. Segments shrink to fit when there is not enough room.', 'wpmozo-blocks-and-addons' ) : undefined }
 					__nextHasNoMarginBottom={true}
 				/>
 				{ true === attributes.useCustomChunksSize && ( <>
 					<WpmozoRangeSize props={props}
-						label={ __( 'Chunks Width', 'wpmozo-blocks-and-addons') }
+						label={ __( 'Chunk Width', 'wpmozo-blocks-and-addons') }
 						rangeSizeKey='useChunksWidth'
 					/>
 					<WpmozoRangeSize props={props}
-						label={ __( 'Chunks Height', 'wpmozo-blocks-and-addons') }
+						label={ __( 'Chunk Height', 'wpmozo-blocks-and-addons') }
 						rangeSizeKey='useChunksHeight'
 					/>
 				</> ) }
