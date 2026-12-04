@@ -46,6 +46,13 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 				max={100}
 				step={1}
 			/>
+			<WpmozoRangeSize props={props}
+				label={ __( 'Minimum Height', 'wpmozo-blocks-and-addons') }
+				rangeSizeKey='flipboxMinHeight'
+				min={0}
+				max={1000}
+				step={1}
+			/>
 			<WpmozoColorPicker props={props}
 				ColorKey="global"
 				ColorTypes={[ 

@@ -116,6 +116,8 @@
 		},
 		"flipboxWidth": { "type": "string", "default": "100%" },
 		"flipboxWidthUnit": { "type": "string", "default": "%" },
+		"flipboxMinHeight": { "type": "string" },
+		"flipboxMinHeightUnit": { "type": "string", "default": "px" },
 
 		"backTitle": { "type": "string", "default": "Back Title" },
 		"backHeadingLevel": { "type": "string", "default": "h2" },
