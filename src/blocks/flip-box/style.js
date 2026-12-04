@@ -64,6 +64,9 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 
 	normalcss.push( (attributes.flipboxWidth) ? ` .wpmozo-bna-flip-box-wrap { width: ${attributes.flipboxWidth} ; }` : '' );
 
+	// Minimum height of both sides, so cards placed side by side can share one height.
+	normalcss.push( withUnit( attributes.flipboxMinHeight, attributes.flipboxMinHeightUnit ) ? `.wpmozo-bna-flip-box-side { min-height: ${withUnit( attributes.flipboxMinHeight, attributes.flipboxMinHeightUnit )}; }` : '' );
+
 	normalcss.push( (attributes.globalTitleColor) ? ` .wpmozo-bna-flip-box-side .wpmozo-bna-flip-box-title { color: ${attributes.globalTitleColor}; }` : '' );
 
 	normalcss.push( (attributes.globalContentColor) ? `.wpmozo-bna-flip-box-side .wpmozo-bna-flip-box-description { color: ${attributes.globalContentColor}; }` : '' );
