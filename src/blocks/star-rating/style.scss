@@ -66,12 +66,28 @@
 .wpmozo_star_rating_star svg{
     width: 24px;
 }
+
+/*
+ * Partial icon: the filled part covers --wpmozo-star-fill of the icon
+ * (set on the icon for the exact rating, half when not set).
+ */
 .wpmozo_star_rating_half_filled_star:before{
     position: absolute;
     top: 0;
     left: 0;
-    width: 50%;
+    width: var(--wpmozo-star-fill, 50%);
     overflow: hidden;
     content: '\2605';
+}
+.wpmozo_star_rating_icon_fill{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--wpmozo-star-fill, 50%);
+    height: 100%;
+    overflow: hidden;
+}
+.wpmozo_star_rating_icon_fill svg{
+    max-width: none;
 }
 .wpmozo_star_rating_value{display:none}

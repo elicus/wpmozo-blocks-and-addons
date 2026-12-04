@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import { Fragment, useEffect, useRef } from "@wordpress/element";
+import { Fragment, useEffect } from "@wordpress/element";
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import Inspector from './inspector';
 
@@ -12,9 +12,9 @@ import Inspector from './inspector';
 import generateDynamicStyle from "./style";
 
 import {
-	isSmiley,
-	renderSVGIcon,
-	preloadSVGs,
+	getRatingData,
+	renderRatingIcons,
+	useRateIconSVGs,
 } from "./module-utils"; // import utils.
 import { mergeWrapperProps } from '../../common/utils.js';
 
@@ -52,99 +52,27 @@ const Edit = ( props ) => {
 	}, [ clientId, JSON.stringify( attributes ) ] ); // eslint-disable-line react-hooks/exhaustive-deps.
 
 	const imageUrl    = ( attributes.image ) ? attributes.image : '';
-	const rateIcon    = ( attributes.rateIcon ) ?? 'default';
 	const showRateNum = ( attributes.showRateNum ) ?? true;
-	// Track previous rateIcon and ratingOutOf to manage cache clearing.
-	const prevRateIcon = useRef( null );
-	const prevRatingOutOf = useRef( null );
 
-	// ratingOutOf (force 5 for smiley).
-	let ratingOutOf = ( attributes.ratingOutOf && '' !== attributes.ratingOutOf ) ? attributes.ratingOutOf : 5;
-	if ( isSmiley( rateIcon ) && ratingOutOf !== 5 ) {
-		ratingOutOf = 5;
-	}
+	// Exact rating (no rounding), same as save.js.
+	const { rateIcon, rating, ratingOutOf, fills } = getRatingData( attributes );
 
-	// Calculate rating rounded to .0 or .5.
-	let rating = parseFloat( attributes.rating ) ?? 5;
-	if ( rating > ratingOutOf ) {
-		rating = ratingOutOf;
-	} else {
-		const floorInt = Math.abs( parseInt( rating ) );
-		const mid = parseFloat( floorInt + 0.5 );
-		if ( rating > mid ) {
-			rating = Math.ceil( rating );
-		} else if ( rating !== floorInt ) {
-			rating = mid;
-		}
-	}
-	
-	// Preload required SVGs.
-	useEffect( () => {
-		let active = true;
-		// Detect if the icon type changed
-		const isIconChanged = prevRateIcon.current && prevRateIcon.current !== rateIcon;
-		prevRateIcon.current = rateIcon;
-		prevRatingOutOf.current = ratingOutOf;
-		// Define moods (1..ratingOutOf) and icon types.
-		const moods = Array.from( { length: ratingOutOf }, (_, i) => i + 1 );
-		const types = [ 'filled', 'half_filled', 'empty' ];
-		// Load all SVGs for this icon set, using active state wrapper to prevent race conditions.
-		preloadSVGs( rateIcon, moods, types, attributes, ( updates ) => {
-			if ( active ) {
-				setAttributes( updates );
-			}
-		}, isIconChanged );
-		return () => {
-			active = false;
-		};
-		// eslint-disable-line react-hooks/exhaustive-deps.
-	}, [ rateIcon, ratingOutOf ] );
+	// Icon SVGs for the preview, loaded into memory (not stored in attributes).
+	const iconSVGs = useRateIconSVGs( rateIcon, ratingOutOf );
 
 	let ratingWrapper = '';
 	if ( rating && rating > 0 ) {
-		let unfilled_stars  = '';
 		let rating_number   = '';
-		let stars           = [];
-		let mood            = 1;
-
-		for ( let i = 1; i <= Math.abs( parseInt( rating ) ); i++ ) {
-			if ( 'default' !== rateIcon ) {
-				stars.push( renderSVGIcon( rateIcon, 'filled', mood, null, attributes ) );
-			} else {
-				stars.push( <span className="wpmozo_star_rating_star wpmozo_star_rating_filled_star" key={`f-${i}`} /> );
-			}
-			mood++;
-		}
-		if ( rating !== Math.abs(parseInt( rating ) ) ) {
-			if ('default' !== rateIcon) {
-				stars.push( renderSVGIcon( rateIcon, 'half_filled', mood, null, attributes ) );
-			} else {
-				stars.push( <span className="wpmozo_star_rating_star wpmozo_star_rating_half_filled_star" key="hf" /> );
-			}
-			mood++;
-			unfilled_stars = ratingOutOf - Math.abs( parseInt( rating ) ) - 1;
-		} else {
-			unfilled_stars = ratingOutOf - Math.abs( parseInt( rating ) );
-		}
-
-		for ( let i = 1; i <= unfilled_stars; i++ ) {
-			if ('default' !== rateIcon) {
-				stars.push( renderSVGIcon(rateIcon, 'empty', mood, null, attributes) );
-			} else {
-				stars.push( <span className="wpmozo_star_rating_star wpmozo_star_rating_empty_star" key={`e-${i}`} /> );
-			}
-			mood++;
-		}
 
 		if ( true === showRateNum ) {
-			rating_number = <span className="wpmozo_star_rating_number">( {rating}/{ratingOutOf} )</span>;
+			rating_number = <span className="wpmozo_star_rating_number">({rating}/{ratingOutOf})</span>;
 		}
 
 		ratingWrapper = (
 			<div className="wpmozo_star_rating_rating_wrapper">
 				<span itemProp="starRating" itemScope itemType="http://schema.org/Rating">
 					<meta itemProp="ratingValue" content={ String( rating ) } />
-					<span className="wpmozo_star_rating_stars">{ stars }</span>
+					<span className="wpmozo_star_rating_stars">{ renderRatingIcons( rateIcon, fills, iconSVGs ) }</span>
 					{ rating_number }
 				</span>
 			</div>
