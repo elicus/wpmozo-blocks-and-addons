@@ -58,7 +58,7 @@
 
 .wp-block-wpmozo-bar-counter .wpmozo-bna-bar-counter .layout2 .wpmozo-bna-bar-counter-filled-bar-wrapper {
     display: flex;
-    width: 50%;
+    width: 100%;
     align-items: center
 }
 
@@ -66,9 +66,15 @@
     width: 100%!important
 }
 
+/*
+ * Each segment is a tenth of the bar (10 segments, 9 gaps of 5px).
+ * The Chunk Width setting replaces this max-width with its own value.
+ */
 .wp-block-wpmozo-bar-counter .wpmozo-bna-bar-counter-chunks {
     position: relative;
-    flex-grow: 1;
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: calc((100% - 45px) / 10);
     background: #ddd;
     margin-right: 5px;
     height: 30px;
