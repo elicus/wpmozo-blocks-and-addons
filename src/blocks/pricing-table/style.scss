@@ -35,8 +35,13 @@
     flex-flow: row-reverse;
     gap: 5px;
     font-size: 18px;
-    border: 2px solid;
+
+    /* No border until one is set in Design > Button > Border. */
+    border: 0 solid;
     border-radius: 0;
+
+    /* Block themes underline links; the button is not a text link. */
+    text-decoration: none;
     padding: 3px;
     margin: 10px;
     position: relative;

@@ -110,7 +110,7 @@ const Edit = ( props ) => {
 								<span className="wpmozo-bna-pricing-table-currency-symbol">{attributes.customSymbol} </span>
 							) }
 							{ '' !== attributes.price && (
-								<span className="wpmozo-bna-pricing-table-price">{ parseFloat( attributes.price ) }</span>
+								<span className="wpmozo-bna-pricing-table-price">{ attributes.price }</span>
 							) }
 							{ '' !== attributes.period && (
 								<>

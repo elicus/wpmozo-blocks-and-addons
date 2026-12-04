@@ -3,6 +3,15 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	// Sizes: a number keeps px (same CSS as before); a "2em"-style string from the unit control is used as it is.
 	const size = ( value ) => ( 'string' === typeof value ? value : `${ value }px` );
 
+	// Button font size with its unit: a value saved without one (16 from 1.9.0, or "16") gets the
+	// size's own unit setting, px when none is set. Used for every button rule, including the shared
+	// button typography below, which reads buttonFontSize as the button's font size.
+	const withUnit = ( value, unit ) => {
+		const sizeValue = ( undefined === value || null === value ) ? '' : String( value ).trim();
+		return /^-?(\d+\.?\d*|\.\d+)$/.test( sizeValue ) ? `${ sizeValue }${ unit || 'px' }` : sizeValue;
+	};
+	const buttonFontSize = withUnit( attributes.buttonFontSize, attributes.buttonFontSizeUnit );
+
 	const {iconFontSize, separatorColor} = attributes,
 		toConvertStyles = [
 			'title',
@@ -20,7 +29,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 			'button',
 			'buttonHover'
 		];
-	let convertedStyle = convertInlineStyleStr(toConvertStyles, attributes);
+	let convertedStyle = convertInlineStyleStr(toConvertStyles, { ...attributes, buttonFontSize });
 
 	let normalcss = [],
 	hovercss = [],
@@ -40,7 +49,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push(
 	attributes.buttonIconType === 'image'
 		? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button .wpmozo-bna-button-image img {
-			width: ${attributes.buttonFontSize ? size( attributes.buttonFontSize ) : "20px"};
+			width: ${buttonFontSize || "20px"};
 		}`
 		: ''
 	);
@@ -176,7 +185,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 	normalcss.push( attributes.iconTextColor ? `.wpmozo-bna-button-icon{ color: ${attributes.iconTextColor}; }` : '' );
 	hovercss.push( attributes.iconTextHoverColor ? `.wpmozo-bna-button:hover .wpmozo-bna-button-icon${isEditor('.wpmozo-bna-button .wpmozo-bna-button-icon')}{ color: ${attributes.iconTextHoverColor};}`: '' );
 
-	normalcss.push( attributes.buttonFontSize ? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button{ font-size: ${size( attributes.buttonFontSize )}; }` : '' );
+	normalcss.push( buttonFontSize ? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button{ font-size: ${buttonFontSize}; }` : '' );
 
 	normalcss.push( attributes.featuresIconFontSize ? `.wpmozo-bna-pricing-table-feature-icon{ font-size: ${size( attributes.featuresIconFontSize )}; }` : '' );
 
