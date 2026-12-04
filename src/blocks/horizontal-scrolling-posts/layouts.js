@@ -4,8 +4,9 @@ export const renderTestimonialLayoutOne = ( {postTitle, postExcerpt,categoriesDa
 	const classLists = ( post.class_list ) ? ( post.class_list ).join( ' ' ) : '';
 	const link = post.link;
 
+	const hasCategories = Array.isArray( categoriesData ) && categoriesData.length > 0;
 	const catTag = (
-		(categoriesData && 
+		(hasCategories &&
 			<div className="wpmozo_horizontal_scrolling_post_tag_wrapper">
 				{categoriesData.map((cat, i) => (
 					<span key={cat.id || i} className="wpmozo_horizontal_scrolling_post_tag">
@@ -89,10 +90,11 @@ export const renderTestimonialLayoutTwo = ({postTitle, postExcerpt,categoriesDat
 	const classLists = ( post.class_list ) ? ( post.class_list ).join( ' ' ) : '';
 	const link = post.link;
 
+	const hasCategories = Array.isArray( categoriesData ) && categoriesData.length > 0;
 	const catTag = (
-		((categoriesData || date) && 
+		((hasCategories || date) &&
 			<div className="wpmozo_horizontal_scrolling_post_tag_wrapper">
-				{ categoriesData.map((cat, i) => (
+				{ hasCategories && categoriesData.map((cat, i) => (
 					<span key={cat.id || i} className="wpmozo_horizontal_scrolling_post_tag">
 						<a href="javascript:void(0)">{cat.name}</a>
 						{i < categoriesData.length - 1 ? '' : ''}

@@ -126,7 +126,7 @@ $content = sprintf(
 		%3$s
 		%4$s
 	</div>',
-	$post_tag,
+	empty( $show_featured_image ) ? $post_tag : '',
 	(isset($attributes['showTtile']) && true === $attributes['showTtile']) ? $post_title : '',
 	(isset($attributes['showExcerpt']) && true === $attributes['showExcerpt']) ? $post_excerpt : '',
 	(isset($attributes['showButton']) && true === $attributes['showButton']) ? $button_html : ''
@@ -139,7 +139,7 @@ $horizontal_scrolling_posts .= sprintf(
 		%4$s
 	</div>',
 	esc_attr( $post_id ),
-	! empty( $show_featured_image ) ? ( $post_tag . $show_featured_image ) : $post_tag,
-	((isset($attributes['showTtile']) && true === $attributes['showTtile']) || (isset($attributes['showExcerpt']) && true === $attributes['showExcerpt']) || (isset($attributes['showButton']) && true === $attributes['showButton'])) ? $content : '',
+	! empty( $show_featured_image ) ? ( $post_tag . $show_featured_image ) : '',
+	(( empty( $show_featured_image ) && ! empty( $post_tag ) ) || (isset($attributes['showTtile']) && true === $attributes['showTtile']) || (isset($attributes['showExcerpt']) && true === $attributes['showExcerpt']) || (isset($attributes['showButton']) && true === $attributes['showButton'])) ? $content : '',
 	$meta_html
 );

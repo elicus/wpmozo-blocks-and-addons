@@ -124,7 +124,12 @@
 	position: absolute;
 	top: 0px;
 	left: 20px;
+	right: 20px;
 	z-index: 2;
+}
+.wp-block-wpmozo-horizontal-scrolling-posts .layout1 .wpmozo_horizontal_scrolling_post_content_wrapper .wpmozo_horizontal_scrolling_post_tag_wrapper{
+	position: static;
+	margin-bottom: 10px;
 }
 
 /* Layout 2 Specific. */
@@ -145,7 +150,9 @@
 }
 .wp-block-wpmozo-horizontal-scrolling-posts .layout2 .wpmozo_horizontal_scrolling_post_tag_wrapper{
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
+	row-gap: 5px;
 	margin-bottom: 10px;
 }
 .wp-block-wpmozo-horizontal-scrolling-posts .layout2 .wpmozo_horizontal_scrolling_post_meta_wrapper{

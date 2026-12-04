@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 import { useEffect, Fragment} from "@wordpress/element";
-import { useSelect } from '@wordpress/data';
+import { useSelect, select } from '@wordpress/data';
 import Inspector from './inspector';
 import generateDynamicStyle from "./style";
 import {
@@ -30,13 +30,28 @@ export default function Edit(props) {
 		blockProps = useBlockProps(wrapProps),
 		wrapStyle = wrapArgs?.wrapStyle;
 
-	// Ensure ID is set once (no render-time mutation).
+	// Ensure ID is set once and kept stable across reloads; only reassign it
+	// when missing or already used by an earlier block (duplicate/paste).
 	useEffect( () => {
-		if ( attributes.ID !== clientId ) {
-			setAttributes( { ID: clientId } );
-		}
+		const isIdTaken = ( id ) => {
+			if ( ! id ) {
+				return true;
+			}
+			const blockEditor = select( 'core/block-editor' );
+			const allClientIds = blockEditor.getClientIdsWithDescendants();
+			for ( const otherClientId of allClientIds ) {
+				if ( otherClientId === clientId ) {
+					return false;
+				}
+				if ( blockEditor.getBlockAttributes( otherClientId )?.ID === id ) {
+					return true;
+				}
+			}
+			return false;
+		};
+
 		const updates = {};
-		if ( attributes.ID !== clientId ) {
+		if ( isIdTaken( attributes.ID ) ) {
 			updates.ID = clientId;
 		}
 

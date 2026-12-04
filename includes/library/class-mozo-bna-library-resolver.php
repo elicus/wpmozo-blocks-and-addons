@@ -119,7 +119,7 @@ final class Mozo_Bna_Library_Resolver {
 			$data                     = $this->registry->get_source( $source );
 			$allowed                  = array( 'media', 'links', 'icons', 'demo-text', 'categories', 'tags' );
 			if ( null !== $data && in_array( $map, $allowed, true ) ) {
-				$file = $data['path'] . Mozo_Bna_Library_Registry::map_path( $map );
+				$file = Mozo_Bna_Library_Registry::map_file( $data, $map );
 				if ( is_file( $file ) ) {
 					$value = Mozo_Bna_Library_Registry::read_json( $file, self::MAX_MAP_BYTES, $error );
 					if ( null !== $error ) {

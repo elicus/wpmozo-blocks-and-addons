@@ -399,6 +399,26 @@ final class Mozo_Bna_Library {
 	}
 
 	/**
+	 * Folder that holds the pattern data of every source (catalog.json, patterns, previews, media and
+	 * the media map, in one subfolder per source: lite/, pro/). Defaults to wp-content/wpmozo-cdn/;
+	 * define WPMOZO_BNA_CDN_DIR in wp-config.php to use another folder.
+	 *
+	 * @return string Absolute path with trailing slash.
+	 */
+	public static function cdn_dir() {
+		return trailingslashit( defined( 'WPMOZO_BNA_CDN_DIR' ) ? WPMOZO_BNA_CDN_DIR : WP_CONTENT_DIR . '/wpmozo-cdn' );
+	}
+
+	/**
+	 * URL of the same folder. Defaults to wp-content/wpmozo-cdn/; define WPMOZO_BNA_CDN_URL to use another.
+	 *
+	 * @return string URL with trailing slash.
+	 */
+	public static function cdn_url() {
+		return trailingslashit( defined( 'WPMOZO_BNA_CDN_URL' ) ? WPMOZO_BNA_CDN_URL : content_url( 'wpmozo-cdn' ) );
+	}
+
+	/**
 	 * Register Lite's own source, categories and tags.
 	 *
 	 * @param Mozo_Bna_Library_Registry $registry Registry.
@@ -422,12 +442,13 @@ final class Mozo_Bna_Library {
 		$registry->register_source(
 			'lite',
 			array(
-				'contract' => Mozo_Bna_Library_Registry::CONTRACT,
-				'label'    => __( 'Free', 'wpmozo-blocks-and-addons' ),
-				'version'  => WPMOZO_BNA_VERSION,
-				'path'     => $path,
-				'url'      => WPMOZO_BNA_INC_DIR_URL . 'library/',
-				'access'   => 'free',
+				'contract'  => Mozo_Bna_Library_Registry::CONTRACT,
+				'label'     => __( 'Free', 'wpmozo-blocks-and-addons' ),
+				'version'   => WPMOZO_BNA_VERSION,
+				'path'      => self::cdn_dir() . 'lite/',
+				'maps_path' => $path,
+				'url'       => self::cdn_url() . 'lite/',
+				'access'    => 'free',
 			)
 		);
 	}
@@ -473,12 +494,12 @@ final class Mozo_Bna_Library {
 			);
 			foreach ( $this->registry()->get_sources() as $id => $data ) {
 				$parts[] = $id . ':' . $data['version'];
-				$files   = array( Mozo_Bna_Library_Registry::CATALOG_FILE );
+				$files   = array( $data['path'] . Mozo_Bna_Library_Registry::CATALOG_FILE );
 				foreach ( array( 'media', 'links', 'icons', 'demo-text' ) as $map ) {
-					$files[] = Mozo_Bna_Library_Registry::map_path( $map );
+					$files[] = Mozo_Bna_Library_Registry::map_file( $data, $map );
 				}
 				foreach ( $files as $file ) {
-					$parts[] = is_file( $data['path'] . $file ) ? (int) filemtime( $data['path'] . $file ) : 0;
+					$parts[] = is_file( $file ) ? (int) filemtime( $file ) : 0;
 				}
 			}
 			$this->environment = implode( '|', $parts );

@@ -4,7 +4,7 @@
  *
  * Usage:
  *   node tools/pattern-library/gate.cjs <site-url> <source/slug> [<source/slug> …] --log=<file.json>
- *       [--previews=lite:<Lite includes/library/>,pro:<Pro includes/library/>] [--storage-state=<file>]
+ *       [--previews=lite:<wpmozo-cdn/lite/>,pro:<wpmozo-cdn/pro/>] [--storage-state=<file>]
  *
  * For each pattern, as an administrator on a development site with the library on (and, for Pro
  * patterns, an activated licence):

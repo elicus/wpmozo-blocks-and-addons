@@ -154,6 +154,9 @@ final class Mozo_Bna_Library_Registry {
 	 *     @type string   $path        Absolute path of the source's library folder (catalog.json,
 	 *                                 patterns/<slug>/content.json, data/*.json).
 	 *     @type string   $url         URL of the same folder.
+	 *     @type string   $maps_path   Optional. Absolute path of the folder whose data/ holds the shared
+	 *                                 maps (links, icons, demo-text, categories, tags). Defaults to $path.
+	 *                                 The media map always comes from $path.
 	 *     @type string   $access      'free' or 'pro'.
 	 *     @type callable $entitlement Server-side entitlement check; required for 'pro'.
 	 *     @type array    $links       Optional. Named URLs (for example 'license', 'upgrade').
@@ -178,6 +181,13 @@ final class Mozo_Bna_Library_Registry {
 		$path = isset( $args['path'] ) && is_string( $args['path'] ) ? realpath( $args['path'] ) : false;
 		if ( false === $path || ! is_dir( $path ) ) {
 			return $this->refuse( $id, 'invalid_path', 'Source path must be an existing folder.' );
+		}
+		$maps_path = $path;
+		if ( isset( $args['maps_path'] ) && is_string( $args['maps_path'] ) ) {
+			$maps_path = realpath( $args['maps_path'] );
+			if ( false === $maps_path || ! is_dir( $maps_path ) ) {
+				return $this->refuse( $id, 'invalid_maps_path', 'Maps path must be an existing folder.' );
+			}
 		}
 		$url = isset( $args['url'] ) && is_string( $args['url'] ) ? esc_url_raw( $args['url'] ) : '';
 		if ( '' === $url ) {
@@ -207,6 +217,7 @@ final class Mozo_Bna_Library_Registry {
 			'label'       => isset( $args['label'] ) && is_string( $args['label'] ) && '' !== $args['label'] ? $args['label'] : $id,
 			'version'     => isset( $args['version'] ) && is_string( $args['version'] ) ? $args['version'] : '',
 			'path'        => trailingslashit( $path ),
+			'maps_path'   => trailingslashit( $maps_path ),
 			'url'         => trailingslashit( $url ),
 			'access'      => $access,
 			'entitlement' => 'pro' === $access ? $entitlement : null,
@@ -386,6 +397,19 @@ final class Mozo_Bna_Library_Registry {
 	 */
 	public static function map_path( $map ) {
 		return self::MAP_FOLDER . $map . '.json';
+	}
+
+	/**
+	 * Absolute path of one of a source's maps. The media map lives with the source's patterns;
+	 * the shared maps live in the source's maps folder (the same folder unless it set maps_path).
+	 *
+	 * @param array  $source Source.
+	 * @param string $map    Map name.
+	 * @return string
+	 */
+	public static function map_file( $source, $map ) {
+		$base = 'media' === $map ? $source['path'] : $source['maps_path'];
+		return $base . self::map_path( $map );
 	}
 
 	/**

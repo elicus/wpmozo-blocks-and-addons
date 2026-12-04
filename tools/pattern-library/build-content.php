@@ -3,8 +3,9 @@
  * Turn exported markup into a pattern's content file (Pattern Library authoring tool, CLI only).
  *
  * Usage:
- *   php tools/pattern-library/build-content.php --source=lite|pro --library=<source includes/library/>
- *       --lite-library=<Lite includes/library/> --slug=<slug> --in=<exported.html>
+ *   php tools/pattern-library/build-content.php --source=lite|pro --library=<wpmozo-cdn/lite/ or wpmozo-cdn/pro/>
+ *       --lite-library=<Lite plugin includes/library/ (shared maps)> [--lite-media=<wpmozo-cdn/lite/>, for pro]
+ *       --slug=<slug> --in=<exported.html>
  *
  * Writes patterns/<slug>/content.json (plain JSON, for every source), wrapping the markup as
  * { schema, id, revision, content }. The revision comes from the pattern's pattern.xml when it exists.
@@ -31,7 +32,7 @@ if ( 'cli' !== PHP_SAPI ) {
 
 require __DIR__ . '/lib/library-files.php';
 
-$opts = getopt( '', array( 'source:', 'library:', 'lite-library:', 'slug:', 'in:' ) );
+$opts = getopt( '', array( 'source:', 'library:', 'lite-library:', 'lite-media:', 'slug:', 'in:' ) );
 foreach ( array( 'source', 'library', 'lite-library', 'slug', 'in' ) as $required ) {
 	if ( empty( $opts[ $required ] ) ) {
 		fwrite( STDERR, "Missing --$required\n" );
@@ -42,6 +43,9 @@ $source  = $opts['source'];
 $slug    = $opts['slug'];
 $library = rtrim( $opts['library'], '/' ) . '/';
 $lite    = rtrim( $opts['lite-library'], '/' ) . '/';
+// Lite's media map lives with Lite's patterns in the CDN folder (wpmozo-cdn/lite/), not in the plugin:
+// for --source=lite it is --library; for --source=pro pass --lite-media=<wpmozo-cdn/lite/>.
+$lite_media = 'lite' === $source ? $library : rtrim( isset( $opts['lite-media'] ) ? $opts['lite-media'] : $lite, '/' ) . '/';
 if ( ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug ) || ! in_array( $source, array( 'lite', 'pro' ), true ) ) {
 	fwrite( STDERR, "Invalid --slug or --source\n" );
 	exit( 2 );
@@ -67,7 +71,7 @@ function wpmozo_tool_map( $file ) {
 
 $maps = array(
 	'media' => array(
-		'lite' => wpmozo_tool_map( $lite . 'data/media.json' ),
+		'lite' => wpmozo_tool_map( $lite_media . 'data/media.json' ),
 		'pro'  => 'pro' === $source ? wpmozo_tool_map( $library . 'data/media.json' ) : array(),
 	),
 	'links' => wpmozo_tool_map( $lite . 'data/links.json' ),

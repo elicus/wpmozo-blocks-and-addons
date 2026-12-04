@@ -3,8 +3,8 @@
  * Compile a source's pattern metadata (Pattern Library authoring tool, CLI only, not shipped).
  *
  * Usage:
- *   php tools/pattern-library/compile.php --source=lite|pro --library=<source includes/library/>
- *       [--lite-library=<Lite includes/library/>] [--textdomain=<domain>] [--check]
+ *   php tools/pattern-library/compile.php --source=lite|pro --library=<wpmozo-cdn/lite/ or wpmozo-cdn/pro/>
+ *       --lite-library=<Lite plugin includes/library/ (categories and tags)> [--textdomain=<domain>] [--check]
  *
  * Reads every patterns/<slug>/pattern.xml (the file authors edit), checks it against
  * schema/pattern.xsd and against its content file, and writes:
@@ -32,13 +32,13 @@ if ( 'cli' !== PHP_SAPI ) {
 require __DIR__ . '/lib/compile-catalog.php';
 
 $opts = getopt( '', array( 'source:', 'library:', 'lite-library:', 'textdomain:', 'check' ) );
-if ( empty( $opts['source'] ) || empty( $opts['library'] ) || ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $opts['source'] ) ) {
-	fwrite( STDERR, "Usage: php compile.php --source=<id> --library=<includes/library/> [--lite-library=<Lite includes/library/>] [--textdomain=<domain>] [--check]\n" );
+if ( empty( $opts['source'] ) || empty( $opts['library'] ) || empty( $opts['lite-library'] ) || ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $opts['source'] ) ) {
+	fwrite( STDERR, "Usage: php compile.php --source=<id> --library=<includes/library/> --lite-library=<Lite plugin includes/library/> [--textdomain=<domain>] [--check]\n" );
 	exit( 2 );
 }
 $source     = $opts['source'];
 $library    = rtrim( $opts['library'], '/' ) . '/';
-$lite       = rtrim( isset( $opts['lite-library'] ) ? $opts['lite-library'] : $opts['library'], '/' ) . '/';
+$lite       = rtrim( $opts['lite-library'], '/' ) . '/';
 $check      = isset( $opts['check'] );
 $textdomain = isset( $opts['textdomain'] ) ? $opts['textdomain'] : ( 'lite' === $source ? 'wpmozo-blocks-and-addons' : 'wpmozo-blocks-and-addons-' . $source );
 if ( ! is_dir( $library ) || ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $textdomain ) ) {

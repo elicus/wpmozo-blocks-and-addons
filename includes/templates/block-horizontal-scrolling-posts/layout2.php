@@ -21,10 +21,10 @@ if ( isset($attributes['showDate']) && !empty($attributes['showDate']) ) {
 }
 
 $post_tag = '';
+$cat_tags = array();
 if ( isset($attributes['showCategories']) && ! empty( $attributes['showCategories'] ) ) {
 	$categories = get_the_category( $post_id );
 	if ( ! empty( $categories ) && is_array( $categories ) ) {
-		$cat_tags = array();
 		foreach ( $categories as $category ) {
 			$cat_tags[] = sprintf(
 				'<span class="wpmozo_horizontal_scrolling_post_tag"><a href="%1$s">%2$s</a></span>',
@@ -32,20 +32,15 @@ if ( isset($attributes['showCategories']) && ! empty( $attributes['showCategorie
 				esc_html( $category->name )
 			);
 		}
-		$post_tag = sprintf(
-			'<div class="wpmozo_horizontal_scrolling_post_tag_wrapper">
-				%1$s
-				%2$s
-			</div>',
-			implode( '', $cat_tags ),
-			$date
-		);
 	}
-} else if(isset($attributes['showDate']) && ! empty( $attributes['showDate'] )) {
+}
+if ( ! empty( $cat_tags ) || ! empty( $date ) ) {
 	$post_tag = sprintf(
 		'<div class="wpmozo_horizontal_scrolling_post_tag_wrapper">
 			%1$s
+			%2$s
 		</div>',
+		implode( '', $cat_tags ),
 		$date
 	);
 }
