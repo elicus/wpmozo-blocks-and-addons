@@ -5,6 +5,10 @@
 
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 $helpers = new Mozo_Bna_Block_Helpers();
 
 // Get attributes safely

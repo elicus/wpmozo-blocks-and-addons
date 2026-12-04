@@ -14,6 +14,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
+use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
 class Mozo_Bna_Public {
 
@@ -235,7 +236,8 @@ class Mozo_Bna_Public {
 		}
 
 		$blocks      = parse_blocks( $post->post_content );
-		$all_css     = self::wpmozo_collect_wrap_styles( $blocks );
+		// Saved block attributes: never let them close the <style> element.
+		$all_css     = Mozo_Bna_Block_Helpers::sanitize_css( self::wpmozo_collect_wrap_styles( $blocks ) );
 
 		if ( empty( trim( $all_css ) ) ) {
 			return;
@@ -257,7 +259,7 @@ class Mozo_Bna_Public {
 
 		foreach ( $blocks as $block ) {
 			// Sirf wpmozo blocks
-			if ( isset( $block['blockName'] ) && str_starts_with( $block['blockName'], 'wpmozo/' ) ) {
+			if ( isset( $block['blockName'] ) && 0 === strpos( (string) $block['blockName'], 'wpmozo/' ) ) {
 				$wrap_style = $block['attrs']['wrapStyle'] ?? '';
 				if ( ! empty( trim( $wrap_style ) ) ) {
 					$css .= $wrap_style . "\n";

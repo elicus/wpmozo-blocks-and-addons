@@ -1,8 +1,10 @@
 === WPMozo Blocks and Addons ===
 Contributors: elicus
 Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
+Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.9.1
+Requires PHP: 7.4
+Stable tag: 1.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,9 +184,20 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 3. Activate the plugin through the Plugins menu in WordPress.
 
 == Upgrade Notice ==
-* Initial release of the plugin.
+= 1.9.2 =
+Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 
 == Changelog ==
+2026-12-05 - Version 1.9.2
+* Fixed: Security - Block style settings are now sanitized before output in Team Slider, Testimonial Slider, Portfolio Slider, Horizontal Scrolling Posts, Post Ticker, Breadcrumb, Advanced Tooltip and Masonry Gallery blocks.
+* Fixed: Security - Added direct file access protection to block template files.
+* Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
+* Fixed: "Rate us" link now opens the main reviews page.
+* IMPROVEMENT: Settings panel logo is now loaded from the plugin instead of an external site.
+* IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
+* IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
+* Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
+
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
 * New: “Deactivate options” on the Plugins screen: choose whether deleting WPMozo Blocks and Addons clears its data.
@@ -287,6 +300,31 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 * New - Separator block
 * New - Tilt Image block
 
+== External services ==
+
+This plugin can connect to the following third-party services. They are used only by the specific blocks listed below. If you do not add these blocks to your content, no data is sent to these services.
+
+= Facebook (Meta) - Facebook SDK for JavaScript =
+
+Used by the Facebook Like, Facebook Comments, Facebook Share and Facebook Embedded Video blocks to display the Facebook Like button, comments plugin, share button and embedded video.
+
+- When: the Facebook SDK (https://connect.facebook.net/en_US/sdk.js) is loaded from Facebook's servers when a page containing one of these blocks is viewed, and when the block is displayed in the block editor, provided a Facebook App ID has been set in the block.
+- What is sent: the Facebook App ID and the URL configured in the block (the page, post or video URL), plus the data any browser sends when loading content from another site: the visitor's IP address, browser and device information, the URL of the page being viewed, and any Facebook cookies the visitor already has.
+- Service provider: Meta Platforms, Inc.
+- Terms of Service: https://www.facebook.com/terms.php
+- Meta Platform Terms: https://developers.facebook.com/terms/
+- Privacy Policy: https://www.facebook.com/privacy/policy/
+
+= X (formerly Twitter) - X for Websites widgets =
+
+Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Button blocks to display an embedded post, a follow button and a post (tweet) button.
+
+- When: the X widgets script (https://platform.twitter.com/widgets.js) is loaded from X's servers when a page containing one of these blocks is viewed, and when the block is displayed in the block editor.
+- What is sent: the post ID, username or share text and URL configured in the block, plus the data any browser sends when loading content from another site: the visitor's IP address, browser and device information, the URL of the page being viewed, and any X cookies the visitor already has. The Embedded Tweet block has a "Do not track" option that, when enabled, asks X not to use this data for personalization.
+- Service provider: X Corp.
+- Terms of Service: https://x.com/en/tos
+- Privacy Policy: https://x.com/en/privacy
+
 == Third Party Code Credits ==
 ### GSAP
 - File Location: includes/assets/js/vendors/gsap.min.js
@@ -313,6 +351,7 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 - File Location: includes/assets/js/vendors/lottie.min.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/airbnb/lottie-web (v5.7.3)
 ### Magnific Popup
 - File Location: includes/assets/js/vendors/magnificPopup.js
 - File Location: includes/assets/css/vendors/magnificPopup.css
@@ -322,6 +361,7 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 - File Location: includes/assets/js/vendors/popper.min.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/floating-ui/floating-ui/tree/v2.x (Popper v2.11.8)
 ### ScrollTrigger
 - File Location: includes/assets/js/vendors/ScrollTrigger.min.js
 - License: GSAP License
@@ -339,26 +379,52 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 - File Location: includes/assets/js/vendors/tippy-bundle.umd.min.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/atomiks/tippyjs
 ### TWBSPagination
 - File Location: includes/assets/js/vendors/twbsPagination.min.js
 - License: Apache
 - License URI: http://www.apache.org/licenses/LICENSE-2.0
+- Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
 ### Waypoints
 - File Location: includes/assets/js/vendors/waypoints.min.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/imakewebthings/waypoints
 ### Chart JS
 - File Location: includes/assets/js/vendors/chart.min.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/chartjs/Chart.js (v4.5.1)
+### Magnify
+- File Location: includes/assets/js/vendors/magnify.min.js
+- License: MIT
+- License URI: https://opensource.org/licenses/MIT
+- Source: https://github.com/thdoan/magnify (v2.3.3)
 
 == Documentation and Support ==
 - For detailed usage instructions, check out the [plugin documentation](https://wpmozo.com/documentation/wpmozo-blocks-and-addons/).
 - Need help or have questions? Visit the [plugin support forum](https://wordpress.org/support/plugin/wpmozo-blocks-and-addons/).
 
 == Source Code ==
-- The complete source code and build instructions are available on GitHub : [GitHub Repository](https://github.com/elicus/wpmozo-blocks-and-addons).
-- Source code for this release : [Version 1.9.0](https://github.com/elicus/wpmozo-blocks-and-addons).
+The JavaScript and CSS in the `build/` folder are compiled and minified. Their complete, human-readable source code is publicly available on GitHub:
+
+- Source code repository : [GitHub Repository](https://github.com/elicus/wpmozo-blocks-and-addons).
+- Source code for this release : [Version 1.9.2](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.2).
+
+What the source contains:
+
+- `src/` - the source of every block (block.json, React editor code, front-end scripts and SCSS). It is compiled into `build/`.
+- `includes/admin/assets/js/panel.js` and `includes/admin/assets/css/panel.css` - the source of the admin settings panel files `panel.min.js` and `panel.min.css`. Both source files are included in this plugin.
+- Third-party libraries in `includes/assets/js/vendors/` and `includes/assets/css/vendors/` - see "Third Party Code Credits" above for each library's source.
+
+How to build the plugin from source:
+
+1. Install [Node.js](https://nodejs.org/) 18 or later (it includes npm).
+2. Clone the repository: `git clone https://github.com/elicus/wpmozo-blocks-and-addons.git`
+3. Install the build tools: `npm install` (uses [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts) and webpack).
+4. Build the blocks for production: `npm run build` - this compiles `src/` into `build/`, then runs `tools/build/add-abspath-guard.js` to add a direct-access guard to the generated `build/blocks-manifest.php`.
+5. During development, `npm run start` rebuilds `build/` automatically whenever a file in `src/` changes.
+6. To regenerate the admin panel files: `npx terser includes/admin/assets/js/panel.js -c -m -o includes/admin/assets/js/panel.min.js` for the script, and any CSS minifier for `panel.css` to `panel.min.css`.
 
 ### Like our Plugin?
 Do you like our plugin?
@@ -366,4 +432,4 @@ Do you like our plugin?
 - Follow us on [X](https://x.com/hellowpmozo "X")!
 - Follow us on [LinkedIn](https://www.linkedin.com/showcase/wpmozo "LinkedIn")!
 - Join our [YouTube](https://www.youtube.com/@wpmozo "YouTube") channel.
-- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-blocks-and-addons/reviews/?rate=5#new-post "Rate our plugin").
+- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-blocks-and-addons/reviews/ "Rate our plugin").

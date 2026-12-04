@@ -40,10 +40,91 @@ class Mozo_Bna_Block_Helpers {
 
 		$callback_function = str_replace( '-', '_', $module ) . '_generate_dynamic_style';
 		if ( function_exists( $callback_function ) ) {
-			return $callback_function( $attributes );
+			return self::sanitize_style_output( $callback_function( $attributes ) );
 		}
 
 		return '';
+	}
+
+	/**
+	 * Make a dynamic <style> block safe to print.
+	 *
+	 * The dynamic-style templates build CSS from block attributes. Valid CSS never
+	 * needs a "<", so removing it from the CSS makes it impossible for a saved
+	 * attribute to close the </style> element and inject HTML or scripts.
+	 *
+	 * @param mixed $output The "<style>...</style>" markup returned by a template.
+	 *
+	 * @return string Safe "<style>...</style>" markup, or an empty string.
+	 */
+	public static function sanitize_style_output( $output ) {
+		if ( ! is_string( $output ) || '' === trim( $output ) ) {
+			return '';
+		}
+
+		// Opening tag at the start, closing tag at the end: everything in between is CSS.
+		if ( preg_match( '#^\s*(<style\b[^<>]*>)(.*)</style>\s*$#is', $output, $matches ) ) {
+			return $matches[1] . self::sanitize_css( $matches[2] ) . '</style>';
+		}
+
+		// Not a style block: never print markup from it.
+		return self::sanitize_css( $output );
+	}
+
+	/**
+	 * Remove anything from a CSS string that could end a <style> element.
+	 *
+	 * @param string $css CSS rules.
+	 *
+	 * @return string CSS without any "<" character.
+	 */
+	public static function sanitize_css( $css ) {
+		return is_string( $css ) ? str_replace( '<', '', $css ) : '';
+	}
+
+	/**
+	 * Sanitize a single CSS property value coming from block attributes.
+	 *
+	 * Allows normal values such as 16px, 1.5, #3d3eed, rgba(0,0,0,.5),
+	 * calc(10px + 2%), var(--wp--preset--color--primary) or var:preset|spacing|40,
+	 * but removes characters that could end the declaration, the rule or the
+	 * <style> element, and drops values that try to run code or load other CSS.
+	 *
+	 * @param mixed $value Raw value.
+	 *
+	 * @return string Safe value, or an empty string when the value is not usable.
+	 */
+	private static function sanitize_css_value( $value ) {
+		if ( ! is_string( $value ) && ! ( is_numeric( $value ) && ! is_bool( $value ) ) ) {
+			return '';
+		}
+
+		$value = wp_strip_all_tags( (string) $value );
+		$value = str_replace( array( '<', '>', '{', '}', ';', '\\', '"', "'", '`' ), '', $value );
+
+		if ( preg_match( '/expression\s*\(|javascript\s*:|@import/i', $value ) ) {
+			return '';
+		}
+
+		return trim( $value );
+	}
+
+	/**
+	 * Sanitize a spacing (padding / margin) value and convert a preset to a CSS variable.
+	 *
+	 * @param mixed $value Raw value, e.g. "20px" or "var:preset|spacing|40".
+	 *
+	 * @return string Safe value, or an empty string.
+	 */
+	private static function sanitize_spacing_value( $value ) {
+		$value = self::sanitize_css_value( $value );
+
+		// Replace preset value.
+		if ( '' !== $value && false !== strpos( $value, 'var' ) ) {
+			$value = str_replace( '|', '--', str_replace( 'var:', 'var(--wp--', $value ) ) . ')';
+		}
+
+		return $value;
 	}
 
 	/**
@@ -70,21 +151,33 @@ class Mozo_Bna_Block_Helpers {
 
 		// Font family (a theme.json font stack, as the editor's convertInlineStyle() outputs it); strip anything that could end the declaration.
 		if ( ! empty( $props[ $pre . 'Font' ] ) && is_string( $props[ $pre . 'Font' ] ) ) {
-			$styles .= sprintf( 'font-family: %s%s;', str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( $props[ $pre . 'Font' ] ) ), $imp );
+			$font_family = str_replace( array( '<', '>', '{', '}', ';', '\\' ), '', wp_strip_all_tags( $props[ $pre . 'Font' ] ) );
+			if ( '' !== $font_family ) {
+				$styles .= sprintf( 'font-family: %s%s;', $font_family, $imp );
+			}
 		}
 
 		foreach ( $map as $key => $css_prop ) {
 			if ( ! empty( $props[ $pre . $key ] ) ) {
-				$styles .= sprintf( '%s: %s%s;', $css_prop, $props[ $pre . $key ], $imp );
+				$value = self::sanitize_css_value( $props[ $pre . $key ] );
+				if ( '' !== $value ) {
+					$styles .= sprintf( '%s: %s%s;', $css_prop, $value, $imp );
+				}
 			}
 		}
 
-		$appearance = isset( $props[ $pre . 'FontAppearance' ] ) ? $props[ $pre . 'FontAppearance' ] : array();
-		if ( ! empty( $appearance['fontStyle'] ) ) {
-			$styles .= sprintf( 'font-style: %s%s;', $appearance['fontStyle'], $imp );
-		}
-		if ( ! empty( $appearance['fontWeight'] ) ) {
-			$styles .= sprintf( 'font-weight: %s%s;', $appearance['fontWeight'], $imp );
+		$appearance = isset( $props[ $pre . 'FontAppearance' ] ) && is_array( $props[ $pre . 'FontAppearance' ] ) ? $props[ $pre . 'FontAppearance' ] : array();
+		$appearance_map = array(
+			'fontStyle'  => 'font-style',
+			'fontWeight' => 'font-weight',
+		);
+		foreach ( $appearance_map as $key => $css_prop ) {
+			if ( ! empty( $appearance[ $key ] ) ) {
+				$value = self::sanitize_css_value( $appearance[ $key ] );
+				if ( '' !== $value ) {
+					$styles .= sprintf( '%s: %s%s;', $css_prop, $value, $imp );
+				}
+			}
 		}
 
 		return $styles;
@@ -104,6 +197,7 @@ class Mozo_Bna_Block_Helpers {
 		$imp = $use_imp ? ' !important' : '';
 
 		$styles = '';
+		$border = array();
 
 		// Border width.
 		$border_key = $pre . 'border';
@@ -118,7 +212,10 @@ class Mozo_Bna_Block_Helpers {
 					}
 					foreach ( array( 'width', 'style', 'color' ) as $prop ) {
 						if ( isset( $border[ $side ][ $prop ] ) && '' !== $border[ $side ][ $prop ] ) {
-							$styles .= sprintf( 'border-%s-%s: %s%s;', $side, $prop, $border[ $side ][ $prop ], $imp );
+							$value = self::sanitize_css_value( $border[ $side ][ $prop ] );
+							if ( '' !== $value ) {
+								$styles .= sprintf( 'border-%s-%s: %s%s;', $side, $prop, $value, $imp );
+							}
 						}
 					}
 					if ( ! isset( $border[ $side ]['style'] ) ) {
@@ -127,18 +224,27 @@ class Mozo_Bna_Block_Helpers {
 				}
 			} // Shorthand (single width)
 			elseif ( isset( $border['width'] ) ) {
-				$styles .= sprintf( 'border-width: %s%s;', $border['width'], $imp );
+				$value = self::sanitize_css_value( $border['width'] );
+				if ( '' !== $value ) {
+					$styles .= sprintf( 'border-width: %s%s;', $value, $imp );
+				}
 			}
 		}
 
 		// Border color.
 		if ( isset( $border['color'] ) ) {
-			$styles .= sprintf( 'border-color: %s%s;', $border['color'], $imp );
+			$value = self::sanitize_css_value( $border['color'] );
+			if ( '' !== $value ) {
+				$styles .= sprintf( 'border-color: %s%s;', $value, $imp );
+			}
 		}
 
 		// Border Style
 		if ( isset( $border['style'] ) ) {
-			$styles .= sprintf( 'border-style: %s%s;', $border['style'], $imp );
+			$value = self::sanitize_css_value( $border['style'] );
+			if ( '' !== $value ) {
+				$styles .= sprintf( 'border-style: %s%s;', $value, $imp );
+			}
 		}
 
 		// Border radius.
@@ -156,12 +262,18 @@ class Mozo_Bna_Block_Helpers {
 				);
 				foreach ( $map as $key => $css_prop ) {
 					if ( ! empty( $radius[ $key ] ) ) {
-						$styles .= sprintf( '%s: %s%s;', $css_prop, $radius[ $key ], $imp );
+						$value = self::sanitize_css_value( $radius[ $key ] );
+						if ( '' !== $value ) {
+							$styles .= sprintf( '%s: %s%s;', $css_prop, $value, $imp );
+						}
 					}
 				}
 			} // Shorthand
 			elseif ( ( is_string( $radius ) && '' !== trim( $radius ) ) || is_numeric( $radius ) ) {
-				$styles .= sprintf( 'border-radius: %s%s;', $radius, $imp );
+				$value = self::sanitize_css_value( $radius );
+				if ( '' !== $value ) {
+					$styles .= sprintf( 'border-radius: %s%s;', $value, $imp );
+				}
 			}
 		}
 
@@ -179,30 +291,11 @@ class Mozo_Bna_Block_Helpers {
 	 * @since 1.1.0
 	 */
 	public static function get_padding_style( $pre, $props, $use_imp = false ) {
-		$imp = $use_imp ? ' !important' : '';
-
-		// Get if padding.
-		if ( empty( $props[ $pre . 'padding' ] ) ) {
-			return '';
-		}
-
-		$styles = '';
-
-		$paddingArr = $props[ $pre . 'padding' ];
-		foreach ( $paddingArr as $key => $padding ) {
-			// Replace preset value.
-			if ( false !== strpos( $padding, 'var' ) ) {
-				$padding = str_replace( '|', '--', str_replace( 'var:', 'var(--wp--', $padding ) ) . ')';
-			}
-
-			$styles .= sprintf( 'padding-%1$s: %2$s%3$s;', $key, $padding, $imp );
-		}
-
-		return $styles;
+		return self::get_spacing_style( 'padding', $pre, $props, $use_imp );
 	}
 
 	/**
-	 * Get padding styles from props.
+	 * Get margin styles from props.
 	 *
 	 * @since 1.6.0
 	 *
@@ -213,23 +306,41 @@ class Mozo_Bna_Block_Helpers {
 	 * @return string CSS margin styles.
 	 */
 	public static function get_margin_style( $pre, $props, $use_imp = false ) {
+		return self::get_spacing_style( 'margin', $pre, $props, $use_imp );
+	}
+
+	/**
+	 * Build padding / margin declarations from a { top, right, bottom, left } attribute.
+	 *
+	 * Only the four sides are accepted as keys, and every value is sanitized.
+	 *
+	 * @param string $type    "padding" or "margin".
+	 * @param string $pre     Prefix for the props.
+	 * @param array  $props   All props or attributes.
+	 * @param bool   $use_imp Whether to add !important.
+	 *
+	 * @return string CSS declarations.
+	 */
+	private static function get_spacing_style( $type, $pre, $props, $use_imp = false ) {
 		$imp = $use_imp ? ' !important' : '';
 
-		// Get if margin.
-		if ( empty( $props[ $pre . 'margin' ] ) ) {
+		if ( empty( $props[ $pre . $type ] ) || ! is_array( $props[ $pre . $type ] ) ) {
 			return '';
 		}
 
 		$styles = '';
 
-		$marginArr = $props[ $pre . 'margin' ];
-		foreach ( $marginArr as $key => $margin ) {
-			// Replace preset value.
-			if ( false !== strpos( $margin, 'var' ) ) {
-				$margin = str_replace( '|', '--', str_replace( 'var:', 'var(--wp--', $margin ) ) . ')';
+		foreach ( $props[ $pre . $type ] as $side => $value ) {
+			if ( ! in_array( $side, array( 'top', 'right', 'bottom', 'left' ), true ) ) {
+				continue;
 			}
 
-			$styles .= sprintf( 'margin-%1$s: %2$s%3$s;', $key, $margin, $imp );
+			$value = self::sanitize_spacing_value( $value );
+			if ( '' === $value ) {
+				continue;
+			}
+
+			$styles .= sprintf( '%1$s-%2$s: %3$s%4$s;', $type, $side, $value, $imp );
 		}
 
 		return $styles;
