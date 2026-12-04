@@ -105,9 +105,22 @@ const generateDynamicStyle = ({ attributes }) => {
 
 	normalcss.push( buttonIconColor ? `.wpmozo-bna-button i{ color: ${buttonIconColor}; }`: '' );
 	
-	! wpmozo_is_empty(textAlignment) && (normalcss.push( `text-align: ${textAlignment};`));
-	
-	normalcss.push( textColorStyle ? `color: ${textColorStyle};h1, h2, h3, h4, h5, h6, a { color: ${textColorStyle}; }`: '' );
+	// The block's text alignment and colour, and the colour of its headings and links, as rules of their own
+	// scoped to this block. They used to be bare declarations and an "h1, …, a" selector inside the nested rule.
+	const blockSelector = `#block-${attributes.ID}.wp-block-wpmozo-image-accordion`;
+	cssExtras.push(
+		( ! wpmozo_is_empty( textAlignment ) || textColorStyle )
+		? `${blockSelector}{
+				${ ! wpmozo_is_empty( textAlignment ) ? `text-align: ${textAlignment};` : '' }
+				${ textColorStyle ? `color: ${textColorStyle};` : '' }
+			}`
+		: ''
+	);
+	cssExtras.push(
+		textColorStyle
+		? `${ [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a' ].map( ( tag ) => `${blockSelector} ${tag}` ).join( ', ' ) }{ color: ${textColorStyle}; }`
+		: ''
+	);
 
 	if ( ! wpmozo_is_empty( accordionSpacing ) ) {
 		if ( 'horizontal' === accordionOrientation ) {
