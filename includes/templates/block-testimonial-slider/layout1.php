@@ -8,6 +8,10 @@
  * @version    1.1.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 $testimonial_author = '';
 if ( ! empty( $author_name ) || ! empty( $author_designation ) || ! empty( $author_company )  ) {
 	$testimonial_author = sprintf(
