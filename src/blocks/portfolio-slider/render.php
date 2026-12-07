@@ -175,6 +175,24 @@ if ( ! function_exists( 'portfolio_slider_render_callback' ) ) {
 			// Equal height class.
 			$equal_height_class = ( true === $attributes['equalHeight'] ) ? ' wpmozo_equal_portfolio_height' : '';
 
+			// Layout 2: the image fills the card and the text sits on it, so Image Height sets the
+			// card's (minimum) height; taller text still grows the card. A number is px, a value with
+			// a unit ("380px", "50vh") is used as it is.
+			$layout2_style = '';
+			$image_height  = $attributes['featuredImageHeight'] ?? '';
+			if ( 'layout2' === $layout && true === ( $attributes['showFeaturedImage'] ?? true ) && '' !== $image_height && null !== $image_height ) {
+				$image_height = is_numeric( $image_height )
+					? $image_height . 'px'
+					: trim( str_replace( array( '<', '>', '{', '}', ';' ), '', wp_strip_all_tags( (string) $image_height ) ) );
+				if ( '' !== $image_height ) {
+					$layout2_style = sprintf(
+						'<style>#block-%1$s .wpmozo_portfolio_layout.layout2 .wpmozo_portfolio_slider_item_card{min-height:%2$s;}</style>',
+						esc_attr( $attributes['ID'] ),
+						esc_html( $image_height )
+					);
+				}
+			}
+
 			// Render final output.
 			$render_output = sprintf(
 				'<div id="block-%5$s" %1$s>
@@ -195,7 +213,7 @@ if ( ! function_exists( 'portfolio_slider_render_callback' ) ) {
 				$helpers::esc_previously( $slider_arrows ),
 				$helpers::esc_previously( $pagination_dots ),
 				esc_attr( $equal_height_class ),
-				$block_helpers::get_block_dynamic_style( 'portfolio-slider', $attributes )
+				$block_helpers::get_block_dynamic_style( 'portfolio-slider', $attributes ) . $layout2_style
 			);
 		} else {
 			// No results output.

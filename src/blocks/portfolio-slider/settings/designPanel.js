@@ -55,23 +55,22 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 		{ attributes.showFeaturedImage && (
 			<PanelBody title={ __( 'Featured Image', 'wpmozo-blocks-and-addons' ) } className="wpmozo-typography-panel" opened={openPanel === 'panel2'} onToggle={()=> handleToggle('panel2')}>
 				{ attributes.layout !== 'layout2' && (
-					<>
-						<WpmozoRangeSize
-							props={ props }
-							label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
-							rangeSizeKey="featuredImageWidth"
-							min={50} max={1200} step={1}
-							sliderOnlyLimits
-						/>
-						<WpmozoRangeSize
-							props={ props }
-							label={ __( 'Image Height', 'wpmozo-blocks-and-addons' ) }
-							rangeSizeKey="featuredImageHeight"
-							min={50} max={1000} step={1}
-							sliderOnlyLimits
-						/>
-					</>
+					<WpmozoRangeSize
+						props={ props }
+						label={ __( 'Image Width', 'wpmozo-blocks-and-addons' ) }
+						rangeSizeKey="featuredImageWidth"
+						min={50} max={1200} step={1}
+						sliderOnlyLimits
+					/>
 				) }
+				{/* In layout 2 the image fills the card, so Image Height sets the card's height. */}
+				<WpmozoRangeSize
+					props={ props }
+					label={ __( 'Image Height', 'wpmozo-blocks-and-addons' ) }
+					rangeSizeKey="featuredImageHeight"
+					min={50} max={1000} step={1}
+					sliderOnlyLimits
+				/>
 				{ attributes.layout !== 'layout1' && (
 					<SelectControl
 						label={ __( 'Object Fit', 'wpmozo-blocks-and-addons' ) }
