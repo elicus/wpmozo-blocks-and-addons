@@ -49,6 +49,25 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		: ''
 	);
 
+	// Phones only: every line was at least as tall as the wrapper's own line (style.scss 55px / 1.3,
+	// 71.5px), so smaller text had big gaps. Once script.js has split the text (it adds a
+	// wpmozo_scroll_* class), the wrapper's line height drops to 0 and the words/letters keep the line
+	// height they already had, so lines are as tall as the text. Font sizes, em sizes included, and
+	// wider screens are unchanged.
+	cssExtras.push(
+		( attributes.textFontSize || attributes.textLineHeight )
+		? `@media only screen and (max-width: 767px) {
+				#block-${attributes.ID} .wpmozo-scroll-text-inner[class*="wpmozo_scroll_"]{
+					line-height: 0;
+				}
+				#block-${attributes.ID} .wpmozo-scroll-text-inner[class*="wpmozo_scroll_"] .wpmozo_st_word,
+				#block-${attributes.ID} .wpmozo-scroll-text-inner[class*="wpmozo_scroll_"] .wpmozo_st_letter{
+					line-height: ${attributes.textLineHeight || '1.3'};
+				}
+			}`
+		: ''
+	);
+
 	const hasStyles = normalcss.some(Boolean) || hovercss.some(Boolean);
 	
 	let styles = hasStyles ? `#block-${attributes.ID} {${normalcss.filter(Boolean).join('\n')} ${hovercss.filter(Boolean).join('\n')}}` : '';
