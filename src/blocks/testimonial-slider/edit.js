@@ -18,7 +18,7 @@ const Edit = (props) => {
 	const setAttributes = props.setAttributes;
 	const clientId      = props.clientId,
 		wrapArgs = attributes?.ID && mergeWrapperProps( { 
-			className: `wpmozo-testimonial-slider${ attributes?.wrapIsHover ? ' is_hover' : '' }` ,
+			className: `wpmozo-testimonial-slider wpmozo-testimonial-align-${ attributes.globalTextAlign || 'center' }${ attributes?.wrapIsHover ? ' is_hover' : '' }` ,
 			style: {}
 		}, attributes ),
 		wrapProps = wrapArgs?.wrapprops,
