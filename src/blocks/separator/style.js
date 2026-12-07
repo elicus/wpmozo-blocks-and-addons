@@ -45,7 +45,10 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 			: ''
 		);
 
-		if ( 'solid' === attributes.lineStyle && undefined === attributes.separatorColor ) {
+		// A gradient (solid lines only) draws the line whenever one is set. It used to need an empty
+		// colour, but the colour defaults to #2b87da, so after a reload the gradient was dropped.
+		const lineGradient = 'solid' === attributes.lineStyle && attributes.separatorGradient;
+		if ( ( 'solid' === attributes.lineStyle && undefined === attributes.separatorColor ) || lineGradient ) {
 			normalcss.push(
 				( attributes.separatorThickness || attributes.separatorGradient || attributes.lineStyle ) 
 				? `.wpmozo-bna-line {
@@ -58,7 +61,7 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		}
 
 		
-		normalcss.push(attributes.separatorColor ? `.wpmozo-bna-line { border-top-color: ${attributes.separatorColor }; }` : '');
+		normalcss.push(attributes.separatorColor && ! lineGradient ? `.wpmozo-bna-line { border-top-color: ${attributes.separatorColor }; }` : '');
 
 		if ( 'iconSeparator' === attributes.lineUseWith ) {
 			normalcss.push(attributes.iconColor ? `.wpmozo-bna-icon-wrapper i { color: ${attributes.iconColor}; }` : '');
