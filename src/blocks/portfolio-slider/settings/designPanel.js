@@ -63,7 +63,7 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 						sliderOnlyLimits
 					/>
 				) }
-				{/* In layout 2 the image fills the card, so Image Height sets the card's height. */}
+				{/* In layout 2 the image fills the card, so Image Height sets the card's minimum height. */}
 				<WpmozoRangeSize
 					props={ props }
 					label={ __( 'Image Height', 'wpmozo-blocks-and-addons' ) }
@@ -71,6 +71,12 @@ export const DesignPanel = ( { attributes, setAttributes, hoverState, setHoverSt
 					min={50} max={1000} step={1}
 					sliderOnlyLimits
 				/>
+				{ 'layout2' === attributes.layout && (
+					<BaseControl
+						className="wpmozo-portfolio-image-height-help"
+						help={ __( "In this layout the image fills the card. This sets the card's minimum height; longer text can make the card taller.", 'wpmozo-blocks-and-addons' ) }
+					/>
+				) }
 				{ attributes.layout !== 'layout1' && (
 					<SelectControl
 						label={ __( 'Object Fit', 'wpmozo-blocks-and-addons' ) }
