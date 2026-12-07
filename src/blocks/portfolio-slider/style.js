@@ -75,6 +75,15 @@ const generateDynamicStyle = ( { attributes, clientId, isEdit } ) => {
 				: ''
 			);
 		}else if('layout2' === attributes.layout){
+			// The image fills the card and the text sits on it, so Image Height sets the card's
+			// (minimum) height; taller text still grows the card.
+			normalcss.push(
+				attributes.featuredImageHeight
+				? `.wpmozo_portfolio_layout.layout2 .wpmozo_portfolio_slider_item_card{
+						min-height: ${size( attributes.featuredImageHeight )};
+					}`
+				: ''
+			);
 			normalcss.push(
 				attributes.featuredImageObjectFit
 				? `.wpmozo_portfolio_layout.layout2 .wpmozo_portfolio_slider_image_wrap img{
