@@ -13,9 +13,7 @@ export default function save({ attributes }) {
 		blockProps = useBlockProps.save(wrapProps),
 		wrapStyle = wrapArgs?.wrapStyle;
 
-	let innerBlocks = [],
-		innerBlocksProps = null,
-		buttonNextClass = ( ! wpmozo_is_empty( attributes.nextSlideArrow ) )
+	let buttonNextClass = ( ! wpmozo_is_empty( attributes.nextSlideArrow ) )
 			? `custom-swiper-button-next swiper-button-next ${attributes.nextSlideArrow}`
 			: 'swiper-button-next',
 		buttonPrevClass = ( ! wpmozo_is_empty( attributes.previousSlideArrow ) )
@@ -24,32 +22,11 @@ export default function save({ attributes }) {
 		paginationClass = ( attributes.enableDynamicDots ) ? ' swiper-pagination-bullets-dynamic' : '';
 
 
-	if (  ! wpmozo_is_empty( attributes.images ) ) {
-
-		attributes.images.map((logo) => {
-			innerBlocks.push(
-				[
-					'wpmozo/logo-slider-item',
-					{
-						logo: logo,
-						lock: {
-							remove: true
-						}
-					},
-				]
-			)
-		});
-
-		innerBlocksProps = useInnerBlocksProps.save( blockProps, {
-			allowedBlocks: [ 'wpmozo/logo-slider-item' ],
-			template: innerBlocks,
-		});
-
-	}
-
-	if( wpmozo_is_empty( innerBlocks ) ) {
-		return null;
-	}
+	// The slider is always saved and holds its logo item blocks. It used to save nothing (dropping
+	// the items) when `images`, which only seeds the items in the editor, was empty, as it is for a
+	// slider from a pattern, a copied layout or code. Validation compares the slider without its
+	// items, so its markup cannot depend on them.
+	const innerBlocksProps = useInnerBlocksProps.save( blockProps );
 
 	let autoplay = 'false';
 

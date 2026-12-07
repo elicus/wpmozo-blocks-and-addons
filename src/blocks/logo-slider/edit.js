@@ -94,6 +94,10 @@ export default function Edit(props) {
 		},
 	])
 	: [];
+	// Logo items can exist while `images` is empty (pattern, copied layout or code): show them, so
+	// they are kept and edited, instead of the image picker.
+	const itemCount = useSelect( ( select ) => select( 'core/block-editor' ).getBlockCount( clientId ), [ clientId ] );
+	const showSlider = ! wpmozo_is_empty( attributes.images ) || itemCount > 0;
 	const { insertBlocks } = useDispatch('core/block-editor');
 	const addChildBlock = () => {
         const newBlock = createBlock('wpmozo/logo-slider-item', { 
@@ -102,7 +106,7 @@ export default function Edit(props) {
 				remove: true,
 				move: false,
 		}});
-        insertBlocks( newBlock, innerBlocks.length, clientId );
+        insertBlocks( newBlock, itemCount, clientId );
     };
 
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
@@ -156,7 +160,7 @@ export default function Edit(props) {
 
 	return (
 		<Fragment>
-			{ wpmozo_is_empty( attributes.images ) &&
+			{ ! showSlider &&
 				<MediaPlaceholder
 					multiple={true}
 					onSelect={(media) =>
@@ -179,7 +183,7 @@ export default function Edit(props) {
 					}}
 				/>
 			}
-			{ ! wpmozo_is_empty( innerBlocks ) &&
+			{ showSlider &&
 				<>
 					<Inspector attributes={attributes} setAttributes={setAttributes} />
 					<style>
