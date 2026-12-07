@@ -8,6 +8,10 @@
     "icon": "smiley",
     "description": "Easily create and organized price lists with the Price List block",
     "allowedBlocks": [ "wpmozo/price-list-item" ],
+    "providesContext": {
+        "wpmozo/priceListLayout": "layout",
+        "wpmozo/priceListNameHeadingLevel": "nameHeadingLavel"
+    },
     "example": {},
 	"supports": {
 		"html": false,

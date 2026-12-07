@@ -9,6 +9,7 @@
     "description": "Easily create and organized price lists with the Price List block",
     "example": {},
     "parent": [ "wpmozo/price-list" ],
+    "usesContext": [ "wpmozo/priceListLayout", "wpmozo/priceListNameHeadingLevel" ],
 	"supports": {
 		"html": false,
 		"anchor": false,
@@ -16,7 +17,8 @@
         "inserter": false
 	},
     "attributes": {
-        "parentAtts": { "type": "object" },
+        "parentLayout": { "type": "string", "default": "layout1" },
+        "parentNameHeadingLevel": { "type": "string", "default": "h4" },
 
         "ID": { "type": "string" },
 		"className": { "type": "string" },
