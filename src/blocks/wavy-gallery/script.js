@@ -25,10 +25,8 @@ function initWavyGallery( thisObj ) {
 	if(window.self !== window.top){
 		ScrollTrigger.getById(`stwg-${blockId}`) ? ScrollTrigger.getById(`stwg-${blockId}`).kill(true) : '';
 	}
-	// Enable once; calling it again on every init creates extra scroll normalizers.
-	if ( ! ScrollTrigger.normalizeScroll() ) {
-		ScrollTrigger.normalizeScroll( true );
-	}
+	// The page keeps its native scrolling: ScrollTrigger.normalizeScroll() is not used, as it takes over
+	// scrolling and touch panning for the whole page, not just the gallery.
 
 	const orderClass = thisObj.attr('id');
 
@@ -61,10 +59,17 @@ function initWavyGallery( thisObj ) {
 	// $overlay         = $section.find( '.wpmozo_wavy_gallery_overlay' ),
 
 	let wrapperEl = $wrapper[0],
-		sectionEl = $section[0],
-		scrollDistance = wrapperEl.scrollWidth - sectionEl.offsetWidth;
+		sectionEl = $section[0];
 
-	let lastScrollX = 0,
+	// How far the row slides: the part wider than the gallery (0 when it fits). Measured again on
+	// every refresh, so it follows the screen width.
+	const getScrollDistance = () => {
+		const sectionStyle = getComputedStyle( sectionEl ),
+			innerWidth = sectionEl.clientWidth - parseFloat( sectionStyle.paddingLeft ) - parseFloat( sectionStyle.paddingRight );
+		return Math.max( 0, Math.ceil( wrapperEl.offsetWidth - innerWidth ) );
+	};
+
+	let lastScrollX = window.scrollY,
 		lastTime    = performance.now(),
 		scrollSpeed = 0,
 		isScrolling = false,
@@ -72,36 +77,40 @@ function initWavyGallery( thisObj ) {
 		scrollTimeout;
 
 	gsap.to( wrapperEl, {
-		x: () => `-${scrollDistance}`,
+		x: () => -getScrollDistance(),
 		ease: "none",
 		scrollTrigger: {
 			id:`stwg-${blockId}`,
 			trigger: sectionEl,
-			start: "top top",
-			end: () => `+=${scrollDistance}`,
+			// A gallery shorter than the screen is pinned in the middle of it.
+			start: () => ( sectionEl.offsetHeight < window.innerHeight ? 'center center' : 'top top' ),
+			end: () => `+=${getScrollDistance()}`,
 			scrub: true,
 			pin: true,
+			invalidateOnRefresh: true,
 			onEnter: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
 			onLeave: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
 			onEnterBack: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
 			onLeaveBack: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
-			onUpdate: (self) => {
-				isScrolling = true;
-
-				let currentScrollX = self.scroll(),
-					currentTime    = performance.now(),
-					deltaTime      = currentTime - lastTime || 1;
-
-				scrollSpeed = Math.abs( currentScrollX - lastScrollX ) / deltaTime * 100;
-				lastScrollX = currentScrollX;
-				lastTime    = currentTime;
-
-				clearTimeout( scrollTimeout );
-				scrollTimeout = setTimeout( () => {
-					isScrolling = false;
-				}, 200 );
-			}
 		}
+	} );
+
+	// Wave speed: follows the page scroll, so a row that fits (and doesn't slide) still waves.
+	jQuery( window ).on( 'scroll' + eventNs, function() {
+		isScrolling = true;
+
+		let currentScrollX = window.scrollY,
+			currentTime    = performance.now(),
+			deltaTime      = currentTime - lastTime || 1;
+
+		scrollSpeed = Math.abs( currentScrollX - lastScrollX ) / deltaTime * 100;
+		lastScrollX = currentScrollX;
+		lastTime    = currentTime;
+
+		clearTimeout( scrollTimeout );
+		scrollTimeout = setTimeout( () => {
+			isScrolling = false;
+		}, 200 );
 	} );
 
 	$section.off( 'wheel' + eventNs ).on( 'wheel' + eventNs, function(e) {
