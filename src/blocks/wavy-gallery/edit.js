@@ -305,7 +305,7 @@ export default function Edit( props ) {
 			<style>{ generateDynamicStyle( { attributes } ) }</style>
 
 			<div { ...blockProps} id={ `block-${ attributes.ID }` }>
-				<div className="wpmozo_wavy_gallery_wrapper" data-show_overlay_title={`${attributes.showOverlayTitle}`}>
+				<div className="wpmozo_wavy_gallery_wrapper" data-show_overlay_title={`${attributes.showOverlayTitle}`} data-grayscale={ false === attributes.grayscale ? 'false' : undefined }>
 					<div className="wpmozo_wavy_gallery_items">
 						<div className="wpmozo_wavy_gallery_items">
 							{attributes.images_data && attributes.images_data.length > 0 && (

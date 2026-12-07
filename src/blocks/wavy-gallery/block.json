@@ -39,6 +39,7 @@
 		"imagesGap": {"type": ["string","number"],"default": 15},
 		"imagesGapUnit": {"type": "string","default": "px"},
 		"showOverlayTitle": {"type": "boolean","default": true},
+		"grayscale": { "type": "boolean", "default": true },
 
 		"containermargin": {"type": "object"},
 		"containerpadding": {"type": "object"},
