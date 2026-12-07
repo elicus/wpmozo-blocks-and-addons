@@ -32,9 +32,9 @@
 			"type": "array"
 		},
 
-		"imagesWidth": {"type": ["string","number"],"default": 60},
+		"imagesWidth": {"type": ["string","number"],"default": 120},
 		"imagesWidthUnit": {"type": "string","default": "px"},
-		"imagesHeight": {"type": ["string","number"],"default": 240},
+		"imagesHeight": {"type": ["string","number"],"default": 440},
 		"imagesHeightUnit": {"type": "string","default": "px"},
 		"imagesGap": {"type": ["string","number"],"default": 15},
 		"imagesGapUnit": {"type": "string","default": "px"},
