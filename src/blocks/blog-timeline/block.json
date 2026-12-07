@@ -39,7 +39,7 @@
 		"showCategories": { "type": "boolean", "default": true },
 		"showComments": { "type": "boolean", "default": true },
 		"showReadMore": { "type": "boolean", "default": true },
-		"readMoreText": { "type": "string", "default": "Read More" },
+		"readMoreText": { "type": "string", "default": "Read more" },
 
 		"timelineIcon": { "type": "string", "default": "fas fa-angles-down" },
 		"timelineIconColor": { "type": "string", "default": "#000000" },
@@ -197,7 +197,7 @@
 		"buttonIconOnHover": { "type": "boolean", "default": false },
 		"buttonpadding": { "type": "object", "default": { "top": "10px", "right": "20px", "bottom": "10px", "left": "20px" } },
 		"buttonmargin": { "type": "object" },
-		"buttonborder": { "type": "object", "default": { "width": "2px", "style": "solid", "color": "#313131" } },
+		"buttonborder": { "type": "object" },
 		"buttonborderRadius": { "type": "object", "default": {"topLeft": "3px", "topRight": "3px", "bottomRight": "3px", "bottomLeft": "3px"} },
 		"buttonColor": { "type": "string" },
 		"buttonFont": { "type": "string" },
@@ -235,5 +235,6 @@
 	"editorScript": "file:./index.js",
 	"editorStyle": ["wpmozo-blocks-and-addons-fontawesome-style","file:./index.css"],
 	"style": [ "wpmozo-blocks-and-addons-fontawesome-style","wpmozo-blocks-and-addons-blocks-style", "file:./style-index.css" ],
-	"script": [ "file:./script.js", "wpmozo-blocks-and-addons-imagesloaded-script" ]
+	"script": [ "file:./script.js", "wpmozo-blocks-and-addons-imagesloaded-script" ],
+	"render": "file:./render.php"
 }
