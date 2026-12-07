@@ -11,10 +11,11 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 		'period',
 		'item'
 	];
+    // The item's own icon size only; without one, the parent Price List's icon size applies through
+    // the parent's CSS.
     let convertedStyle = convertInlineStyleStr( toConvertStyles, attributes ),
-    	parentAtts = attributes.parentAtts || {},
-    	iconFontSize = ( 'use_icon' === attributes.itemThumbnailOption )
-    		? ( ! wpmozo_is_empty( attributes.iconFontSize ) ? attributes.iconFontSize : parentAtts.iconFontSize )
+    	iconFontSize = ( 'use_icon' === attributes.itemThumbnailOption && ! wpmozo_is_empty( attributes.iconFontSize ) )
+    		? attributes.iconFontSize
     		: '';
 
 	const imageAlign = attributes.thumbnailAlignment === 'left' ? 'flex-start' :

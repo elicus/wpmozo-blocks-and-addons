@@ -39,6 +39,10 @@ const generateDynamicStyle = ({ attributes, clientId, isEdit }) => {
 			: ''
 	);
 
+	// A hexagon icon is sized by its shape (its icon inherits). Items read the icon size from here
+	// when they have none of their own, instead of from a copy of these settings.
+	normalcss.push( attributes.iconFontSize ? `.wpmozo-bna-price-list-icon.hexagon{ font-size: ${attributes.iconFontSize}; }` : '' );
+
 	normalcss.push(
 		(attributes.thumbnailWidth || convertedStyle.thumbnail)
 			? `.wpmozo-bna-price-list-item-thumbnail img{

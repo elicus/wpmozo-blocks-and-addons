@@ -3,7 +3,6 @@ import { useBlockProps, RichText } from '@wordpress/block-editor';
 import Inspector from './inspector';
 import { Fragment, useEffect } from "@wordpress/element";
 import generateDynamicStyle from './style';
-import { useSelect } from '@wordpress/data';
 import WPMozoPriceListLayout from "./edit-layout";
 import { mergeWrapperProps } from '../../common/utils.js';
 
@@ -48,22 +47,31 @@ export default function Edit(props) {
 		}
 	}, [ clientId, JSON.stringify( attributes ) ] ); // eslint-disable-line react-hooks/exhaustive-deps.
 
-    const parentAttributes = useSelect((select) => {
-        const { getBlockRootClientId, getBlock } = select('core/block-editor');
-        const parentId = getBlockRootClientId(clientId);
-        return parentId ? getBlock(parentId)?.attributes : null;
-    }, [clientId]);
-    attributes.parentAtts = parentAttributes;
-    
+    // The parent Price List's layout and heading level, read live from block context. save() cannot
+    // read context, so the two values that change the saved markup are also kept on the item, in step
+    // with the parent (items added by code or pasted from another list get them here).
+    const parentLayout = props.context?.[ 'wpmozo/priceListLayout' ] || 'layout1',
+        parentNameHeadingLevel = props.context?.[ 'wpmozo/priceListNameHeadingLevel' ] || 'h4';
+    useEffect( () => {
+        if ( parentLayout !== attributes.parentLayout || parentNameHeadingLevel !== attributes.parentNameHeadingLevel ) {
+            setAttributes( { parentLayout, parentNameHeadingLevel } );
+        }
+    }, [ parentLayout, parentNameHeadingLevel ] ); // eslint-disable-line react-hooks/exhaustive-deps
+
+    // The layout reads the parent settings as parentAtts; build them from context, nothing is stored.
+    const layoutProps = {
+        ...props,
+        attributes: { ...attributes, parentAtts: { layout: parentLayout, nameHeadingLavel: parentNameHeadingLevel } },
+    };
 
     return (
         <Fragment>
             <Inspector attributes={attributes} setAttributes={setAttributes} />
             <style>
-                { generateDynamicStyle({ attributes, clientId, parentAttributes }) }
+                { generateDynamicStyle({ attributes, clientId }) }
             </style>
             <div { ...blockProps} id={`block-${clientId}`}>
-                <WPMozoPriceListLayout props={props} />
+                <WPMozoPriceListLayout props={layoutProps} />
             </div>
         </Fragment>
     );

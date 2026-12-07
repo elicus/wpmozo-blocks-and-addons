@@ -13,7 +13,10 @@ export default function save({ attributes }) {
 		}, attributes ),
 		wrapProps = wrapArgs?.wrapprops,
 		blockProps = useBlockProps.save(wrapProps),
-		wrapStyle = wrapArgs?.wrapStyle;
+		wrapStyle = wrapArgs?.wrapStyle,
+        // The parent Price List's layout and heading level, kept on the item by the editor (from
+        // block context); the layout reads them as parentAtts.
+        layoutAttributes = { ...attributes, parentAtts: { layout: attributes.parentLayout, nameHeadingLavel: attributes.parentNameHeadingLevel } };
 
     return (
         <>
@@ -21,7 +24,7 @@ export default function save({ attributes }) {
                 { generateDynamicStyle({ attributes, clientId }) }
             </style>
             <div {...blockProps} id={`block-${clientId}`}>
-                <WPMozoPriceListLayout attributes={attributes} />
+                <WPMozoPriceListLayout attributes={ layoutAttributes } />
             </div>
         </>
     );
