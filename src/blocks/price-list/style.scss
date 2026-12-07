@@ -70,6 +70,17 @@ html:not(.block-editor-iframe__html) .wpmozo-bna-price-list{
 .wpmozo-bna-price-list-item-price-period {
     font-size: 16px;
 }
+
+/* Layout 1: the name wraps in the space left; the price stays on one line. */
+.wpmozo-bna-price-list-layout1 .wpmozo-bna-price-list-item-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.wpmozo-bna-price-list-layout1 .wpmozo-bna-price-list-item-price-wrap,
+.wpmozo-bna-price-list-layout1 .wpmozo-bna-price-list-item-price-period {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
 .wpmozo-bna-price-list.wpmozo-bna-currency-pos-right .wpmozo-bna-price-list-item-price-wrap {
     display: inline-flex;
     flex-wrap: nowrap;
