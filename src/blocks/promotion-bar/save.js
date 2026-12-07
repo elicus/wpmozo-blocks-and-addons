@@ -1,4 +1,3 @@
-import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText } from '@wordpress/block-editor';
 import generateDynamicStyle from "./style";
 import { mergeWrapperProps } from '../../common/utils.js';
@@ -60,7 +59,7 @@ const Save = ( { attributes } ) => {
 					( attributes.buttonUseIcon && 'before' === attributes.buttonIconPosition ) ? 'wpmozo-icon-at-before' : 'wpmozo-icon-at-after'
 				].join(" ") }
 			>
-				<span className='wpmozo-bna-btn-text'>{ attributes.buttonText && __( 'Get the deal', 'wpmozo-blocks-and-addons' ) }</span>
+				<span className='wpmozo-bna-btn-text'>{ attributes.buttonText }</span>
 				{ $buttonIcon }
 			</a>
 		</div>;
