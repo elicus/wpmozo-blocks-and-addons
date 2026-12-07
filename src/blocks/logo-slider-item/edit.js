@@ -62,7 +62,7 @@ export default function Edit(props) {
 			</style>
 			<div {...blockProps} id={`block-${clientId}`}  data-client-id={clientId} onClick={selectBlock}>
 				<div className="logo-wrap">
-					<img className="logo-img" src={attributes.logo.url} alt={altText}/>
+					<img className="logo-img" src={attributes.logo?.url || ( typeof wpmozo_bna_editor_object !== 'undefined' ? wpmozo_bna_editor_object.placeholderImg : '' )} alt={altText}/>
 				</div>
 			</div>
 		</Fragment>

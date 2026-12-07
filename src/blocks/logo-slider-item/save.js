@@ -18,20 +18,27 @@ export default function save({ attributes }) {
 		wrapStyle = wrapArgs?.wrapStyle;
 
 
+	// An item without a logo (added by code or a pattern) saves nothing, so its empty markup stays
+	// valid when parsed; reading logo.url unguarded made parsing the post throw.
+	const logoUrl = attributes.logo?.url;
+	if ( ! logoUrl ) {
+		return null;
+	}
+
 	let logo = '';
 
 	if ( !wpmozo_is_empty( attributes.link ) ) {
 		logo = (
 			<a href={attributes.link} target={ linkTarget }>
 				<div className="logo-wrap">
-					<img className="logo-img" src={ attributes.logo.url } alt={altText} />
+					<img className="logo-img" src={ logoUrl } alt={altText} />
 				</div>
 			</a>
 		)
 	}else{
 		logo = (
 			<div className="logo-wrap">
-				<img className="logo-img" src={ attributes.logo.url } alt={altText} />
+				<img className="logo-img" src={ logoUrl } alt={altText} />
 			</div>
 		)
 	}
