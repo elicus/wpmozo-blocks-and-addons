@@ -219,9 +219,10 @@ if ( ! function_exists( 'testimonial_slider_render_callback' ) ) {
 				);
 			}
 
-			// Get wrapper attributes.
+			// Get wrapper attributes. The alignment class lets the author row follow Text Alignment.
+			$text_align         = ! empty( $attributes['globalTextAlign'] ) ? $attributes['globalTextAlign'] : 'center';
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-testimonial-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
+				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-testimonial-slider' . ' wpmozo-testimonial-align-' . sanitize_html_class( $text_align ) . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
 			));
 
 			$auto_height = ( $attributes['autoHeight'] ) ? 'true' : 'false';

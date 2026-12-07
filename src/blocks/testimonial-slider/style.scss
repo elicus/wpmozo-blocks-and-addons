@@ -134,6 +134,20 @@
 	margin-top: 15px;
 }
 
+// Layout 1 author row is a flex row: align it with Text Alignment.
+.wp-block-wpmozo-testimonial-slider.wpmozo-testimonial-align-left .layout1 .wpmozo_testimonial_meta,
+.wp-block-wpmozo-testimonial-slider.wpmozo-testimonial-align-justify .layout1 .wpmozo_testimonial_meta{
+	justify-content: flex-start;
+}
+.wp-block-wpmozo-testimonial-slider.wpmozo-testimonial-align-right .layout1 .wpmozo_testimonial_meta{
+	justify-content: flex-end;
+}
+
+// The slider is width: 100%: keep its padding inside that width.
+.wp-block-wpmozo-testimonial-slider .swiper-container{
+	box-sizing: border-box;
+}
+
 
 /* Custom Pagination Dot Shapes styles for Testimonial Slider */
 .wpmozo-bna-testimonial-slider-pagination .transparent_dot .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {

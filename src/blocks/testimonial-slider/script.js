@@ -242,6 +242,17 @@ function initWPMozoTestimonialSlider( blockObj ) {
 			}
 		}
 	} );
+	// The slider hides overflow at its padding edge, so when it has padding the cards beside the
+	// visible ones showed in that padding. Clip them at the content edge instead.
+	const clipToContent = () => {
+		const style = window.getComputedStyle( swipperSlider.el ),
+			left = parseFloat( style.paddingLeft ) || 0,
+			right = parseFloat( style.paddingRight ) || 0;
+		swipperSlider.el.style.clipPath = ( 'slide' === slideEffect && ( left || right ) ) ? `inset(0 ${ right }px 0 ${ left }px)` : '';
+	};
+	clipToContent();
+	swipperSlider.on( 'resize', clipToContent );
+
 	if(window.self !== window.top){
 		if ( 'true' === pause_on_hover && 'true' === settings?.autoplay ) {
 			wrapObj.find('.swiper-container').on( 'mouseenter', function(e) {
