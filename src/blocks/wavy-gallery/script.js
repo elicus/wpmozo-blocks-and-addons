@@ -53,7 +53,8 @@ function initWavyGallery( thisObj ) {
 	let $section         = thisObj.find( '.wpmozo_wavy_gallery_wrapper' ),
 		$wrapper         = $section.find( '.wpmozo_wavy_gallery_items' ),
 		$images          = $wrapper.find( '.wpmozo_wavy_gallery_item' ),
-		showOverlayTitle = $section.attr( 'data-show_overlay_title' );
+		showOverlayTitle = $section.attr( 'data-show_overlay_title' ),
+		colorPhotos      = 'false' === $section.attr( 'data-grayscale' );
 
 	// $overlayContent  = $overlay.find( '.wpmozo_wavy_gallery_overlay_items' ),
 	// $overlayTitle    = $overlay.find( '.wpmozo_wavy_gallery_overlay_item_title' );
@@ -111,7 +112,7 @@ function initWavyGallery( thisObj ) {
 	} );
 
 	// Add overlay/lightbox.
-	const $overlay = jQuery( '<div>', { class: 'wpmozo_wavy_gallery_overlay ' + orderClass } )
+	const $overlay = jQuery( '<div>', { class: 'wpmozo_wavy_gallery_overlay ' + orderClass + ( colorPhotos ? ' wpmozo_wavy_gallery_color' : '' ) } )
 		.append( jQuery( '<div>', { class: 'wpmozo_wavy_gallery_overlay_items' } ) )
 		.append( jQuery( '<div>', { class: 'wpmozo_wavy_gallery_overlay_item_title' } ) );
 
@@ -188,7 +189,9 @@ function initWavyGallery( thisObj ) {
 				distance  = Math.abs( centerX - imgCenter ),
 				$imgEl    = jQuery( this ).find( 'img' );
 
-			$imgEl.css( 'filter', 'grayscale(1)' );
+			if ( ! colorPhotos ) {
+				$imgEl.css( 'filter', 'grayscale(1)' );
+			}
 			if ( distance < closestDistance ) {
 				closestDistance = distance;
 				closestImg = jQuery( this );
@@ -196,7 +199,9 @@ function initWavyGallery( thisObj ) {
 		} );
 		if ( closestImg ) {
 			let $imgEl = closestImg.find( 'img' );
-			$imgEl.css( 'filter', 'grayscale(0)' );
+			if ( ! colorPhotos ) {
+				$imgEl.css( 'filter', 'grayscale(0)' );
+			}
 			$overlayTitle.text( $imgEl.attr( 'title' ) || '' );
 		}
 	}
@@ -215,7 +220,9 @@ function initWavyGallery( thisObj ) {
 		$images.each( function( index ) {
 			let $clone = jQuery(this).clone(true);
 
-			$clone.find('img').css( 'filter', 'grayscale(1)' );
+			if ( ! colorPhotos ) {
+				$clone.find('img').css( 'filter', 'grayscale(1)' );
+			}
 			$overlayContent.append( $clone );
 			overlayImageElements.push( $clone );
 		} );
