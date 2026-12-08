@@ -11,6 +11,8 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 		return /^-?(\d+\.?\d*|\.\d+)$/.test( sizeValue ) ? `${ sizeValue }${ unit || 'px' }` : sizeValue;
 	};
 	const buttonFontSize = withUnit( attributes.buttonFontSize, attributes.buttonFontSizeUnit );
+	// The features icon font size follows the same rule: "22" prints 22px, 2 with the unit rem prints 2rem.
+	const featuresIconFontSize = withUnit( attributes.featuresIconFontSize, attributes.featuresIconFontSizeUnit );
 
 	const {iconFontSize, separatorColor} = attributes,
 		toConvertStyles = [
@@ -187,7 +189,7 @@ const generateDynamicStyle = ( { attributes, isEdit } ) => {
 
 	normalcss.push( buttonFontSize ? `.wpmozo-bna-pricing-table-button-wrapper .wpmozo-bna-button{ font-size: ${buttonFontSize}; }` : '' );
 
-	normalcss.push( attributes.featuresIconFontSize ? `.wpmozo-bna-pricing-table-feature-icon{ font-size: ${size( attributes.featuresIconFontSize )}; }` : '' );
+	normalcss.push( attributes.featuresIconFontSize ? `.wpmozo-bna-pricing-table-feature-icon{ font-size: ${featuresIconFontSize}; }` : '' );
 
 	normalcss.push( attributes.featuresSpacing ? `.wpmozo-bna-pricing-table-features-list{ padding: ${size( attributes.featuresSpacing )} 0; }` : '' );
 
