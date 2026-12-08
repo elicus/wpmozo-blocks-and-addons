@@ -19,9 +19,19 @@ const generateDynamicStyle = ({attributes, clientId}) => {
 		wrapperDimensions = 'margin-left: auto !important;margin-right: 0px !important;';
 	}
 
+	// Width and height with their unit: a size saved without one ("400", from markup made outside the
+	// sidebar) gets the size's own unit setting, px when none is set; "400px", "60%", "50vh" are used as
+	// they are. An empty, reset or unset size prints nothing, so the default width and height apply.
+	const withUnit = ( value, unit ) => {
+		const sizeValue = ( undefined === value || null === value ) ? '' : String( value ).trim();
+		return /^-?(\d+\.?\d*|\.\d+)$/.test( sizeValue ) ? `${ sizeValue }${ unit || 'px' }` : sizeValue;
+	};
+	const containerWidth = withUnit( attributes.containerWidth, attributes.containerWidthUnit ),
+		containerHeight = withUnit( attributes.containerHeight, attributes.containerHeightUnit );
+
 	styles += `.wpmozo-bna-scroll-image-wrapper{
-		width: ${attributes.containerWidth} !important;
-		height: ${attributes.containerHeight} !important;
+		${ containerWidth ? `width: ${containerWidth} !important;` : '' }
+		${ containerHeight ? `height: ${containerHeight} !important;` : '' }
 		${wrapperDimensions}
 	}
 	.wpmozo-bna-scroll-image-inner-wrap img{ 
