@@ -95,6 +95,14 @@
     cursor: pointer;
     display: flex;
     align-items: center;
+    transition: opacity 0.3s;
+}
+
+/* The title of the hidden content is faded, so the active title stands
+   out in its own colour. The state comes from the switch's checkbox. */
+.wpmozo-bna-toggle-button-wrap:has(.wpmozo-bna-toggle-field:checked) .wpmozo-bna-toggle-title-one,
+.wpmozo-bna-toggle-button-wrap:has(.wpmozo-bna-toggle-field:not(:checked)) .wpmozo-bna-toggle-title-two {
+    opacity: 0.6;
 }
 
 /* switch type toggle css start */
