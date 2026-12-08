@@ -135,10 +135,12 @@ const generateDynamicStyle = ({ attributes }) => {
 		}` : '' 
 	);
 
+	// The item's text colour, for the item and its headings and links. Every selector is prefixed with
+	// the item's own selector; only h1 used to be, so h2–h6 and links anywhere on the page were coloured.
 	if ( 'global' != textColor ) {
 		let textColorStyle = ( 'dark' === textColor ) ? '#666' : '#fff';
-		cssExtras.push(`#block-${attributes.ID}.wp-block-wpmozo-image-accordion-item, 
-			#block-${attributes.ID}.wp-block-wpmozo-image-accordion-item h1, h2, h3, h4, h5, h6, a {
+		const itemSelector = `#block-${attributes.ID}.wp-block-wpmozo-image-accordion-item`;
+		cssExtras.push(`${ [ itemSelector, ...[ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a' ].map( ( tag ) => `${itemSelector} ${tag}` ) ].join( ', ' ) } {
 				color: ${textColorStyle};
 			}`
 		);
