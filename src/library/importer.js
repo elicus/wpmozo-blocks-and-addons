@@ -87,18 +87,59 @@ function checkBlocks( blocks, problems ) {
 }
 
 /**
+ * Give Media Library copies their attachment id. An image whose URL is a copy gets `id` next to its
+ * `url` (a block's own attribute, or inside an attribute object), so it is saved as a Media Library
+ * image (core Image adds `wp-image-<id>` and the responsive sizes).
+ *
+ * @param {*}      value Attribute value.
+ * @param {Object} byUrl Attachment ids by URL.
+ * @param {boolean} top  Whether $value is the block's attribute list.
+ * @param {Object} type  Block type of the top-level list.
+ * @return {*} Value with ids added.
+ */
+function applyMedia( value, byUrl, top = false, type = null ) {
+	if ( Array.isArray( value ) ) {
+		return value.map( ( item ) => applyMedia( item, byUrl ) );
+	}
+	if ( value && typeof value === 'object' ) {
+		const next = {};
+		for ( const [ key, item ] of Object.entries( value ) ) {
+			next[ key ] = applyMedia( item, byUrl );
+		}
+		if (
+			typeof next.url === 'string' &&
+			byUrl[ next.url ] &&
+			( ! top || type?.attributes?.id )
+		) {
+			next.id = byUrl[ next.url ];
+		}
+		return next;
+	}
+	return value;
+}
+
+/**
  * Rebuild a block from its attributes: regenerates saved HTML and client ids, and
  * presets `ID` (the WPMozo CSS scope) to the new client id so inserting the same
  * pattern twice, or into two posts, never shares an ID.
  *
  * @param {Object} block Parsed block.
+ * @param {Object} byUrl Media Library copies: attachment ids by URL.
  * @return {Object} New block.
  */
-function rebuild( block ) {
+function rebuild( block, byUrl = {} ) {
+	const attributes = Object.keys( byUrl ).length
+		? applyMedia(
+				block.attributes,
+				byUrl,
+				true,
+				getBlockType( block.name )
+		  )
+		: { ...block.attributes };
 	const built = createBlock(
 		block.name,
-		{ ...block.attributes },
-		( block.innerBlocks || [] ).map( rebuild )
+		attributes,
+		( block.innerBlocks || [] ).map( ( inner ) => rebuild( inner, byUrl ) )
 	);
 	if ( getBlockType( block.name )?.attributes?.ID ) {
 		built.attributes.ID = built.clientId;
@@ -110,10 +151,11 @@ function rebuild( block ) {
  * Turn delivered pattern markup into blocks ready to insert.
  *
  * @param {string} content Block markup.
+ * @param {Array}  media   Media Library copies the content uses: [ { id, url } ] (insert only).
  * @return {Array} Blocks.
  * @throws {ImportError} When anything can't be used.
  */
-export function prepareBlocks( content ) {
+export function prepareBlocks( content, media = [] ) {
 	const problems = [];
 	const blocks = parse( content ).filter(
 		( block ) =>
@@ -130,7 +172,13 @@ export function prepareBlocks( content ) {
 	if ( problems.length ) {
 		throw new ImportError( problems );
 	}
-	return blocks.map( rebuild );
+	const byUrl = {};
+	for ( const copy of media || [] ) {
+		if ( copy?.url && copy?.id ) {
+			byUrl[ copy.url ] = copy.id;
+		}
+	}
+	return blocks.map( ( block ) => rebuild( block, byUrl ) );
 }
 
 /**

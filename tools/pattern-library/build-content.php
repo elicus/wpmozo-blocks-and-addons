@@ -3,8 +3,8 @@
  * Turn exported markup into a pattern's content file (Pattern Library authoring tool, CLI only).
  *
  * Usage:
- *   php tools/pattern-library/build-content.php --source=lite|pro --library=<wpmozo-cdn/lite/ or wpmozo-cdn/pro/>
- *       --lite-library=<Lite plugin includes/library/ (shared maps)> [--lite-media=<wpmozo-cdn/lite/>, for pro]
+ *   php tools/pattern-library/build-content.php --source=lite|pro --library=<wpmozo-cdn/wpmozo-blocks-and-addons/patterns/lite/ or .../pro/>
+ *       --lite-library=<Lite plugin includes/library/ (shared maps)> [--lite-media=<wpmozo-cdn/wpmozo-blocks-and-addons/patterns/lite/>, for pro]
  *       --slug=<slug> --in=<exported.html>
  *
  * Writes patterns/<slug>/content.json (plain JSON, for every source), wrapping the markup as
@@ -43,8 +43,8 @@ $source  = $opts['source'];
 $slug    = $opts['slug'];
 $library = rtrim( $opts['library'], '/' ) . '/';
 $lite    = rtrim( $opts['lite-library'], '/' ) . '/';
-// Lite's media map lives with Lite's patterns in the CDN folder (wpmozo-cdn/lite/), not in the plugin:
-// for --source=lite it is --library; for --source=pro pass --lite-media=<wpmozo-cdn/lite/>.
+// Lite's media map lives with Lite's patterns in the CDN folder (the CDN .../patterns/lite/), not in the plugin:
+// for --source=lite it is --library; for --source=pro pass --lite-media=<CDN .../patterns/lite/>.
 $lite_media = 'lite' === $source ? $library : rtrim( isset( $opts['lite-media'] ) ? $opts['lite-media'] : $lite, '/' ) . '/';
 if ( ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug ) || ! in_array( $source, array( 'lite', 'pro' ), true ) ) {
 	fwrite( STDERR, "Invalid --slug or --source\n" );
@@ -96,9 +96,11 @@ $used         = array();
 
 // Content images.
 $markup = preg_replace_callback(
-	'#https?://[^"\'\s<>()\\\\]+?/(wpmozo-blocks-and-addons(?:-pro)?)/includes/library/(media/[A-Za-z0-9._-]+)#',
+	// The CDN folder (…/patterns/<source>/media/<file>); the plugin folders (…/<plugin>/includes/library/media/<file>) of earlier versions still match too.
+	'#https?://[^"\'\s<>()\\\\]+?/(?:patterns/(lite|pro)|(wpmozo-blocks-and-addons(?:-pro)?)/includes/library)/(media/[A-Za-z0-9._-]+)#',
 	function ( $m ) use ( $maps, &$replacements, &$problems, &$used ) {
-		$from = 'wpmozo-blocks-and-addons-pro' === $m[1] ? 'pro' : 'lite';
+		$from = '' !== $m[1] ? $m[1] : ( 'wpmozo-blocks-and-addons-pro' === $m[2] ? 'pro' : 'lite' );
+		$m[2] = $m[3];
 		foreach ( $maps['media'][ $from ] as $key => $entry ) {
 			if ( is_array( $entry ) && isset( $entry['file'] ) && $entry['file'] === $m[2] ) {
 				$token                  = '{{wpmozo:media:' . $from . '/' . $key . '}}';

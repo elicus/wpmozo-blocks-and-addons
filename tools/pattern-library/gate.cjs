@@ -4,7 +4,7 @@
  *
  * Usage:
  *   node tools/pattern-library/gate.cjs <site-url> <source/slug> [<source/slug> …] --log=<file.json>
- *       [--previews=lite:<wpmozo-cdn/lite/>,pro:<wpmozo-cdn/pro/>] [--storage-state=<file>]
+ *       [--previews=lite:<CDN .../patterns/lite/>,pro:<CDN .../patterns/pro/>] [--storage-state=<file>]
  *
  * For each pattern, as an administrator on a development site with the library on (and, for Pro
  * patterns, an activated licence):
@@ -44,6 +44,7 @@ const options = Object.fromEntries(
 			return [ key, value.join( '=' ) ];
 		} )
 );
+const { setPreviewHeight } = require( './lib/pattern-xml.cjs' );
 const [ site, ...ids ] = args.filter( ( a ) => ! a.startsWith( '--' ) );
 if ( ! site || ! ids.length || ! options.log ) {
 	console.error(
@@ -461,8 +462,13 @@ function thumbnailRect( width, height ) {
 		await openEditor( page, '/wp-admin/post-new.php?post_type=page' );
 
 		// 1. Catalog.
-		const catalog = await page.evaluate( () =>
-			wp.apiFetch( { path: '/wpmozo/v1/library/catalog' } )
+		// The first call asks the site to fetch the CDN data again (a pattern just compiled would
+		// otherwise be hidden by the site's one-hour cache).
+		const catalogPath =
+			'/wpmozo/v1/library/catalog' + ( ids[ 0 ] === id ? '?refresh=1' : '' );
+		const catalog = await page.evaluate(
+			( catalogUrl ) => wp.apiFetch( { path: catalogUrl } ),
+			catalogPath
 		);
 		const item = ( catalog.patterns || [] ).find( ( p ) => p.id === id );
 		const issues = ( catalog.issues || [] ).filter(
@@ -661,6 +667,19 @@ function thumbnailRect( width, height ) {
 				console.log(
 					'     previews ' + JSON.stringify( front.previews )
 				);
+				// Write the captured size into pattern.xml, so it is never copied by hand.
+				const written = setPreviewHeight(
+					path.join(
+						previewDirs[ item.source ],
+						'patterns',
+						item.slug,
+						'pattern.xml'
+					),
+					`previews/${ item.slug }.${ item.revision }-full.webp`,
+					front.previews.preview.height
+				);
+				front.previews.patternXml = written;
+				console.log( '     pattern.xml preview height: ' + written );
 			}
 			await fp.context().close();
 		}

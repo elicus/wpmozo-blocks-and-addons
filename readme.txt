@@ -302,7 +302,7 @@ Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 
 == External services ==
 
-This plugin can connect to the following third-party services. They are used only by the specific blocks listed below. If you do not add these blocks to your content, no data is sent to these services.
+This plugin can connect to the following external services. The Facebook and X services are used only by the specific blocks listed below; if you do not add these blocks to your content, no data is sent to them. The WPMozo email tips service is used only if an administrator chooses to subscribe. The WPMozo Pattern Library service is used only when the Pattern Library is open in the block editor.
 
 = Facebook (Meta) - Facebook SDK for JavaScript =
 
@@ -324,6 +324,27 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 - Service provider: X Corp.
 - Terms of Service: https://x.com/en/tos
 - Privacy Policy: https://x.com/en/privacy
+
+= WPMozo - email tips subscription =
+
+Used by the optional "Send me tips" form in the review notice that administrators may see on the Plugins screen and on the plugin's settings page, 7 days after activation. It subscribes the given email address to setup tips and release news for this plugin.
+
+- When: only when an administrator enters an email address and clicks "Send me tips". Nothing is sent when the notice is shown, dismissed or ignored.
+- What is sent: the email address entered, the plugin slug and version, and the site's URL, to https://wpmozo.com/wp-json/wpmozo/v1/subscribe. The request is made from your server, so the server's IP address is also visible to the service.
+- Service provider: WPMozo by Elicus
+- Terms of Service: https://wpmozo.com/terms-of-service/
+- Privacy Policy: https://wpmozo.com/privacy-policy/
+
+= WPMozo Pattern Library (CDN) =
+
+Used by the Pattern Library window in the block editor, which lists ready-made sections and inserts them as normal blocks. The pattern list, the pattern content and the images come from the WPMozo CDN.
+
+- When: only while a user who can edit posts has the Pattern Library open in the block editor (the library can be switched off in the plugin settings, and then nothing is requested). The pattern list and a pattern's content are requested from the CDN's index file; preview thumbnails and images are loaded from the CDN by the browser. Answers are cached on your site for one hour.
+- Images: when a user inserts a pattern, its images are downloaded from the CDN once and saved in your Media Library, and the inserted blocks use those copies. Inserting the same pattern again, or another pattern that uses the same image, reuses the saved copy and downloads nothing. If an image can't be saved, the block uses the CDN address of the image instead. On a local development address (localhost) images are used by their CDN address and are not copied.
+- What is sent: the request type (pattern list, pattern content or image file name) and the pattern name. Requests from your server also reveal the server's IP address, and requests from the browser reveal the visitor's IP address, browser and device information. If the WPMozo Pro add-on is active, a request for the content of a Pro pattern also sends the add-on's licence key and your site's URL, so the CDN can check the licence.
+- Service provider: WPMozo by Elicus (https://cdn.wpmozoaddons.com)
+- Terms of Service: https://wpmozo.com/terms-of-service/
+- Privacy Policy: https://wpmozo.com/privacy-policy/
 
 == Third Party Code Credits ==
 ### GSAP

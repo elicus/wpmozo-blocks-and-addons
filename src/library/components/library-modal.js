@@ -8,6 +8,7 @@ import { useDebounce, useViewportMatch } from '@wordpress/compose';
 import { speak } from '@wordpress/a11y';
 import { store as noticesStore } from '@wordpress/notices';
 import { store as editorStore } from '@wordpress/editor';
+import { arrowLeft } from '@wordpress/icons';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { STORE_NAME } from '../store';
 import { fetchCatalog, fetchPattern } from '../api';
@@ -133,7 +134,7 @@ export default function LibraryModal() {
 		setInsertError( null );
 		try {
 			const response = await fetchPattern( pattern.id );
-			const blocks = prepareBlocks( response.content );
+			const blocks = prepareBlocks( response.content, response.media );
 			insertBlocks( blocks, target );
 			close();
 			createSuccessNotice(
@@ -228,6 +229,17 @@ export default function LibraryModal() {
 			// `Icon` gives the SVG its 24px size: the modal adds no size of its own.
 			icon={ <Icon icon={ libraryIcon } size={ 24 } /> }
 			className="wpmozo-library"
+			// In a preview, Back to patterns sits in the header next to the close icon.
+			headerActions={
+				previewPattern ? (
+					<Button icon={ arrowLeft } onClick={ closePreview }>
+						{ __(
+							'Back to patterns',
+							'wpmozo-blocks-and-addons'
+						) }
+					</Button>
+				) : null
+			}
 			size="fill"
 			isFullScreen={ isSmall }
 			focusOnMount="firstContentElement"
@@ -269,7 +281,6 @@ export default function LibraryModal() {
 							manage={ manage }
 							licenseUrl={ licenseUrl }
 							isInserting={ insertingId === previewPattern.id }
-							onBack={ closePreview }
 							onInsert={ () => insert( previewPattern ) }
 							onPrevious={
 								previewIndex > 0

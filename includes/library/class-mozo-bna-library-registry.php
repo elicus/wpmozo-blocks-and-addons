@@ -93,6 +93,20 @@ final class Mozo_Bna_Library_Registry {
 	const MAX_JSON_BYTES = 1048576;
 
 	/**
+	 * Seconds to wait for the CDN.
+	 *
+	 * @var int
+	 */
+	const REMOTE_TIMEOUT = 10;
+
+	/**
+	 * Default seconds a CDN answer is cached (override with WPMOZO_BNA_CDN_CACHE_TTL).
+	 *
+	 * @var int
+	 */
+	const REMOTE_TTL = 3600;
+
+	/**
 	 * Text domain of each source's catalog strings, keyed by source id.
 	 *
 	 * @var array
@@ -142,6 +156,13 @@ final class Mozo_Bna_Library_Registry {
 	private $newer_schema = 0;
 
 	/**
+	 * CDN answers already read during this request, keyed by "source|type|name".
+	 *
+	 * @var array
+	 */
+	private $remote_memo = array();
+
+	/**
 	 * Register a pattern source.
 	 *
 	 * @param string $id   Source id (lowercase letters, digits, hyphens).
@@ -152,8 +173,15 @@ final class Mozo_Bna_Library_Registry {
 	 *     @type string   $label       Display name.
 	 *     @type string   $version     Version of the plugin that provides the source.
 	 *     @type string   $path        Absolute path of the source's library folder (catalog.json,
-	 *                                 patterns/<slug>/content.json, data/*.json).
-	 *     @type string   $url         URL of the same folder.
+	 *                                 patterns/<slug>/content.json, data/*.json). Optional for a
+	 *                                 remote source.
+	 *     @type string   $url         URL of the folder that serves the source's images (previews and media).
+	 *     @type array    $remote      Optional. Fetch the catalog, content and media map from a CDN
+	 *                                 endpoint instead of from $path: { endpoint, slug, source?, auth? }.
+	 *                                 `endpoint` is the CDN index.php, `slug` the plugin folder on the CDN,
+	 *                                 `source` the source folder (default: the source id), `auth` an
+	 *                                 optional callable returning { license_key, site_url } for premium
+	 *                                 content requests.
 	 *     @type string   $maps_path   Optional. Absolute path of the folder whose data/ holds the shared
 	 *                                 maps (links, icons, demo-text, categories, tags). Defaults to $path.
 	 *                                 The media map always comes from $path.
@@ -178,9 +206,20 @@ final class Mozo_Bna_Library_Registry {
 		if ( $contract < 1 || $contract > self::CONTRACT ) {
 			return $this->refuse( $id, 'contract_unsupported', 'This version supports source contract 1.' );
 		}
-		$path = isset( $args['path'] ) && is_string( $args['path'] ) ? realpath( $args['path'] ) : false;
-		if ( false === $path || ! is_dir( $path ) ) {
-			return $this->refuse( $id, 'invalid_path', 'Source path must be an existing folder.' );
+		$remote = null;
+		if ( isset( $args['remote'] ) ) {
+			$remote = $this->remote_args( $id, $args['remote'] );
+			if ( null === $remote ) {
+				return $this->refuse( $id, 'invalid_remote', 'Remote source needs an endpoint URL and a valid slug.' );
+			}
+		}
+		if ( null !== $remote && ! isset( $args['path'] ) ) {
+			$path = '';
+		} else {
+			$path = isset( $args['path'] ) && is_string( $args['path'] ) ? realpath( $args['path'] ) : false;
+			if ( false === $path || ! is_dir( $path ) ) {
+				return $this->refuse( $id, 'invalid_path', 'Source path must be an existing folder.' );
+			}
 		}
 		$maps_path = $path;
 		if ( isset( $args['maps_path'] ) && is_string( $args['maps_path'] ) ) {
@@ -216,8 +255,9 @@ final class Mozo_Bna_Library_Registry {
 			'contract'    => $contract,
 			'label'       => isset( $args['label'] ) && is_string( $args['label'] ) && '' !== $args['label'] ? $args['label'] : $id,
 			'version'     => isset( $args['version'] ) && is_string( $args['version'] ) ? $args['version'] : '',
-			'path'        => trailingslashit( $path ),
-			'maps_path'   => trailingslashit( $maps_path ),
+			'path'        => '' === $path ? '' : trailingslashit( $path ),
+			'maps_path'   => '' === $maps_path ? '' : trailingslashit( $maps_path ),
+			'remote'      => $remote,
 			'url'         => trailingslashit( $url ),
 			'access'      => $access,
 			'entitlement' => 'pro' === $access ? $entitlement : null,
@@ -354,29 +394,49 @@ final class Mozo_Bna_Library_Registry {
 		if ( null === $pattern ) {
 			return new WP_Error( 'wpmozo_library_not_found', __( 'Pattern not found.', 'wpmozo-blocks-and-addons' ) );
 		}
-		$id   = $source . '/' . $slug;
-		$file = $this->content_file( $this->sources[ $source ], $slug );
-		if ( false === $file ) {
-			return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content is missing.', 'wpmozo-blocks-and-addons' ) );
+		$id     = $source . '/' . $slug;
+		$data   = $this->sources[ $source ];
+		$remote = ! empty( $data['remote'] );
+		$file   = false;
+		if ( ! $remote ) {
+			$file = $this->content_file( $data, $slug );
+			if ( false === $file ) {
+				return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content is missing.', 'wpmozo-blocks-and-addons' ) );
+			}
 		}
-		$wrapper = self::read_json( $file, self::MAX_JSON_BYTES, $error );
-		if ( null !== $error ) {
-			$this->issue( $id, 'content_' . $error );
-			return new WP_Error( 'wpmozo_library_content_error', __( 'Pattern content could not be loaded.', 'wpmozo-blocks-and-addons' ) );
+		// A remote answer may come from the cache: when it fails the checks, fetch it once more.
+		for ( $attempt = 0; $attempt < ( $remote ? 2 : 1 ); $attempt++ ) {
+			$last = 1 === $attempt || ! $remote;
+			if ( $remote ) {
+				$wrapper = $this->read_remote( $data, 'content', $slug, $error, 1 === $attempt );
+			} else {
+				$wrapper = self::read_json( $file, self::MAX_JSON_BYTES, $error );
+			}
+			if ( null !== $error ) {
+				$this->issue( $id, 'content_' . $error );
+				return new WP_Error( 'wpmozo_library_content_error', __( 'Pattern content could not be loaded.', 'wpmozo-blocks-and-addons' ) );
+			}
+			if ( ! isset( $wrapper['schema'], $wrapper['id'], $wrapper['revision'], $wrapper['content'] ) || self::SCHEMA !== $wrapper['schema'] || $id !== $wrapper['id'] || $pattern['revision'] !== $wrapper['revision'] || ! is_string( $wrapper['content'] ) ) {
+				if ( ! $last ) {
+					continue;
+				}
+				$this->issue( $id, 'content_mismatch' );
+				return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content does not match its metadata.', 'wpmozo-blocks-and-addons' ) );
+			}
+			if ( '' === trim( $wrapper['content'] ) ) {
+				return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content is empty or not a string.', 'wpmozo-blocks-and-addons' ) );
+			}
+			if ( ! hash_equals( $pattern['content_sha256'], hash( 'sha256', $wrapper['content'] ) ) ) {
+				if ( ! $last ) {
+					continue;
+				}
+				// The content changed without compiling the catalog again (or a partial deploy).
+				$this->issue( $id, 'content_checksum' );
+				return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content does not match its checksum.', 'wpmozo-blocks-and-addons' ) );
+			}
+			return $wrapper['content'];
 		}
-		if ( ! isset( $wrapper['schema'], $wrapper['id'], $wrapper['revision'], $wrapper['content'] ) || self::SCHEMA !== $wrapper['schema'] || $id !== $wrapper['id'] || $pattern['revision'] !== $wrapper['revision'] || ! is_string( $wrapper['content'] ) ) {
-			$this->issue( $id, 'content_mismatch' );
-			return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content does not match its metadata.', 'wpmozo-blocks-and-addons' ) );
-		}
-		if ( '' === trim( $wrapper['content'] ) ) {
-			return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content is empty or not a string.', 'wpmozo-blocks-and-addons' ) );
-		}
-		if ( ! hash_equals( $pattern['content_sha256'], hash( 'sha256', $wrapper['content'] ) ) ) {
-			// The content changed without compiling the catalog again (or a partial deploy).
-			$this->issue( $id, 'content_checksum' );
-			return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content does not match its checksum.', 'wpmozo-blocks-and-addons' ) );
-		}
-		return $wrapper['content'];
+		return new WP_Error( 'wpmozo_library_invalid_content', __( 'Pattern content could not be loaded.', 'wpmozo-blocks-and-addons' ) );
 	}
 
 	/**
@@ -409,7 +469,7 @@ final class Mozo_Bna_Library_Registry {
 	 */
 	public static function map_file( $source, $map ) {
 		$base = 'media' === $map ? $source['path'] : $source['maps_path'];
-		return $base . self::map_path( $map );
+		return '' === $base ? '' : $base . self::map_path( $map );
 	}
 
 	/**
@@ -431,8 +491,13 @@ final class Mozo_Bna_Library_Registry {
 	 * @return int
 	 */
 	public function get_content_mtime( $source, $slug ) {
-		$source = $this->get_source( $source );
-		$file   = $source ? $this->content_file( $source, $slug ) : false;
+		$pattern = $this->get_pattern( $source, $slug );
+		$source  = $this->get_source( $source );
+		if ( $source && ! empty( $source['remote'] ) ) {
+			// No file to stat: the checksum in the catalog changes whenever the content does.
+			return $pattern ? (int) hexdec( substr( $pattern['content_sha256'], 0, 7 ) ) : 0;
+		}
+		$file = $source ? $this->content_file( $source, $slug ) : false;
 		return false === $file ? 0 : (int) filemtime( $file );
 	}
 
@@ -463,18 +528,26 @@ final class Mozo_Bna_Library_Registry {
 	 */
 	private function load_source_patterns( $source ) {
 		$item = 'catalog:' . $source['id'];
-		$file = $this->safe_file( $source['path'], self::CATALOG_FILE );
-		if ( false === $file ) {
-			if ( is_dir( $source['path'] . 'patterns' ) ) {
-				$this->issue( $item, 'catalog_missing' );
+		if ( ! empty( $source['remote'] ) ) {
+			$catalog = $this->read_remote( $source, 'catalog', '', $error );
+			if ( null === $catalog ) {
+				$this->issue( $item, 'catalog_' . $error );
+				return;
 			}
-			return;
-		}
-		// A broken catalog skips this source only; every other source keeps working.
-		$catalog = self::read_json( $file, self::MAX_JSON_BYTES, $error );
-		if ( null !== $error ) {
-			$this->issue( $item, 'catalog_' . $error );
-			return;
+		} else {
+			$file = $this->safe_file( $source['path'], self::CATALOG_FILE );
+			if ( false === $file ) {
+				if ( is_dir( $source['path'] . 'patterns' ) ) {
+					$this->issue( $item, 'catalog_missing' );
+				}
+				return;
+			}
+			// A broken catalog skips this source only; every other source keeps working.
+			$catalog = self::read_json( $file, self::MAX_JSON_BYTES, $error );
+			if ( null !== $error ) {
+				$this->issue( $item, 'catalog_' . $error );
+				return;
+			}
 		}
 		if ( ! isset( $catalog['source'], $catalog['patterns'] ) || $source['id'] !== $catalog['source'] || ! is_array( $catalog['patterns'] ) ) {
 			$this->issue( $item, 'catalog_mismatch' );
@@ -674,7 +747,8 @@ final class Mozo_Bna_Library_Registry {
 			'file'   => $file,
 			'width'  => $width,
 			'height' => $height,
-			'exists' => false !== $this->safe_file( $source['path'], $file ),
+			// A remote source's images are served by the CDN: not checked here, the browser shows the card's placeholder if one is missing.
+			'exists' => ! empty( $source['remote'] ) || false !== $this->safe_file( $source['path'], $file ),
 		);
 	}
 
@@ -691,6 +765,160 @@ final class Mozo_Bna_Library_Registry {
 			return false;
 		}
 		return $real;
+	}
+
+	/**
+	 * Check and normalise the `remote` argument of a source.
+	 *
+	 * @param string $id     Source id.
+	 * @param mixed  $remote Raw argument.
+	 * @return array|null { endpoint, slug, source, auth }
+	 */
+	private function remote_args( $id, $remote ) {
+		if ( ! is_array( $remote ) || empty( $remote['endpoint'] ) || ! is_string( $remote['endpoint'] ) || empty( $remote['slug'] ) || ! is_string( $remote['slug'] ) ) {
+			return null;
+		}
+		$endpoint = esc_url_raw( $remote['endpoint'] );
+		$source   = isset( $remote['source'] ) && is_string( $remote['source'] ) ? $remote['source'] : $id;
+		if ( '' === $endpoint || ! preg_match( self::ID_PATTERN, $remote['slug'] ) || ! preg_match( self::ID_PATTERN, $source ) ) {
+			return null;
+		}
+		return array(
+			'endpoint' => $endpoint,
+			'slug'     => $remote['slug'],
+			'source'   => $source,
+			'auth'     => isset( $remote['auth'] ) && is_callable( $remote['auth'] ) ? $remote['auth'] : null,
+		);
+	}
+
+	/**
+	 * Read one data file of a remote source from the CDN, as JSON.
+	 *
+	 * POSTs { action: download, slug, type: catalog|content|map, source, name } to the source's endpoint
+	 * (the CDN index.php, which hands the request to the plugin folder's downloads.php). Answers are kept in
+	 * a transient (WPMOZO_BNA_CDN_CACHE_TTL seconds, default one hour) and in memory for the request.
+	 * Fails closed: an unreachable CDN, a non-200 answer, an oversized or non-JSON body returns null and
+	 * sets $error. Premium content requests also send the licence fields of the source's `auth` callback.
+	 *
+	 * @param array       $source  Source (from get_source()).
+	 * @param string      $type    'catalog', 'content' or 'map'.
+	 * @param string      $name    Pattern slug (content) or map name (map); empty for the catalog.
+	 * @param string|null $error   Set to 'unreachable', 'http_<status>', 'too_large' or 'invalid_json', else null.
+	 * @param bool        $refresh Skip the caches and fetch again.
+	 * @return array|null
+	 */
+	public function read_remote( $source, $type, $name = '', &$error = null, $refresh = false ) {
+		$error = null;
+		if ( empty( $source['remote'] ) ) {
+			$error = 'not_remote';
+			return null;
+		}
+		$remote = $source['remote'];
+		$memo   = $source['id'] . '|' . $type . '|' . $name;
+		if ( ! $refresh && isset( $this->remote_memo[ $memo ] ) ) {
+			$error = $this->remote_memo[ $memo ]['error'];
+			return $this->remote_memo[ $memo ]['data'];
+		}
+		$key = 'wpmozo_bna_cdn_' . md5( $remote['endpoint'] . '|' . $remote['slug'] . '|' . $memo );
+		if ( ! $refresh ) {
+			$cached = get_transient( $key );
+			if ( is_array( $cached ) ) {
+				$this->remote_memo[ $memo ] = array(
+					'data'  => $cached,
+					'error' => null,
+				);
+				return $cached;
+			}
+		}
+
+		$body = array(
+			'action' => 'download',
+			'slug'   => $remote['slug'],
+			'type'   => $type,
+			'source' => $remote['source'],
+		);
+		if ( '' !== $name ) {
+			$body['name'] = $name;
+		}
+		if ( 'content' === $type && null !== $remote['auth'] ) {
+			try {
+				$auth = call_user_func( $remote['auth'] );
+			} catch ( Throwable $e ) {
+				$auth = array();
+			}
+			foreach ( array( 'license_key', 'site_url' ) as $field ) {
+				if ( is_array( $auth ) && isset( $auth[ $field ] ) && is_string( $auth[ $field ] ) ) {
+					$body[ $field ] = $auth[ $field ];
+				}
+			}
+		}
+
+		$value    = null;
+		$response = wp_remote_post(
+			$remote['endpoint'],
+			array(
+				'timeout'     => self::REMOTE_TIMEOUT,
+				'redirection' => 0,
+				'body'        => $body,
+				'headers'     => array( 'Accept' => 'application/json' ),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			$error = 'unreachable';
+		} elseif ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			$error = 'http_' . (int) wp_remote_retrieve_response_code( $response );
+		} else {
+			$raw = wp_remote_retrieve_body( $response );
+			if ( strlen( $raw ) > self::MAX_JSON_BYTES ) {
+				$error = 'too_large';
+			} else {
+				$value = json_decode( $raw, true, 64 );
+				if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $value ) ) {
+					$error = 'invalid_json';
+					$value = null;
+				}
+			}
+		}
+		if ( null !== $value ) {
+			$ttl = defined( 'WPMOZO_BNA_CDN_CACHE_TTL' ) ? max( 0, (int) WPMOZO_BNA_CDN_CACHE_TTL ) : self::REMOTE_TTL;
+			set_transient( $key, $value, $ttl );
+		}
+		$this->remote_memo[ $memo ] = array(
+			'data'  => $value,
+			'error' => $error,
+		);
+		return $value;
+	}
+
+	/**
+	 * Forget every cached CDN answer (catalogs, pattern content, media maps), so the next read fetches
+	 * them again. Used by authoring tools after a pattern changed on the CDN.
+	 */
+	public function flush_remote_cache() {
+		global $wpdb;
+		// Through delete_transient(), so an object cache (Redis, Memcached) is cleared as well as the database.
+		$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Listing this library's own transients by prefix.
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+				$wpdb->esc_like( '_transient_wpmozo_bna_cdn_' ) . '%'
+			)
+		);
+		foreach ( $names as $name ) {
+			delete_transient( substr( $name, strlen( '_transient_' ) ) );
+		}
+		$this->remote_memo = array();
+	}
+
+	/**
+	 * A short fingerprint of a remote source's catalog and media map, for cache keys.
+	 *
+	 * @param array $source Source.
+	 * @return string
+	 */
+	public function remote_stamp( $source ) {
+		$catalog = $this->read_remote( $source, 'catalog' );
+		$media   = $this->read_remote( $source, 'map', 'media' );
+		return md5( (string) wp_json_encode( array( $catalog, $media ) ) );
 	}
 
 	/**

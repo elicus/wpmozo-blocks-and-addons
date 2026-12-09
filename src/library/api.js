@@ -26,14 +26,17 @@ export function fetchCatalog( refresh = false ) {
 /**
  * Content of one pattern. Never cached: the server re-checks access every time.
  *
- * @param {string} id Pattern id, "<source>/<slug>".
- * @return {Promise<Object>} { id, revision, blocks, content }.
+ * @param {string}  id      Pattern id, "<source>/<slug>".
+ * @param {boolean} preview Keep the CDN image URLs. Without it (insert) the server copies the images
+ *                          into the Media Library, once per image, and the content uses the copies.
+ * @return {Promise<Object>} { id, revision, blocks, content, media }, media being the Media Library
+ *                          copies used: [ { id, url } ].
  */
-export function fetchPattern( id ) {
+export function fetchPattern( id, preview = false ) {
 	const [ source, slug ] = id.split( '/' );
 	return apiFetch( {
 		path: `/wpmozo/v1/library/patterns/${ encodeURIComponent(
 			source
-		) }/${ encodeURIComponent( slug ) }`,
+		) }/${ encodeURIComponent( slug ) }${ preview ? '?media=cdn' : '' }`,
 	} );
 }

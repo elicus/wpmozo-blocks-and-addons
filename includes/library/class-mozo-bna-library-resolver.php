@@ -118,9 +118,17 @@ final class Mozo_Bna_Library_Resolver {
 			$this->maps[ $cache_key ] = array();
 			$data                     = $this->registry->get_source( $source );
 			$allowed                  = array( 'media', 'links', 'icons', 'demo-text', 'categories', 'tags' );
-			if ( null !== $data && in_array( $map, $allowed, true ) ) {
+			if ( null !== $data && in_array( $map, $allowed, true ) && 'media' === $map && ! empty( $data['remote'] ) ) {
+				// A remote source's media map comes from the CDN.
+				$value = $this->registry->read_remote( $data, 'map', 'media', $error );
+				if ( null !== $error ) {
+					$this->registry->add_issue( 'map:' . $source . '/' . $map, 'map_' . $error );
+				} else {
+					$this->maps[ $cache_key ] = $value;
+				}
+			} elseif ( null !== $data && in_array( $map, $allowed, true ) ) {
 				$file = Mozo_Bna_Library_Registry::map_file( $data, $map );
-				if ( is_file( $file ) ) {
+				if ( '' !== $file && is_file( $file ) ) {
 					$value = Mozo_Bna_Library_Registry::read_json( $file, self::MAX_MAP_BYTES, $error );
 					if ( null !== $error ) {
 						// A broken map fails closed: its tokens are unknown, so patterns using them are unavailable.
@@ -137,15 +145,17 @@ final class Mozo_Bna_Library_Resolver {
 	/**
 	 * Replace every token in pattern content. Fails closed on any unknown or unsafe token.
 	 *
-	 * @param string $content Block markup.
+	 * @param string        $content Block markup.
+	 * @param callable|null $media   Optional. Called as ( $source, $key ) for a media token; returns the
+	 *                               URL to use (the Media Library copy), or null to use the source's URL.
 	 * @return string|WP_Error
 	 */
-	public function resolve_tokens( $content ) {
+	public function resolve_tokens( $content, $media = null ) {
 		$error    = null;
 		$resolved = preg_replace_callback(
 			self::TOKEN_PATTERN,
-			function ( $token ) use ( &$error ) {
-				$value = $this->token_value( $token[1], $token[2], $token[3] );
+			function ( $token ) use ( &$error, $media ) {
+				$value = $this->token_value( $token[1], $token[2], $token[3], $media );
 				if ( is_wp_error( $value ) ) {
 					$error = $value;
 					return '';
@@ -169,9 +179,10 @@ final class Mozo_Bna_Library_Resolver {
 	 * @param string $type   Token type.
 	 * @param string $source Source id.
 	 * @param string $key    Map key.
+	 * @param callable|null $media Media callback (see resolve_tokens()).
 	 * @return string|WP_Error
 	 */
-	private function token_value( $type, $source, $key ) {
+	private function token_value( $type, $source, $key, $media = null ) {
 		$map = $this->get_map( $source, self::MAPS[ $type ] );
 		if ( ! isset( $map[ $key ] ) ) {
 			return new WP_Error(
@@ -187,6 +198,12 @@ final class Mozo_Bna_Library_Resolver {
 		$entry = $map[ $key ];
 		if ( 'media' === $type ) {
 			$value = is_array( $entry ) && isset( $entry['file'] ) ? $this->asset_url( $source, $entry['file'] ) : '';
+			if ( is_callable( $media ) && '' !== $value ) {
+				$local = call_user_func( $media, $source, $key );
+				if ( is_string( $local ) && preg_match( self::SAFE_VALUE['media'], $local ) ) {
+					$value = $local;
+				}
+			}
 		} else {
 			$value = is_string( $entry ) ? $entry : '';
 		}

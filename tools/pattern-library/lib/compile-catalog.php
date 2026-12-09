@@ -23,14 +23,19 @@ require_once __DIR__ . '/library-files.php';
  * @param string $lite       Lite library folder with trailing slash (categories and tags).
  * @param string $textdomain Text domain of the strings.
  * @param bool   $check      Compare only; write nothing.
- * @return array { problems: string[], stale: string[], written: string[], patterns: int, strings: int }
+ * @param bool   $bootstrap  Allow a missing thumbnail or preview file (reported in `warnings`), so a new
+ *                           pattern can be compiled before the gate has captured its previews. Ignored
+ *                           with $check, which stays strict.
+ * @return array { problems: string[], warnings: string[], stale: string[], written: string[], patterns: int, strings: int }
  */
-function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check ) {
+function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check, $bootstrap = false ) {
 	$access  = 'lite' !== $source ? 'pro' : 'free';
 	$package = 'wpmozo-blocks-and-addons' === $textdomain ? 'WPMozo_Blocks_And_Addons' : 'WPMozo_Blocks_And_Addons_Pro';
 
-	$problems = array();
-	$fail     = function ( $where, $message ) use ( &$problems ) {
+	$bootstrap = $bootstrap && ! $check;
+	$warnings  = array();
+	$problems  = array();
+	$fail      = function ( $where, $message ) use ( &$problems ) {
 		$problems[] = $where . ': ' . $message;
 	};
 
@@ -58,6 +63,22 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check ) {
 			}
 		} else {
 			$fail( $file, 'not a JSON map (maps are data/<name>.json)' );
+		}
+	}
+
+	// Every content image in this source's media map must exist and carry its SHA-256 and size: the
+	// library identifies the image by that hash when it copies it into a site's Media Library, and
+	// checks the download against it.
+	$media = wpmozo_pl_read_json( $library . 'data/media.json', $error );
+	foreach ( null === $media ? array() : $media as $key => $entry ) {
+		$file = is_array( $entry ) && isset( $entry['file'] ) && is_string( $entry['file'] ) ? $library . $entry['file'] : '';
+		if ( '' === $file || ! is_file( $file ) ) {
+			$fail( $library . 'data/media.json', "media $key: file is missing" );
+			continue;
+		}
+		$hash = hash_file( 'sha256', $file );
+		if ( ! isset( $entry['sha256'] ) || $hash !== $entry['sha256'] || ! isset( $entry['bytes'] ) || filesize( $file ) !== $entry['bytes'] ) {
+			$fail( $library . 'data/media.json', "media $key: \"sha256\" must be \"$hash\" and \"bytes\" " . filesize( $file ) );
 		}
 	}
 
@@ -212,7 +233,11 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check ) {
 		}
 		foreach ( array( 'thumbnail', 'preview' ) as $name ) {
 			if ( isset( $entry[ $name ] ) && ! is_file( $library . $entry[ $name ]['file'] ) ) {
-				$fail( $where, "$name file {$entry[ $name ]['file']} is missing" );
+				if ( $bootstrap ) {
+					$warnings[] = "$where: $name file {$entry[ $name ]['file']} is missing (allowed by --bootstrap; the gate makes it)";
+				} else {
+					$fail( $where, "$name file {$entry[ $name ]['file']} is missing" );
+				}
 			}
 		}
 
@@ -272,6 +297,7 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check ) {
 	if ( $problems ) {
 		return array(
 			'problems' => $problems,
+			'warnings' => $warnings,
 			'stale'    => array(),
 			'written'  => array(),
 			'patterns' => count( $entries ),
@@ -325,6 +351,7 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check ) {
 	}
 	return array(
 		'problems' => array(),
+		'warnings' => $warnings,
 		'stale'    => $stale,
 		'written'  => $written,
 		'patterns' => count( $entries ),

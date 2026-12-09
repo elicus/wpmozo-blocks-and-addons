@@ -193,6 +193,8 @@ class Mozo_Bna_Blocks_And_Addons {
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-resolver.php';
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-validator.php';
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-rest.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-media.php';
+		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library-preview.php';
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'library/class-mozo-bna-library.php';
 
 		$wpmozo_i18n   = new Mozo_Bna_Blocks_And_Addons_I18n();

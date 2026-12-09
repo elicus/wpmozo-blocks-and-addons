@@ -20,7 +20,7 @@
  * (see Mozo_Bna_Data_Cleanup::remove_notice_state()).
  *
  * @link       https://elicus.com
- * @since      1.9.2
+ * @since      1.10.0
  * @package    WPMozo_Blocks_And_Addons
  * @subpackage WPMozo_Blocks_And_Addons/includes/admin
  */
@@ -46,6 +46,7 @@ if ( ! class_exists( 'Mozo_Bna_Feedback_Notice' ) ) {
 		const PLUGIN_SLUG      = 'wpmozo-blocks-and-addons';
 		const REVIEW_URL       = 'https://wordpress.org/support/plugin/wpmozo-blocks-and-addons/reviews/#new-post';
 		const SUBSCRIBE_URL    = 'https://wpmozo.com/wp-json/wpmozo/v1/subscribe';
+		const PRIVACY_URL      = 'https://wpmozo.com/privacy-policy/';
 		const SHOW_AFTER       = 7 * DAY_IN_SECONDS;
 		const SNOOZE_FOR       = 30 * DAY_IN_SECONDS;
 
@@ -192,10 +193,19 @@ if ( ! class_exists( 'Mozo_Bna_Feedback_Notice' ) ) {
 						<form class="wpmozo-bna-feedback-form" novalidate>
 							<p>
 								<label class="screen-reader-text" for="wpmozo-bna-feedback-email-field"><?php esc_html_e( 'Email address', 'wpmozo-blocks-and-addons' ); ?></label>
-								<input type="email" id="wpmozo-bna-feedback-email-field" class="regular-text" name="email" value="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" required />
+								<input type="email" id="wpmozo-bna-feedback-email-field" class="regular-text" name="email" value="" autocomplete="email" required />
 								<button type="submit" class="button"><?php esc_html_e( 'Send me tips', 'wpmozo-blocks-and-addons' ); ?></button>
 							</p>
 							<p class="description"><?php esc_html_e( 'One or two emails a month. Unsubscribe any time.', 'wpmozo-blocks-and-addons' ); ?></p>
+							<p class="description">
+								<?php
+								printf(
+									/* translators: %s: link to the wpmozo.com privacy policy. */
+									esc_html__( 'Clicking "Send me tips" sends this email address, your site\'s URL and the plugin version to wpmozo.com. %s', 'wpmozo-blocks-and-addons' ),
+									'<a href="' . esc_url( self::PRIVACY_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Privacy policy', 'wpmozo-blocks-and-addons' ) . '</a>'
+								);
+								?>
+							</p>
 							<p class="wpmozo-bna-feedback-error" role="alert" hidden></p>
 						</form>
 					</div>

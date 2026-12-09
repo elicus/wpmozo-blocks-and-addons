@@ -104,6 +104,7 @@ final class Mozo_Bna_Library {
 	 */
 	public function init_hooks() {
 		add_action( 'rest_api_init', array( new Mozo_Bna_Library_Rest( $this ), 'register_routes' ) );
+		( new Mozo_Bna_Library_Preview( $this ) )->register();
 	}
 
 	/**
@@ -189,6 +190,17 @@ final class Mozo_Bna_Library {
 	 */
 	public function analyse( $pattern, $fresh = false ) {
 		$source = $pattern['source'];
+		// A premium pattern the site isn't entitled to is not fetched (the CDN refuses it) and not
+		// cached, so it is analysed as soon as a licence is activated. Its card shows as locked anyway.
+		$data = $this->registry()->get_source( $source );
+		if ( 'pro' === $pattern['access'] && $data && ! empty( $data['remote'] ) && ! $this->is_entitled( $this->entitlement( $source ) ) ) {
+			// Nothing to check yet: the catalog's declared blocks stand in, with no errors to report.
+			$result           = $this->validator()->validate( '' );
+			$result['errors'] = array();
+			$result['valid']  = true;
+			$result['blocks'] = $pattern['blocks'];
+			return $result;
+		}
 		$this->load_analysis_cache( $source );
 		$mtime = $this->registry()->get_content_mtime( $source, $pattern['slug'] );
 		$items = $this->analysis[ $source ]['items'];
@@ -239,15 +251,16 @@ final class Mozo_Bna_Library {
 	/**
 	 * Pattern content with tokens resolved.
 	 *
-	 * @param array $pattern Pattern metadata.
+	 * @param array         $pattern Pattern metadata.
+	 * @param callable|null $media   Optional media callback (see Mozo_Bna_Library_Resolver::resolve_tokens()).
 	 * @return string|WP_Error
 	 */
-	public function resolved_content( $pattern ) {
+	public function resolved_content( $pattern, $media = null ) {
 		$content = $this->registry()->get_content( $pattern['source'], $pattern['slug'] );
 		if ( is_wp_error( $content ) ) {
 			return $content;
 		}
-		return $this->resolver()->resolve_tokens( $content );
+		return $this->resolver()->resolve_tokens( $content, $media );
 	}
 
 	/**
@@ -399,18 +412,15 @@ final class Mozo_Bna_Library {
 	}
 
 	/**
-	 * Folder that holds the pattern data of every source (catalog.json, patterns, previews, media and
-	 * the media map, in one subfolder per source: lite/, pro/). Defaults to wp-content/wpmozo-cdn/;
-	 * define WPMOZO_BNA_CDN_DIR in wp-config.php to use another folder.
+	 * Folder name of this plugin on the CDN (wpmozo-cdn/<slug>/): it holds patterns/lite/ and patterns/pro/.
 	 *
-	 * @return string Absolute path with trailing slash.
+	 * @var string
 	 */
-	public static function cdn_dir() {
-		return trailingslashit( defined( 'WPMOZO_BNA_CDN_DIR' ) ? WPMOZO_BNA_CDN_DIR : WP_CONTENT_DIR . '/wpmozo-cdn' );
-	}
+	const CDN_SLUG = 'wpmozo-blocks-and-addons';
 
 	/**
-	 * URL of the same folder. Defaults to wp-content/wpmozo-cdn/; define WPMOZO_BNA_CDN_URL to use another.
+	 * URL of the CDN: the folder whose index.php answers pattern requests and that serves the images.
+	 * Defaults to wp-content/wpmozo-cdn/; define WPMOZO_BNA_CDN_URL in wp-config.php to use another.
 	 *
 	 * @return string URL with trailing slash.
 	 */
@@ -445,9 +455,13 @@ final class Mozo_Bna_Library {
 				'contract'  => Mozo_Bna_Library_Registry::CONTRACT,
 				'label'     => __( 'Free', 'wpmozo-blocks-and-addons' ),
 				'version'   => WPMOZO_BNA_VERSION,
-				'path'      => self::cdn_dir() . 'lite/',
 				'maps_path' => $path,
-				'url'       => self::cdn_url() . 'lite/',
+				'url'       => self::cdn_url() . self::CDN_SLUG . '/patterns/lite/',
+				'remote'    => array(
+					'endpoint' => self::cdn_url() . 'index.php',
+					'slug'     => self::CDN_SLUG,
+					'source'   => 'lite',
+				),
 				'access'    => 'free',
 			)
 		);
@@ -494,12 +508,21 @@ final class Mozo_Bna_Library {
 			);
 			foreach ( $this->registry()->get_sources() as $id => $data ) {
 				$parts[] = $id . ':' . $data['version'];
-				$files   = array( $data['path'] . Mozo_Bna_Library_Registry::CATALOG_FILE );
-				foreach ( array( 'media', 'links', 'icons', 'demo-text' ) as $map ) {
-					$files[] = Mozo_Bna_Library_Registry::map_file( $data, $map );
+				if ( ! empty( $data['remote'] ) ) {
+					// Nothing to stat: a fingerprint of the CDN's catalog and media map stands in for the file times.
+					$parts[] = $this->registry()->remote_stamp( $data );
+					$files   = array();
+					foreach ( array( 'links', 'icons', 'demo-text' ) as $map ) {
+						$files[] = Mozo_Bna_Library_Registry::map_file( $data, $map );
+					}
+				} else {
+					$files = array( $data['path'] . Mozo_Bna_Library_Registry::CATALOG_FILE );
+					foreach ( array( 'media', 'links', 'icons', 'demo-text' ) as $map ) {
+						$files[] = Mozo_Bna_Library_Registry::map_file( $data, $map );
+					}
 				}
 				foreach ( $files as $file ) {
-					$parts[] = is_file( $file ) ? (int) filemtime( $file ) : 0;
+					$parts[] = '' !== $file && is_file( $file ) ? (int) filemtime( $file ) : 0;
 				}
 			}
 			$this->environment = implode( '|', $parts );

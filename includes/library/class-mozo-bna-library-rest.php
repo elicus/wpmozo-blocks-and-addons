@@ -59,6 +59,13 @@ final class Mozo_Bna_Library_Rest {
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_catalog' ),
 				'permission_callback' => array( $this, 'check_permission' ),
+				'args'                => array(
+					// Administrators only: fetch the CDN data again (the authoring tools use it after a change).
+					'refresh' => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+				),
 			)
 		);
 		register_rest_route(
@@ -76,6 +83,12 @@ final class Mozo_Bna_Library_Rest {
 					'slug'   => array(
 						'type'    => 'string',
 						'pattern' => '^[a-z0-9]+(-[a-z0-9]+)*$',
+					),
+					// "cdn": keep the CDN image URLs (the live preview); default "library": insert, with images in the Media Library.
+					'media'  => array(
+						'type'    => 'string',
+						'enum'    => array( 'library', 'cdn' ),
+						'default' => 'library',
 					),
 				),
 			)
@@ -108,6 +121,9 @@ final class Mozo_Bna_Library_Rest {
 	 */
 	public function get_catalog( $request ) {
 		$registry = $this->library->registry();
+		if ( $request['refresh'] && current_user_can( 'manage_options' ) ) {
+			$registry->flush_remote_cache();
+		}
 		$resolver = $this->library->resolver();
 		$patterns = array();
 		$counts   = array();
@@ -246,7 +262,22 @@ final class Mozo_Bna_Library_Rest {
 		}
 
 		// Delivery re-validates the exact content that is sent, not the cached analysis.
-		$content = $this->library->resolved_content( $pattern );
+		// On insert the content images are copied into the Media Library (once per image) and the content
+		// uses the copies; a copy that can't be made keeps the CDN URL. The live preview asks for CDN URLs.
+		$copies = array();
+		$media  = null;
+		if ( 'cdn' !== $request['media'] ) {
+			$copier = new Mozo_Bna_Library_Media( $this->library->resolver() );
+			$media  = function ( $source, $key ) use ( $copier, &$copies ) {
+				$copy = $copier->ensure( $source, $key );
+				if ( null === $copy ) {
+					return null;
+				}
+				$copies[ $copy['url'] ] = $copy;
+				return $copy['url'];
+			};
+		}
+		$content = $this->library->resolved_content( $pattern, $media );
 		$check   = is_wp_error( $content ) ? array( 'valid' => false ) : $this->library->validator()->validate( $content );
 		if ( ! empty( $check['requires_unfiltered_html'] ) && ! current_user_can( 'unfiltered_html' ) ) {
 			return new WP_Error( 'wpmozo_library_role', __( 'Your role cannot save this pattern without breaking it.', 'wpmozo-blocks-and-addons' ), array( 'status' => 403 ) );
@@ -261,6 +292,8 @@ final class Mozo_Bna_Library_Rest {
 				'revision' => $pattern['revision'],
 				'blocks'   => $check['blocks'],
 				'content'  => $content,
+				// Media Library copies used by the content: { id, url }.
+				'media'    => array_values( $copies ),
 			)
 		);
 		$response->header( 'Cache-Control', 'no-store' );
@@ -306,6 +339,8 @@ final class Mozo_Bna_Library_Rest {
 			'preview'      => $image( $pattern['preview'] ),
 			'blocks'       => $analysis['blocks'],
 			'availability' => $availability,
+			// Whether the live preview (a real front-end render of the pattern) can be shown.
+			'live_preview' => Mozo_Bna_Library_Preview::is_previewable( $availability ),
 		);
 	}
 
