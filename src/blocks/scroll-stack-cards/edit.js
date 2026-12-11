@@ -72,8 +72,8 @@ export default function Edit(props) {
     useEffect(() => {
         jQuery( document ).ready( function($) {
             let main = getMainEl(clientId);
-            if ( jQuery( main ).find('.pin-spacer').length ) {
-                jQuery( main ).find('.pin-spacer').removeAttr("style");
+            if ( jQuery( main ).find('.wpmozo-bna-pin-spacer').length ) {
+                jQuery( main ).find('.wpmozo-bna-pin-spacer').removeAttr("style");
             }
             if ( jQuery( main ).find('.wpmozo-bna-scroll-stack-cards-items').length ) {
                 jQuery( main ).find('.wpmozo-bna-scroll-stack-cards-items').removeAttr("style");

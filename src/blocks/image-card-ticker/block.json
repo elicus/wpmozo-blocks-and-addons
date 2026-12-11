@@ -52,5 +52,5 @@
     "editorScript": "file:./index.js",
     "editorStyle": "file:./index.css",
     "style": "file:./style-index.css",
-	"script": [ "wpmozo-blocks-and-addons-imagesloaded-script","wpmozo-blocks-and-addons-scroll-trigger-script", "wpmozo-blocks-and-addons-gsap-script", "file:./script.js"]
+	"script": [ "wpmozo-blocks-and-addons-imagesloaded-script", "wpmozo-blocks-and-addons-anime-script", "file:./script.js"]
 }

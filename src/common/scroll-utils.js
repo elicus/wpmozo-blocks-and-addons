@@ -1,7 +1,8 @@
 /**
- * Shared ScrollTrigger helpers for the WPMozo scroll blocks
+ * Shared scroll helpers for the WPMozo scroll blocks
  * (horizontal scrolling posts, wavy gallery, scroll stack cards, scrolling zoom gallery).
- * Bundled into each block's frontend/editor script.
+ * Bundled into each block's frontend/editor script. The scroll watching itself is done by
+ * the shared helper includes/assets/js/wpmozo-bna-scroll.js (window.wpmozoBnaScroll).
  */
 import $ from 'jquery';
 
@@ -15,18 +16,16 @@ export function wpmozoBnaGetBlocksFromEvent(event, selector) {
 }
 
 /*
- * ScrollTriggers must be refreshed in page order, otherwise a pin created later
+ * Scroll watchers must be measured again in page order, otherwise a pin created later
  * (e.g. after images load) is not counted for the pins below it. Shared and
  * debounced across all WPMozo scroll blocks.
  */
-export function wpmozoBnaRefreshScrollTriggers() {
-	clearTimeout( window.wpmozoBnaScrollTriggerRefreshTimer );
-	window.wpmozoBnaScrollTriggerRefreshTimer = setTimeout( () => {
-		if ( 'undefined' === typeof ScrollTrigger ) {
-			return;
+export function wpmozoBnaRefreshScroll() {
+	clearTimeout( window.wpmozoBnaScrollRefreshTimer );
+	window.wpmozoBnaScrollRefreshTimer = setTimeout( () => {
+		if ( window.wpmozoBnaScroll ) {
+			window.wpmozoBnaScroll.refreshAll();
 		}
-		ScrollTrigger.sort();
-		ScrollTrigger.refresh();
 	}, 100 );
 }
 
@@ -43,7 +42,7 @@ export function wpmozoBnaObserveForRefresh(element) {
 	const observer = new IntersectionObserver( function(entries) {
 		entries.forEach( function(entry) {
 			if ( entry.isIntersecting && ! wasVisible ) {
-				wpmozoBnaRefreshScrollTriggers();
+				wpmozoBnaRefreshScroll();
 			}
 			wasVisible = entry.isIntersecting;
 		} );

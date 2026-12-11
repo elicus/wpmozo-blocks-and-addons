@@ -14,7 +14,6 @@ jQuery(document).ready(function ($) {
 
 // Init scroll text block.
 function wpmozoInitScrollTextBlock($thisObj) {
-	gsap.registerPlugin(ScrollTrigger);
 
 	let $wrapObj = $thisObj.find('.wpmozo-scroll-text-wrap');
 	const blockId = $thisObj.attr('data-block');
@@ -58,7 +57,7 @@ function wpmozoInitScrollTextBlock($thisObj) {
 				});
 
 				wordSpan.append(letterSpan);
-				spans.push(letterSpan[0]); // This spans to init gsap.
+				spans.push(letterSpan[0]); // Spans the scroll reveals.
 			}
 
 			// Add space inside the same wordSpan (not as a separate span).
@@ -69,7 +68,7 @@ function wpmozoInitScrollTextBlock($thisObj) {
 				});
 
 				wordSpan.append(spaceSpan);
-				spans.push(spaceSpan[0]); // This spans to init gsap.
+				spans.push(spaceSpan[0]); // Spans the scroll reveals.
 			}
 
 			$innerWrap.append(wordSpan);
@@ -83,48 +82,47 @@ function wpmozoInitScrollTextBlock($thisObj) {
 			});
 
 			$innerWrap.append(span);
-			spans.push(span[0]); // This spans to init gsap.
+			spans.push(span[0]); // Spans the scroll reveals.
 		});
 	}
 
-	// GSAP timeline
-	let tl = gsap.timeline({
-		scrollTrigger: {
-			id:`tl-${blockId}`,
-			trigger: $thisObj[0],
-			start: start,
-			end: end,
-			scrub: true
+	// Stop the watchers of an earlier init of this block (editor re-init).
+	($thisObj.data('wpmozoBnaScrollText') || []).forEach((watcher) => watcher.kill());
+
+	// Scroll: the spans turn on one after another between start and end.
+	const watchers = [wpmozoScrollTextWatch(`tl-${blockId}`, $thisObj[0], start, end, spans, 'visible')];
+
+	// 3D flip: after the end, the spans flip out one after another.
+	if ('3d_flip' === effect) {
+		watchers.push(wpmozoScrollTextWatch(`tl-${blockId}-2`, $thisObj[0], end, '', spans, 'reverse'));
+	}
+
+	$thisObj.data('wpmozoBnaScrollText', watchers);
+}
+
+/**
+ * Adds a class to each span in turn as the page scrolls from start to end,
+ * and removes it again when scrolling back. Span i has the class once the
+ * scroll progress has passed i / number of spans.
+ *
+ * @param {string}  id        Watcher id.
+ * @param {Element} trigger   Block element the positions are measured from.
+ * @param {string}  start     "element viewport" start position.
+ * @param {string}  end       End position (empty: bottom of the block at the top of the screen).
+ * @param {Array}   spans     Span elements in reading order.
+ * @param {string}  className Class to add.
+ * @return {Object} The scroll watcher.
+ */
+function wpmozoScrollTextWatch(id, trigger, start, end, spans, className) {
+	return window.wpmozoBnaScroll.create({
+		id: id,
+		trigger: trigger,
+		start: start,
+		end: end,
+		scrub: true,
+		onProgress: (progress) => {
+			const shown = progress * spans.length;
+			spans.forEach((span, i) => span.classList.toggle(className, i < shown));
 		}
 	});
-
-	if ('3d_flip' === effect) {
-		let tl2 = gsap.timeline({
-			scrollTrigger: {
-				id:`tl-${blockId}-2`,
-				trigger: $thisObj[0],
-				start: end,
-				scrub: true
-			}
-		});
-		spans.forEach((span, i) => {
-			tl.to(span, {
-				onStart: () => span.classList.add('visible'),
-				onReverseComplete: () => span.classList.remove('visible')
-			});
-			tl2.to(span, {
-				onStart: () => {
-					span.classList.add('reverse')
-				},
-				onReverseComplete: () => span.classList.remove('reverse')
-			});
-		});
-	} else {
-		spans.forEach((span, i) => {
-			tl.to(span, {
-				onStart: () => span.classList.add('visible'),
-				onReverseComplete: () => span.classList.remove('visible')
-			});
-		});
-	}
 }
