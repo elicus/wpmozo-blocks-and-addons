@@ -218,19 +218,21 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 			WPMOZO_BNA_VERSION
 		);
 
-		// Text scroll animation GSAP 3.12.2
+		// Anime.js 5.0.0 (MIT): animations and timelines.
 		wp_register_script(
-			$this->plugin_name . '-scroll-trigger-script',
-			WPMOZO_BNA_ASSETS_DIR_URL . "js/vendors/ScrollTrigger.min.js",
-			array('jquery'),
-			'3.12.2',
+			$this->plugin_name . '-anime-script',
+			WPMOZO_BNA_ASSETS_DIR_URL . 'js/vendors/anime/anime.umd.min.js',
+			array(),
+			'5.0.0',
 			true
 		);
+
+		// Scroll helper: links animations to the page scroll and pins blocks.
 		wp_register_script(
-			$this->plugin_name . '-gsap-script',
-			WPMOZO_BNA_ASSETS_DIR_URL . 'js/vendors/gsap.min.js',
-			array( $this->plugin_name . '-scroll-trigger-script' ),
-			'3.12.2',
+			$this->plugin_name . '-scroll-script',
+			WPMOZO_BNA_ASSETS_DIR_URL . 'js/wpmozo-bna-scroll.js',
+			array(),
+			WPMOZO_BNA_VERSION,
 			true
 		);
 

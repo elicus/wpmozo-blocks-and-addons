@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,11 +192,11 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 3. Activate the plugin through the Plugins menu in WordPress.
 
 == Upgrade Notice ==
-= 1.9.2 =
+= 1.9.3 =
 Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 
 == Changelog ==
-2026-12-05 - Version 1.9.2
+2026-12-11 - Version 1.9.3
 * Fixed: Security - Block style settings are now sanitized before output in Team Slider, Testimonial Slider, Portfolio Slider, Horizontal Scrolling Posts, Post Ticker, Breadcrumb, Advanced Tooltip and Masonry Gallery blocks.
 * Fixed: Security - Added direct file access protection to block template files.
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
@@ -205,6 +205,8 @@ Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
 * Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
+* Updated: Replaced the GSAP and ScrollTrigger libraries with Anime.js (MIT) and a built-in scroll helper so every bundled library is now GPL-compatible. Animations look and behave the same.
+* Removed: GSAP and ScrollTrigger library files.
 
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
@@ -334,7 +336,7 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 - Privacy Policy: https://x.com/en/privacy
 
 == Third Party Code Credits ==
-* GSAP: includes/assets/js/vendors/gsap.min.js. GSAP License (https://gsap.com/community/standard-license/).
+* Anime.js: includes/assets/js/vendors/anime/anime.umd.min.js. MIT (https://opensource.org/licenses/MIT), licence file included in the same folder. Source: https://github.com/juliangarnier/anime (v5.0.0)
 * Images Loaded: includes/assets/js/vendors/imagesloaded.pkgd.js. MIT (https://desandro.mit-license.org/).
 * Isotope: includes/assets/js/vendors/isotope.pkgd.js. GPLv3 (https://www.gnu.org/licenses/gpl-3.0.html).
 * Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
@@ -342,7 +344,6 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 * Lottie: includes/assets/js/vendors/lottie.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/airbnb/lottie-web (v5.7.3)
 * Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT).
 * Popper: includes/assets/js/vendors/popper.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/floating-ui/floating-ui/tree/v2.x
-* ScrollTrigger: includes/assets/js/vendors/ScrollTrigger.min.js. GSAP License (https://gsap.com/community/standard-license/).
 * Swiper: includes/assets/js/vendors/swiper-bundle.js, includes/assets/css/vendors/swiper-bundle.css. MIT (https://opensource.org/licenses/MIT).
 * Tilt: includes/assets/js/vendors/tilt-jquery.js. MIT (https://opensource.org/licenses/MIT).
 * Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
@@ -359,12 +360,13 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 The JavaScript and CSS in the `build/` folder are compiled and minified. Their complete, human-readable source code is publicly available on GitHub:
 
 - Source code repository : [GitHub Repository](https://github.com/elicus/wpmozo-blocks-and-addons).
-- Source code for this release : [Version 1.9.2](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.2).
+- Source code for this release : [Version 1.9.3](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.3).
 
 What the source contains:
 
 - `src/` - the source of every block (block.json, React editor code, front-end scripts and SCSS). It is compiled into `build/`.
 - `includes/admin/assets/js/panel.js` and `includes/admin/assets/css/panel.css` - the source of the admin settings panel files `panel.min.js` and `panel.min.css`. Both source files are included in this plugin.
+- `includes/assets/js/wpmozo-bna-scroll.js` - the shared scroll helper used by the scroll blocks. It is hand-written and shipped as it is (not built or minified).
 - Third-party libraries in `includes/assets/js/vendors/` and `includes/assets/css/vendors/` - see "Third Party Code Credits" above for each library's source.
 
 How to build the plugin from source:

@@ -16,7 +16,7 @@
  * the same rule and refuses to deactivate.
  *
  * @link       https://elicus.com
- * @since      1.9.2
+ * @since      1.9.3
  * @package    WPMozo_Blocks_And_Addons
  * @subpackage WPMozo_Blocks_And_Addons/includes/admin
  */

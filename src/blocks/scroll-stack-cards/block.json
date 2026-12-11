@@ -128,7 +128,7 @@
     "editorScript": "file:./index.js",
 	"editorStyle": ["wpmozo-blocks-and-addons-fontawesome-style","file:./index.css"],
 	"style": ["wpmozo-blocks-and-addons-fontawesome-style","file:./style-index.css"],
-    "script": ["wpmozo-blocks-and-addons-scroll-trigger-script", "wpmozo-blocks-and-addons-gsap-script","file:./script.js"]
+    "script": ["wpmozo-blocks-and-addons-scroll-script", "file:./script.js"]
 
 
 

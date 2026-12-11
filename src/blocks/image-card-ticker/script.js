@@ -1,3 +1,4 @@
+/* global anime */
 import $ from 'jquery';
 
 $(function () {
@@ -63,10 +64,21 @@ $(function () {
 	});
 });
 
+// Starts an endless, even-speed loop and pauses it while an image is hovered.
+function wpmozoStartImageCardTickerLoop($wrapper, $innerWrap, values, speed) {
+	const tween = anime.animate($innerWrap[0], Object.assign({
+		duration: speed * 1000,
+		ease: 'linear',
+		loop: true,
+	}, values));
+
+	$wrapper.data('wpmozoBnaTickerTween', tween);
+	$innerWrap.on('mouseenter', 'img', () => tween.pause());
+	$innerWrap.on('mouseleave', 'img', () => tween.resume());
+}
+
 // Init marquee effect.
 function wpmozoInitImageCardTickerMarquee($wrapper, $wrappeerData) {
-	gsap.registerPlugin(ScrollTrigger);
-
 	const $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 	const direction = $wrappeerData.direction || 'left';
 	const imgWidth = +$wrappeerData.image_width || 200;
@@ -102,37 +114,21 @@ function wpmozoInitImageCardTickerMarquee($wrapper, $wrappeerData) {
 	const [startPos, endPos] = ['right', 'bottom'].includes(direction) ? [-distance, 0] : [0, -distance];
 	const prop = isVertical ? 'y' : 'x';
 
-	if (['right', 'bottom'].includes(direction)) {
-		gsap.set($innerWrap, { [prop]: startPos });
-	}
-
-	$innerWrap.children().each((i, card) => {
-		gsap.set(card, {
-			width: imgWidth,
-			height: imgHeight,
-			marginRight: isVertical ? 0 : imgGap,
-			marginBottom: isVertical ? imgGap : 0,
-		});
+	$innerWrap.children().css({
+		width: imgWidth,
+		height: imgHeight,
+		marginRight: isVertical ? 0 : imgGap,
+		marginBottom: isVertical ? imgGap : 0,
 	});
 
-	const tween = gsap.to($innerWrap, {
-		[prop]: endPos,
-		duration: speed,
-		ease: 'none',
-		repeat: -1,
-		onRepeat: () => gsap.set($innerWrap, { [prop]: startPos }),
-	});
-
-	$innerWrap.on('mouseenter', 'img', () => tween.pause());
-	$innerWrap.on('mouseleave', 'img', () => tween.resume());
+	// Each loop runs from the start position to the end position again.
+	wpmozoStartImageCardTickerLoop($wrapper, $innerWrap, { [prop]: [startPos, endPos] }, speed);
 
 	$wrapper.addClass('marquee-inited');
 }
 
 // Init 3d circle.
 function wpmozoInitImageCardTicker3DCircle($wrapper, $wrappeerData) {
-	gsap.registerPlugin(ScrollTrigger);
-
 	const $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 	const imgWidth = +$wrappeerData.image_width || 200;
 	const imgHeight = +$wrappeerData.image_height || 150;
@@ -147,36 +143,29 @@ function wpmozoInitImageCardTicker3DCircle($wrapper, $wrappeerData) {
 
 	$wrapper.addClass('circle-carousel');
 
+	// Place each card around the circle: turned to its angle, then pushed out by the radius.
 	$innerWrap.children().each((i, card) => {
 		const angle = (360 / totalCards) * i;
-		gsap.set(card, {
-			rotationY: angle,
+		$(card).css({
 			width: imgWidth,
 			height: imgHeight,
-			z: radius,
-			transformOrigin: `center center -${radius}px`
+			transformOrigin: '50% 50%',
+			transform: `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${radius}px)`
 		});
 	});
 
-	const tween = gsap.to($innerWrap, {
-		rotationY: 360,
-		duration: speed,
-		repeat: -1,
-		ease: 'none',
-		transformOrigin: 'center center',
+	$innerWrap.css({
+		transformOrigin: '50% 50%',
 		transformStyle: 'preserve-3d',
 		overflow: 'visible',
 		position: 'relative'
 	});
 
-	$innerWrap.on('mouseenter', 'img', () => tween.pause());
-	$innerWrap.on('mouseleave', 'img', () => tween.resume());
+	wpmozoStartImageCardTickerLoop($wrapper, $innerWrap, { rotateY: [0, 360] }, speed);
 }
 
 // Init Curve.
 function wpmozoInitImageCardTickerCurve($wrapper, $wrappeerData) {
-	gsap.registerPlugin(ScrollTrigger);
-
 	const $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 	const imgWidth = +$wrappeerData.image_width || 200;
 	const imgHeight = +$wrappeerData.image_height || 150;
@@ -199,24 +188,15 @@ function wpmozoInitImageCardTickerCurve($wrapper, $wrappeerData) {
 
 	$wrapper.addClass('curve-carousel');
 
-	$innerWrap.children().each((i, card) => {
-		gsap.set(card, {
-			width: imgWidth,
-			height: imgHeight,
-			marginRight: imgGap
-		});
-	});
-	gsap.set($innerWrap, { x: 0 });
-
-	const tween = gsap.to($innerWrap, {
-		x: `-${totalItemWidth}`,
-		duration: speed,
-		ease: "none",
-		repeat: -1,
-		onRepeat: () => gsap.set($innerWrap, { x: 0 })
+	$innerWrap.children().css({
+		width: imgWidth,
+		height: imgHeight,
+		marginRight: imgGap
 	});
 
-	// Animate using GSAP
+	wpmozoStartImageCardTickerLoop($wrapper, $innerWrap, { x: [0, -totalItemWidth] }, speed);
+
+	// Curve mask.
 	let wrapWidth   = $wrapper.width(),
 		wrapHalf    = wrapWidth / 2,
 		wrapHeight  = $wrapper.height(),
@@ -232,27 +212,27 @@ function wpmozoInitImageCardTickerCurve($wrapper, $wrappeerData) {
 		$wrapper.find( 'svg' ).remove();
 		$wrapper.append( svgHtmlChr );
 	}
-
-	$innerWrap.on('mouseenter', 'img', () => tween.pause());
-	$innerWrap.on('mouseleave', 'img', () => tween.resume());
 }
 
 // Destroy and reset ticker
 function wpmozoDestroyImageCardTicker($wrapper) {
 	const $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 
-	// Kill all GSAP animations on the wrapper and inner elements
-	gsap.killTweensOf($wrapper);
-	gsap.killTweensOf($innerWrap);
-	gsap.killTweensOf($innerWrap.children());
+	// Stop the running loop.
+	const tween = $wrapper.data('wpmozoBnaTickerTween');
+	if (tween) {
+		tween.pause();
+		anime.utils.remove($innerWrap[0]);
+		$wrapper.removeData('wpmozoBnaTickerTween');
+	}
 
 	// Remove event listeners
 	$innerWrap.off('mouseenter mouseleave');
 
 	// Reset transforms and styles
-	gsap.set($wrapper, { clearProps: 'all' });
-	gsap.set($innerWrap, { clearProps: 'all' });
-	gsap.set($innerWrap.children(), { clearProps: 'all' });
+	$wrapper.removeAttr('style');
+	$innerWrap.removeAttr('style');
+	$innerWrap.children().removeAttr('style');
 
 	// Remove cloned items
 	$innerWrap.find('.wpmozo-cloned-item').remove();

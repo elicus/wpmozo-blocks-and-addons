@@ -1,4 +1,4 @@
-import { wpmozoBnaGetBlocksFromEvent, wpmozoBnaRefreshScrollTriggers, wpmozoBnaObserveForRefresh } from '../../common/scroll-trigger-utils';
+import { wpmozoBnaGetBlocksFromEvent, wpmozoBnaRefreshScroll, wpmozoBnaObserveForRefresh } from '../../common/scroll-utils';
 
 jQuery( document ).ready( function($) {
 
@@ -44,11 +44,7 @@ jQuery( document ).ready( function($) {
                             wpmozoBnaInitVerticalScrollStackCards( thisObj );
                         } else {
                             // Kill if already init.
-                            ScrollTrigger.getAll().forEach( trigger => {
-                                if ( trigger.trigger === wrapObj[0] ) {
-                                    trigger.kill();
-                                }
-                            } );
+                            wpmozoBnaKillScrollStackCards( wrapObj );
                             wrapObj.css( {
                                 height: 'auto'
                             } );
@@ -74,17 +70,8 @@ function wpmozoBnaInitVerticalScrollStackCards(thisObj) {
     let $wrapper = thisObj.find('.wpmozo-bna-scroll-stack-cards-wrapper');
     let items = $wrapper.find('.wp-block-wpmozo-scroll-stack-cards-item');
 
-    ScrollTrigger.getAll().forEach(trigger => {
-        if (trigger.trigger === $wrapper[0]) {
-            trigger.kill(true);
-        }
-    });
-
-    gsap.killTweensOf(items);
-    gsap.set(items, { clearProps: "height" });
-    gsap.set(items, { clearProps: "width" });
-
-    gsap.registerPlugin(ScrollTrigger);
+    wpmozoBnaKillScrollStackCards( $wrapper );
+    items.css({ height: '', width: '' });
 
     $wrapper.css({
         height: "auto",
@@ -108,18 +95,8 @@ function wpmozoBnaInitVerticalScrollStackCards(thisObj) {
     const startPosition = $wrapper.attr('data-animation_start_element_pos') || 'top';
     const viewportPosition = $wrapper.attr('data-animation_start_viewport_pos') || 'top';
 
-    let tl = gsap.timeline({
-        scrollTrigger: {
-            id: "scrollStack-" + $wrapper.index(), // unique ID
-            trigger: $wrapper[0],
-            start: `${startPosition} ${viewportPosition}`,
-            end: `+=${totalScroll}`,
-            scrub: 1.1,
-            pin: $wrapper.find('.wpmozo-bna-scroll-stack-cards-items'),
-            pinSpacing: true,
-        }
-    });
-
+    // Height each card shrinks to (the last card keeps its height).
+    let targetHeights = [];
     items.each((i, item) => {
         if (i !== items.length - 1) {
             let icon = item.querySelector('.wpmozo-bna-scroll-stack-cards-icon-wrapper');
@@ -138,14 +115,35 @@ function wpmozoBnaInitVerticalScrollStackCards(thisObj) {
                 targetHeight = iconHeight + titleHeight + itemPaddingTop + contentPaddingTop;
             }
 
-            tl.fromTo(item,
-                { height: fullHeights[i] },
-                { height: targetHeight, duration: 1.1 }
-            );
+            targetHeights[i] = targetHeight;
         }
     });
+
+    // The cards shrink one after another, each over an equal part of the scroll, easing out.
+    const cardCount = items.length - 1;
+    const watcher = window.wpmozoBnaScroll.create({
+        trigger: $wrapper[0],
+        start: `${startPosition} ${viewportPosition}`,
+        end: `+=${totalScroll}`,
+        scrub: 1.1,
+        pin: $wrapper.find('.wpmozo-bna-scroll-stack-cards-items')[0],
+        pinSpacing: true,
+        measureAtStart: true,
+        onProgress: (progress) => {
+            items.each((i, item) => {
+                if (i === items.length - 1) {
+                    return;
+                }
+                const cardDone = Math.min(1, Math.max(0, progress * cardCount - i)),
+                    eased      = 1 - (1 - cardDone) * (1 - cardDone);
+                item.style.height = fullHeights[i] + (targetHeights[i] - fullHeights[i]) * eased + 'px';
+            });
+        }
+    });
+    $wrapper.data('wpmozoBnaScroll', watcher);
+
     wpmozoBnaObserveForRefresh( $wrapper[0] );
-    wpmozoBnaRefreshScrollTriggers();
+    wpmozoBnaRefreshScroll();
 
 }
 
@@ -161,14 +159,7 @@ function wpmozoBnaInitHorizontalScrollStackCards( thisObj ) {
         fullPanelWidth  = wrapperWidth / initialVisible;
 
     // Kill if already init.
-    ScrollTrigger.getAll().forEach( trigger => {
-        if ( trigger.trigger === $wrapper[0] ) {
-            trigger.kill(true);
-        }
-    } );
-
-    gsap.killTweensOf($panels);
-    gsap.registerPlugin( ScrollTrigger );
+    wpmozoBnaKillScrollStackCards( $wrapper );
 
     $cardsContainer.css( {
         display  : "flex",
@@ -177,66 +168,87 @@ function wpmozoBnaInitHorizontalScrollStackCards( thisObj ) {
     } );
     $wrapper.css({ height: "auto", overflow: "hidden" });
 
-    $panels.each( ( i, el ) => {
-        gsap.set( el, {
-            width: fullPanelWidth,
-            flexShrink: 0
-        } );
-    } );    
-    
+    $panels.css( {
+        width: fullPanelWidth,
+        flexShrink: 0
+    } );
+
     const scrollLength     = ( totalPanels - initialVisible + 1 ) * fullPanelWidth;
     const startPosition    = $wrapper.attr( 'data-animation_start_element_pos' ) || 'top';
     const viewportPosition = $wrapper.attr( 'data-animation_start_viewport_pos' ) || 'top';
     const collapsedWidth   = parseInt( $wrapper.attr( 'data-collapsed_width' ), 10 ) || 200;
 
-    const tl = gsap.timeline( {
-        ease: "none",
-        scrollTrigger: {
-            trigger: $wrapper[0],
-            start: `${startPosition} ${viewportPosition}`,
-            end: `+=${scrollLength}`,
-            scrub: 1.5,
-            pin: true,
-            anticipatePin: 1,
-            markers: false
-        }
-    } );
-
+    /*
+     * Steps of the animation, in order. Each step lasts `length` (in the same units for all steps)
+     * and moves every panel from its width at the end of the previous step to `widths`.
+     * Steps 1..n: the three open panels move one place to the right (linear).
+     * Last step: every panel collapses and the last one opens (easing out).
+     */
+    const steps = [];
     for ( let step = 1; step <= totalPanels - initialVisible; step++ ) {
-        tl.addLabel( `step${step}` );
-        $panels.each((index, el) => {
-            let newWidth;
-            if ( index < step ) {
-                newWidth = collapsedWidth;
-            } else if ( index >= step && index < step + initialVisible ) {
-                newWidth = fullPanelWidth;
-            } else {
-                newWidth = collapsedWidth;
-            }
-
-            tl.to( el, { width: newWidth, ease: "none" }, `step${step}` );
+        steps.push( {
+            length: 0.5,
+            ease: ( done ) => done,
+            widths: $panels.map( ( index ) => {
+                if ( index >= step && index < step + initialVisible ) {
+                    return fullPanelWidth;
+                }
+                return collapsedWidth;
+            } ).get()
         } );
     }
-
-    tl.addLabel("finalExpand");
-    $panels.each( (index, el) => {
-        let newWidth;
-        if ( index === totalPanels - 1 ) {
-            const collapsedTotal = ( totalPanels - 1 ) * collapsedWidth;
-            newWidth = wrapperWidth - collapsedTotal;
-            if ( newWidth < collapsedWidth ) newWidth = collapsedWidth;
-        } else {
-            newWidth = collapsedWidth;
-        }
-
-        tl.to( el, {
-            width: newWidth,
-            duration: 0.8,
-            ease: "power2.out"
-        }, "finalExpand" );
+    steps.push( {
+        length: 0.8,
+        ease: ( done ) => 1 - Math.pow( 1 - done, 3 ),
+        widths: $panels.map( ( index ) => {
+            if ( index === totalPanels - 1 ) {
+                const collapsedTotal = ( totalPanels - 1 ) * collapsedWidth;
+                return Math.max( collapsedWidth, wrapperWidth - collapsedTotal );
+            }
+            return collapsedWidth;
+        } ).get()
     } );
+    const totalLength = steps.reduce( ( sum, step ) => sum + step.length, 0 );
+
+    const watcher = window.wpmozoBnaScroll.create( {
+        trigger: $wrapper[0],
+        start: `${startPosition} ${viewportPosition}`,
+        end: `+=${scrollLength}`,
+        scrub: 1.5,
+        pin: true,
+        measureAtStart: true,
+        onProgress: ( progress ) => {
+            const time = progress * totalLength;
+            let widths = $panels.map( () => fullPanelWidth ).get(),
+                stepStart = 0;
+
+            for ( const step of steps ) {
+                const done = Math.min( 1, Math.max( 0, ( time - stepStart ) / step.length ) );
+                if ( 0 === done ) {
+                    break;
+                }
+                widths = widths.map( ( width, index ) => width + ( step.widths[ index ] - width ) * step.ease( done ) );
+                stepStart += step.length;
+            }
+
+            $panels.each( ( index, el ) => {
+                el.style.width = widths[ index ] + 'px';
+            } );
+        }
+    } );
+    $wrapper.data( 'wpmozoBnaScroll', watcher );
+
     wpmozoBnaObserveForRefresh( $wrapper[0] );
-    wpmozoBnaRefreshScrollTriggers();
+    wpmozoBnaRefreshScroll();
+}
+
+// Stop the scroll watcher of an earlier init of this block, if any.
+function wpmozoBnaKillScrollStackCards( $wrapper ) {
+    const watcher = $wrapper.data( 'wpmozoBnaScroll' );
+    if ( watcher ) {
+        watcher.kill();
+        $wrapper.removeData( 'wpmozoBnaScroll' );
+    }
 }
 
 // Check is large screen.

@@ -1,5 +1,6 @@
+/* global anime */
 import $ from 'jquery';
-import { wpmozoBnaGetBlocksFromEvent, wpmozoBnaRefreshScrollTriggers, wpmozoBnaObserveForRefresh } from '../../common/scroll-trigger-utils';
+import { wpmozoBnaGetBlocksFromEvent, wpmozoBnaRefreshScroll, wpmozoBnaObserveForRefresh } from '../../common/scroll-utils';
 
 $(document).ready(function () {
 
@@ -20,14 +21,10 @@ $(document).ready(function () {
 
 // Init wavy gallery.
 function initWavyGallery( thisObj ) {
-	const blockId = thisObj.attr('data-block');
-	gsap.registerPlugin( ScrollTrigger );
-	if(window.self !== window.top){
-		ScrollTrigger.getById(`stwg-${blockId}`) ? ScrollTrigger.getById(`stwg-${blockId}`).kill(true) : '';
-	}
-	// Enable once; calling it again on every init creates extra scroll normalizers.
-	if ( ! ScrollTrigger.normalizeScroll() ) {
-		ScrollTrigger.normalizeScroll( true );
+	// Stop the scroll watcher of an earlier init of this block (editor re-init).
+	const oldWatcher = thisObj.data( 'wpmozoBnaScroll' );
+	if ( oldWatcher ) {
+		oldWatcher.kill();
 	}
 
 	const orderClass = thisObj.attr('id');
@@ -70,38 +67,38 @@ function initWavyGallery( thisObj ) {
 		imageData   = new Map(),
 		scrollTimeout;
 
-	gsap.to( wrapperEl, {
-		x: () => `-${scrollDistance}`,
-		ease: "none",
-		scrollTrigger: {
-			id:`stwg-${blockId}`,
-			trigger: sectionEl,
-			start: "top top",
-			end: () => `+=${scrollDistance}`,
-			scrub: true,
-			pin: true,
-			onEnter: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
-			onLeave: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
-			onEnterBack: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
-			onLeaveBack: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
-			onUpdate: (self) => {
-				isScrolling = true;
+	// Hold the gallery in place and slide the images left while the page scrolls.
+	const watcher = window.wpmozoBnaScroll.create( {
+		trigger: sectionEl,
+		start: "top top",
+		end: () => `+=${scrollDistance}`,
+		scrub: true,
+		pin: true,
+		onProgress: ( progress ) => {
+			wrapperEl.style.transform = `translate3d(${ -scrollDistance * progress }px, 0px, 0px)`;
+		},
+		onEnter: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
+		onLeave: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
+		onEnterBack: () => jQuery('html').addClass( "wpmozo_hide_scrollbar" ),
+		onLeaveBack: () => jQuery('html').removeClass( "wpmozo_hide_scrollbar" ),
+		onUpdate: (self) => {
+			isScrolling = true;
 
-				let currentScrollX = self.scroll(),
-					currentTime    = performance.now(),
-					deltaTime      = currentTime - lastTime || 1;
+			let currentScrollX = self.scroll(),
+				currentTime    = performance.now(),
+				deltaTime      = currentTime - lastTime || 1;
 
-				scrollSpeed = Math.abs( currentScrollX - lastScrollX ) / deltaTime * 100;
-				lastScrollX = currentScrollX;
-				lastTime    = currentTime;
+			scrollSpeed = Math.abs( currentScrollX - lastScrollX ) / deltaTime * 100;
+			lastScrollX = currentScrollX;
+			lastTime    = currentTime;
 
-				clearTimeout( scrollTimeout );
-				scrollTimeout = setTimeout( () => {
-					isScrolling = false;
-				}, 200 );
-			}
+			clearTimeout( scrollTimeout );
+			scrollTimeout = setTimeout( () => {
+				isScrolling = false;
+			}, 200 );
 		}
 	} );
+	thisObj.data( 'wpmozoBnaScroll', watcher );
 
 	$section.off( 'wheel' + eventNs ).on( 'wheel' + eventNs, function(e) {
 		if ( Math.abs( e.originalEvent.deltaX) > 0 || ( e.shiftKey && e.originalEvent.deltaY !== 0 ) ) {
@@ -237,14 +234,18 @@ function initWavyGallery( thisObj ) {
 
 	function centerOverlayImageOnClick() {
 		$overlayContent.find( '.wpmozo_wavy_gallery_item' ).off( 'click' ).on( 'click', function() {
-			gsap.to( $overlayContent[0], {
-				duration: 1,
-				scrollLeft: this.offsetLeft - ( $overlayContent[0].offsetWidth / 2 ) + ( this.offsetWidth / 2 ),
-				scrollTo: {
-					x: this.offsetLeft - ( $overlayContent[0].offsetWidth / 2 ) + ( this.offsetWidth / 2 )
-				},
-				ease: "sine.out",
-				onUpdate: updateOverlayTitle
+			// Scroll the clicked image to the middle of the overlay over one second.
+			const overlayEl = $overlayContent[0],
+				position    = { left: overlayEl.scrollLeft };
+
+			anime.animate( position, {
+				left: this.offsetLeft - ( overlayEl.offsetWidth / 2 ) + ( this.offsetWidth / 2 ),
+				duration: 1000,
+				ease: 'outSine',
+				onUpdate: () => {
+					overlayEl.scrollLeft = position.left;
+					updateOverlayTitle();
+				}
 			} );
 		} );
 	}
@@ -282,7 +283,7 @@ function initWavyGallery( thisObj ) {
 		}
 	} );
 	wpmozoBnaObserveForRefresh( $wrapper[0] );
-	wpmozoBnaRefreshScrollTriggers();
+	wpmozoBnaRefreshScroll();
 }
 
 function wpmozo_lerp( start, end, amt ) {
