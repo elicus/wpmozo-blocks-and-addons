@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<ul class="wpmozo_bna_panel_menu">
 			<?php if (!defined('WPMOZO_BNA_PRO_VERSION')){ ?>
-			<span class="wpmozo_bna_upgrade_to_pro"><a href="https://wpmozoblocks.com/pricing/" target="_blank">Upgrade to Pro</a></span>
+			<span class="wpmozo_bna_upgrade_to_pro"><a href="https://wpmozoblocks.com/pricing/" target="_blank"><?php echo esc_html__( 'Upgrade to Pro', 'wpmozo-blocks-and-addons' ); ?></a></span>
 
 			<?php } else{
 			?>

@@ -31,10 +31,9 @@ if ( is_array( $blocks ) && ! empty( $blocks ) ) {
 		$blocks_list[ $key ] = esc_html( str_replace( '-', ' ', $mod ) );
 	}
 
-	// Pro blocks list.
-	$pro_blocks = include WPMOZO_BNA_PLUGIN_DIR_PATH . 'includes/data/pro-blocks.php';
-
-	$pro_blocks  = apply_filters( 'wpmozo_bna_add_pro_blocks_to_panel', $pro_blocks );
+	// Pro blocks, listed only when the Pro plugin adds them through this filter.
+	$pro_blocks  = apply_filters( 'wpmozo_bna_add_pro_blocks_to_panel', array() );
+	$pro_blocks  = is_array( $pro_blocks ) ? $pro_blocks : array();
 	$blocks_list = array_merge( $blocks_list, array_unique( $pro_blocks )  ) ;
 	ksort( $blocks_list );
 

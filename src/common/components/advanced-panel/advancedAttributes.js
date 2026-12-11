@@ -24,7 +24,7 @@ const advancedAttributes = {
 	wrapTransformOriginHover: { type: 'object', default: { X:'', Y:'' }  },
 	wrapCustomClass:          { type: 'string', default: '' },
 	wrapStyle:                { type: 'string', default: '' },
-	// Pro controls (./pro-controls.js). Declared here so saved values persist while pro is inactive; pro adds the behaviour.
+	// Pro controls: the pro plugin adds their UI and behaviour. Declared here so saved values persist while pro is inactive.
 	wrapHideOn:               { type: 'object' },
 	wrapAnimation:            { type: 'string', default: '' },
 	wrapAnimationDuration:    { type: 'string', default: '' },

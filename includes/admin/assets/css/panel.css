@@ -153,16 +153,6 @@
   line-height: 1.2;
   color: #000;
 }
-.wpmozo_bna_panel_wrapper:not(.proactive)
-  .wpmozo_pro
-  .wpmozo_bna_panel_checkbox:hover,
-.wpmozo_bna_panel_wrapper:not(.proactive) .wpmozo_pro,
-.wpmozo_bna_panel_wrapper:not(.proactive) .wpmozo_pro .wpmozo_toggle_slider,
-.wpmozo_bna_panel_wrapper:not(.proactive)
-  .wpmozo_pro
-  .wpmozo_toggle_slider:hover {
-  cursor: not-allowed;
-}
 #wpmozo_bna_panel_general_section
   .wpmozo_bna_panel_multiple_checkboxes
   span[class*="wpmozo-bna-icon-"] {

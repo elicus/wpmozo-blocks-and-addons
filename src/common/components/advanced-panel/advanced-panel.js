@@ -18,13 +18,15 @@ import {
 } from '@wordpress/components';
 import MozoStates from '../mozo-states/mozo-states';
 import {skew, translate, scale, rotate, origin} from './icon';
-import ProAdvancedControls from './pro-controls';
+import { applyFilters } from '@wordpress/hooks';
 import { useState, useEffect } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 
 /**
- * Advanced tab shared by every block (lite and pro): Transform, Additional Class(es) and, at the end,
- * the pro controls (Visibility, Animation, Display Conditions; see ./pro-controls.js).
+ * Advanced tab shared by every block (lite and pro): Transform, Additional Class(es) and, at the end, whatever
+ * the `wpmozo-blocks-and-addons.advancedPanel.controls` filter returns. Lite adds nothing there; the pro plugin
+ * adds its controls (Visibility, Animation, Display Conditions). Their attributes stay declared in
+ * ./advancedAttributes.js so saved values persist while pro is inactive.
  *
  * @param {Object}  props
  * @param {Object}  props.exclude             Sections to hide: transform, additionalClass, proControls.
@@ -319,7 +321,7 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 				help={ __( 'Separate multiple classes with spaces.', 'wpmozo-blocks-and-addons' ) }
 			/>
 		</PanelBody>}
-		{ !exclude?.proControls && <ProAdvancedControls attributes={ attributes } setAttributes={ setAttributes } /> }
+		{ !exclude?.proControls && applyFilters( 'wpmozo-blocks-and-addons.advancedPanel.controls', null, { attributes, setAttributes } ) }
 	</> );
 };
 
