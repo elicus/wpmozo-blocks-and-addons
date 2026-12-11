@@ -89,6 +89,16 @@ Each run writes a log, never overwriting an earlier one. Check headings and the 
 | Retire a pattern | Set `status` to `deprecated` (optionally `replaced-by`) in `pattern.xml` and compile; never reuse the slug |
 | A new pattern | New folder and slug; the library, importer and REST routes need no change |
 
+## Plugin versions a pattern needs (PL-D40)
+Patterns reach sites from the CDN without a plugin update, so a site may list patterns built for a newer Lite or Pro. Each pattern says which releases it needs, and older sites show it as a preview with an "update" notice instead of letting it be inserted.
+
+- **`tools/pattern-library/block-versions.json`** lists every WPMozo block: its plugin (`lite` or `pro`) and `since`, the release whose saved markup patterns use. `floor` is the first release with the library (Lite 1.10.0, Pro 1.2.0).
+- **`compile.php` computes `requires.lite` and `requires.pro`** from it: the highest `since` among the pattern's blocks, or a higher `<lite>`/`<pro>` in `pattern.xml`. A value at or below the floor is left out.
+- **Release checklist:**
+  - add every new block to the map with the release that first ships it (compiling fails for a `wpmozo/*` block that isn't listed);
+  - when a block's `save()` output changes, raise its `since` to that release, re-export the patterns that use the block and compile them (sites on the older release then see "update" for those patterns instead of an insert that fails);
+  - set `<lite>` in `pattern.xml` by hand only for what the map can't see, such as a new link, icon or text key in Lite's maps.
+
 Illustration sources (`tools/pattern-library/art/*.svg`) render with `node tools/pattern-library/render-art.cjs <svg> <media/key.revision.webp>`.
 
 ## Pilot design tokens (2026-11-04)

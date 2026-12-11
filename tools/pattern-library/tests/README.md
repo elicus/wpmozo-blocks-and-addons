@@ -67,6 +67,22 @@ node tools/pattern-library/tests/run.cjs robustness rest editor --wp=6.8.11 --ph
 node tools/pattern-library/tests/run.cjs robustness --lite=<commit before the fix>
 ```
 
+## Local tests (no Playground)
+Two PHP scripts in `local/` cover version gating and the Pro teaser (PL-D40). They need no download, so they run where Playground isn't set up. **The Playground suites above predate CDN delivery:** they read patterns from the plugin folders and don't mount `wpmozo-cdn`, so they can't load the current catalogs until the harness mounts it.
+
+| Script | What it checks | Needs |
+|---|---|---|
+| `local/version-gating.php` | Boots a real WordPress install once per scenario (Pro not installed, inactive, without the library, unlicensed, licensed; Pro's state is set in memory, never saved) and drives the catalog and content routes: the Pro source's state and `teaser` flag; every Pro pattern locked with the right first reason and no `block_missing` on the teaser; content refused (403) without content; thumbnails listed; `requires.lite` / `requires.pro` above, at and below the installed versions, and an unknown `requires` key, injected into the served catalogs (409 at the content route); a block turned off in the WPMozo settings (in memory) gives `block_disabled`; reason order; update, plugins and settings links only for users who can use them; free patterns never carry a Pro or licence reason; no Pro content requested without a licence (104 checks) | A local site with Lite active and Pro installed. CDN requests are answered from disk (the web server need not run) and every other outbound request is refused; the CDN files are never changed, and the library's CDN cache is flushed before and after |
+| `local/compile-requires.php` | `block-versions.json` lists every block of both plugins with the right plugin; the requirement computation (floor, highest block, `<lite>`/`<pro>` floors, unknown blocks, Pro blocks in free patterns); whole compiles of temporary copies of the CDN sources, with `<lite>`/`<pro>` reaching `catalog.json` and a free pattern that requires Pro refused (16 checks) | The CDN folder and the Pro repository (sibling folder, `WPMOZO_PRO_REPO` or `--pro-repo=`) |
+
+```bash
+# A Local (Flywheel) site: pass its MySQL socket (Local › site › Database tab, or ~/Library/Application Support/Local/run/<id>/mysql/mysqld.sock).
+php -d mysqli.default_socket="<socket>" tools/pattern-library/tests/local/version-gating.php --wp="<site>/app/public"
+php tools/pattern-library/tests/local/compile-requires.php --cdn="<site>/app/public/wp-content/wpmozo-cdn"
+```
+
+Both exit 0 when every check passed, 1 when any failed.
+
 ## How the sites are isolated
 - WordPress comes from the local zip, served on 127.0.0.1.
 - `lib/net-guard.cjs` is preloaded into the Playground process: every non-loopback connection or DNS lookup is blocked and logged (`net.log`).

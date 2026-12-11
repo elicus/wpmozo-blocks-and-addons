@@ -7,13 +7,18 @@
  * Back (or Escape) returns to the grid at the same card; Escape closes an open overlay first.
  */
 import { __, sprintf } from '@wordpress/i18n';
-import { Button } from '@wordpress/components';
+import { Button, ExternalLink } from '@wordpress/components';
 import { chevronLeft, chevronRight, info } from '@wordpress/icons';
 import { getBlockType } from '@wordpress/blocks';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import {
+	createInterpolateElement,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import Thumbnail from './thumbnail';
 import { createLivePreview } from '../live-preview';
-import { reasonMessage } from '../messages';
+import { reasonAction, reasonMarkup, reasonMessage } from '../messages';
 
 /**
  * The live preview page. The preview image stays underneath until the page has loaded.
@@ -67,10 +72,36 @@ function useLivePreviewUrl( pattern ) {
 	return url;
 }
 
+/**
+ * One availability reason. When the message names its action (the words in <a></a>) and the user
+ * can take it, those words link where the preview's main button for that reason goes.
+ *
+ * @param {Object}  props            Props.
+ * @param {string}  props.reason     Reason code.
+ * @param {boolean} props.manage     Whether the user can manage the licence.
+ * @param {Object}  props.links      Catalog context links.
+ * @param {string}  props.licenseUrl Pro licence screen URL.
+ */
+function ReasonText( { reason, manage, links, licenseUrl } ) {
+	const markup = reasonMarkup( reason, manage, links );
+	const action = reasonAction( reason, manage, links, licenseUrl );
+	if ( ! action || ! markup.includes( '<a>' ) ) {
+		return reasonMessage( reason, manage, links );
+	}
+	return createInterpolateElement( markup, {
+		a: action.external ? (
+			<ExternalLink href={ action.href } />
+		) : (
+			<a href={ action.href } /> // eslint-disable-line jsx-a11y/anchor-has-content -- The text comes from the message.
+		),
+	} );
+}
+
 export default function Preview( {
 	pattern,
 	categoryLabel,
 	manage,
+	links = {},
 	licenseUrl,
 	isInserting,
 	onInsert,
@@ -78,8 +109,14 @@ export default function Preview( {
 	onNext,
 } ) {
 	const toggle = useRef();
+	const overlay = useRef();
 	const liveUrl = useLivePreviewUrl( pattern );
 	const { state, reasons } = pattern.availability;
+	// The action for the main reason (the server sorts reasons, most actionable first).
+	const action =
+		state !== 'available'
+			? reasonAction( reasons[ 0 ] || '', manage, links, licenseUrl )
+			: null;
 	// A pattern that can't be inserted opens with its details, so the reason is not hidden.
 	const [ isOpen, setIsOpen ] = useState( state !== 'available' );
 	useEffect( () => {
@@ -87,12 +124,48 @@ export default function Preview( {
 		toggle.current?.focus();
 	}, [ pattern.id ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
+	// A click outside the details closes them. The "i" button is left to its own toggle. Clicks in
+	// the live preview's iframe never reach this document, so focus moving into it counts too.
+	useEffect( () => {
+		const node = overlay.current;
+		if ( ! isOpen || ! node ) {
+			return;
+		}
+		const doc = node.ownerDocument;
+		const view = doc.defaultView;
+		const onPointerDown = ( event ) => {
+			if (
+				! node.contains( event.target ) &&
+				! toggle.current?.contains( event.target )
+			) {
+				setIsOpen( false );
+			}
+		};
+		const onBlur = () => {
+			// The iframe takes focus only after the window's blur event.
+			view.setTimeout( () => {
+				if ( doc.activeElement?.tagName === 'IFRAME' ) {
+					setIsOpen( false );
+				}
+			} );
+		};
+		doc.addEventListener( 'pointerdown', onPointerDown, true );
+		view.addEventListener( 'blur', onBlur );
+		return () => {
+			doc.removeEventListener( 'pointerdown', onPointerDown, true );
+			view.removeEventListener( 'blur', onBlur );
+		};
+	}, [ isOpen ] );
+
 	const blocks = pattern.blocks
 		.map( ( name ) => getBlockType( name )?.title || name )
 		.filter( ( title, index, all ) => all.indexOf( title ) === index );
 	const plugins = Object.keys( pattern.requires?.plugins || {} );
 
-	const detailsId = `wpmozo-library-details-${ pattern.id.replace( /[^a-z0-9-]/g, '-' ) }`;
+	const detailsId = `wpmozo-library-details-${ pattern.id.replace(
+		/[^a-z0-9-]/g,
+		'-'
+	) }`;
 
 	return (
 		<div
@@ -126,13 +199,17 @@ export default function Preview( {
 						isOpen ? ' is-open' : ''
 					}` }
 					icon={ info }
-					label={ __( 'Pattern details', 'wpmozo-blocks-and-addons' ) }
+					label={ __(
+						'Pattern details',
+						'wpmozo-blocks-and-addons'
+					) }
 					aria-expanded={ isOpen }
 					aria-controls={ detailsId }
 					onClick={ () => setIsOpen( ! isOpen ) }
 				/>
 				{ isOpen && (
 					<div
+						ref={ overlay }
 						id={ detailsId }
 						className="wpmozo-library__preview-info"
 						role="region"
@@ -149,7 +226,9 @@ export default function Preview( {
 								</span>
 							) }
 						</div>
-						{ pattern.description && <p>{ pattern.description }</p> }
+						{ pattern.description && (
+							<p>{ pattern.description }</p>
+						) }
 						<dl className="wpmozo-library__details">
 							<dt>
 								{ __( 'Category', 'wpmozo-blocks-and-addons' ) }
@@ -192,7 +271,12 @@ export default function Preview( {
 							>
 								{ reasons.map( ( reason ) => (
 									<p key={ reason }>
-										{ reasonMessage( reason, manage ) }
+										<ReasonText
+											reason={ reason }
+											manage={ manage }
+											links={ links }
+											licenseUrl={ licenseUrl }
+										/>
 									</p>
 								) ) }
 							</div>
@@ -224,7 +308,10 @@ export default function Preview( {
 					/>
 					<Button
 						icon={ chevronRight }
-						label={ __( 'Next pattern', 'wpmozo-blocks-and-addons' ) }
+						label={ __(
+							'Next pattern',
+							'wpmozo-blocks-and-addons'
+						) }
 						onClick={ onNext }
 						disabled={ ! onNext }
 						accessibleWhenDisabled
@@ -247,13 +334,19 @@ export default function Preview( {
 								  ) }
 						</Button>
 					) }
-					{ state === 'locked' && manage && licenseUrl && (
+					{ action && (
 						<Button
 							variant="primary"
 							__next40pxDefaultSize
-							href={ licenseUrl }
+							href={ action.href }
+							target={ action.external ? '_blank' : undefined }
+							rel={
+								action.external
+									? 'noopener noreferrer'
+									: undefined
+							}
 						>
-							{ __( 'Manage licence', 'wpmozo-blocks-and-addons' ) }
+							{ action.label }
 						</Button>
 					) }
 				</div>

@@ -675,19 +675,29 @@ final class Mozo_Bna_Library_Registry {
 		$requires = array(
 			'plugins' => array(),
 			'lite'    => '',
+			'pro'     => '',
 			'wp'      => '',
+			'unknown' => array(),
 		);
 		if ( isset( $meta['requires'] ) && is_array( $meta['requires'] ) ) {
-			if ( isset( $meta['requires']['plugins'] ) && is_array( $meta['requires']['plugins'] ) ) {
-				foreach ( $meta['requires']['plugins'] as $plugin => $constraint ) {
-					if ( is_string( $plugin ) && preg_match( self::ID_PATTERN, $plugin ) ) {
-						$requires['plugins'][ $plugin ] = is_string( $constraint ) ? $constraint : '';
+			foreach ( $meta['requires'] as $key => $value ) {
+				if ( 'plugins' === $key ) {
+					if ( is_array( $value ) ) {
+						foreach ( $value as $plugin => $constraint ) {
+							if ( is_string( $plugin ) && preg_match( self::ID_PATTERN, $plugin ) ) {
+								$requires['plugins'][ $plugin ] = is_string( $constraint ) ? $constraint : '';
+							}
+						}
 					}
-				}
-			}
-			foreach ( array( 'lite', 'wp' ) as $key ) {
-				if ( isset( $meta['requires'][ $key ] ) && is_string( $meta['requires'][ $key ] ) ) {
-					$requires[ $key ] = $meta['requires'][ $key ];
+				} elseif ( in_array( $key, array( 'lite', 'pro', 'wp' ), true ) ) {
+					if ( is_string( $value ) ) {
+						$requires[ $key ] = $value;
+					}
+				} elseif ( is_string( $key ) && ! in_array( $value, array( '', null, array() ), true ) ) {
+					// A requirement this version doesn't know: a later release added it, so the pattern
+					// needs that release (availability() reports lite_outdated). Never ignored: an ignored
+					// requirement would let a site insert a pattern it can't run.
+					$requires['unknown'][] = $key;
 				}
 			}
 		}

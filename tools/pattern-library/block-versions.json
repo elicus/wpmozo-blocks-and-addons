@@ -1,0 +1,481 @@
+{
+	"_readme": [
+		"Which plugin owns each WPMozo block, and the release whose saved markup the library's patterns use.",
+		"compile.php sets each pattern's requires.lite / requires.pro to the highest 'since' among its blocks (or the",
+		"pattern.xml <lite>/<pro> value, if higher), and leaves it out when it is no higher than 'floor' (the first",
+		"release with the library, so every site that has the library meets it).",
+		"Release checklist: add every new block here with the release that first ships it; when a block's save()",
+		"output changes, raise its 'since' to that release, keep a deprecation for the old markup, and re-export",
+		"the patterns that use it. compile.php fails for a wpmozo/* block that isn't listed."
+	],
+	"floor": {
+		"lite": "1.10.0",
+		"pro": "1.2.0"
+	},
+	"blocks": {
+		"wpmozo/accordion-slider": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/advanced-button": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/advanced-button-child": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/advanced-counter": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/advanced-table": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/advanced-tabs": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/advanced-tabs-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/advanced-tooltip": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/ajax-search": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/alert-box": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/audio-player": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/background-switcher": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/background-switcher-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/bar-chart": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/bar-counter": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/before-after-slider": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/blog-categories": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/blog-slider": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/blog-timeline": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/breadcrumb": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/business-hours": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/call-to-action": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/comparison-list": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/comparison-list-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/content-toggle": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/content-wraper": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/coupon": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/dropdown-button": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/dynamic-gallery": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/facebook-comments": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/facebook-embedded-post": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/facebook-embedded-video": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/facebook-like": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/facebook-page": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/facebook-share": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/fancy-heading": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/fancy-text": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/flip-box": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/floating-image": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/floating-image-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/gravity-form-styler": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/hero-slider": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/horizontal-scrolling-card": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/horizontal-scrolling-card-items": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/horizontal-scrolling-posts": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/hover-list": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/hover-list-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-accordion": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-accordion-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-card": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-card-carousel": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/image-card-carousel-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/image-card-ticker": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-hotspot": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/image-hotspot-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/image-hover-effect": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-magnifier": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-stack": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/image-stack-child": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/instagram-feed": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/instagram-feed-carousel": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/interactive-circle": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/interactive-circle-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/interactive-image-card": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/list": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/list-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/logo-slider": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/logo-slider-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/lottie": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/marquee-text": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/masonry-gallery": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/modal-popup": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/mystery-image": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/pattern-library": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/pie-chart": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/portfolio-slider": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/post-ticker": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/price-list": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/price-list-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/pricing-table": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/progress-bar": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/promotion-bar": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/rotating-text": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/scroll-image": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/scroll-stack-cards": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/scroll-stack-cards-item": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/scroll-text": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/scrolling-zoom-gallery": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/separator": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/split-image": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/star-rating": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/svg-animator": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/table-of-contents": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/team-grid": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/team-slider": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/testimonial-grid": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/testimonial-slider": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/text-animator": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/text-highlighter": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/text-hover-effect": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/text-with-media": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/text-with-media-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/tilt-image": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/timeline": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/timeline-item": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/twitter-embedded-tweet": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/twitter-follow-button": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/twitter-tweet-button": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/wavy-gallery": {
+			"plugin": "lite",
+			"since": "1.10.0"
+		},
+		"wpmozo/woo-brands-carousel": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-product-carousel": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-product-categories": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-product-categories-carousel": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-product-gallery": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-product-grid": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		},
+		"wpmozo/woo-products-accordion": {
+			"plugin": "pro",
+			"since": "1.2.0"
+		}
+	}
+}

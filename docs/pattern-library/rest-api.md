@@ -23,10 +23,10 @@ Metadata for every active pattern, with availability for the **current user**. N
   "context": {
     "lite": "1.9.0", "contract": 1, "newer_schema": 0, "can_unfiltered_html": true,
     "pro": { "active": false, "version": null, "source": false, "installed": false },
-    "links": { "pro_upgrade": "" }
+    "links": { "pro_upgrade": "", "updates": "", "plugins": "", "settings": "" }
   },
   "sources": [ { "id": "lite", "label": "Free", "access": "free" },
-               { "id": "pro", "label": "Pro", "access": "pro", "state": "entitled", "links": {} } ],
+               { "id": "pro", "label": "Pro", "access": "pro", "state": "entitled", "links": {}, "teaser": false } ],
   "categories": [ { "id": "hero", "label": "Hero", "count": 3 } ],
   "tags": [ { "id": "light", "label": "Light" } ],
   "patterns": [ {
@@ -47,6 +47,8 @@ Metadata for every active pattern, with availability for the **current user**. N
   - `installed` is reported only to users who can activate plugins; otherwise it is `null`.
 - **`sources[].state`** is the premium source's entitlement state.
   - `links` (for example the licence page) are included only for users the source says can manage it.
+  - `teaser` is `true` when the `pro` source is Lite's teaser (PL-D40): Pro registered no source, so Lite lists the Pro catalog itself, with the state `pro_missing`, `pro_inactive` or `pro_outdated`. The teaser never fetches pattern content.
+- **`context.links.updates`** (Dashboard › Updates), **`context.links.plugins`** (Plugins screen) and **`context.links.settings`** (the WPMozo settings page, where blocks are turned on and off) are set only for users who can update plugins, activate plugins or `manage_options`; otherwise they are empty and the messages say to ask an administrator.
 - **`thumbnail.url`** is empty when the file is missing; the UI then shows a placeholder.
 - **`issues`** is present only for users with `manage_options`. It lists metadata problems and content that failed validation. Since PL-D37 it also lists catalog, content-file and map problems, for example `catalog_missing` (item `catalog:<source>`), `content_checksum` or `map_invalid_json`.
 - **`context.newer_schema`** counts patterns hidden because they need a newer plugin version.
@@ -58,12 +60,14 @@ Metadata for every active pattern, with availability for the **current user**. N
 | State | Meaning | Reason codes |
 |---|---|---|
 | `available` | Can be inserted by this user | — |
-| `locked` | Premium source not entitled | `license_inactive`, `license_expired`, `license_revoked`, `entitlement_unavailable` |
-| `unavailable` | Can't be used here | `invalid_content`, `block_missing:<name>`, `block_disabled:<name>`, `plugin_missing:<key>`, `lite_outdated`, `wp_outdated`, `role_unfiltered_html` |
+| `locked` | Premium source not entitled | `pro_missing`, `pro_inactive`, `pro_outdated` (teaser source, PL-D40), `license_inactive`, `license_expired`, `license_revoked`, `entitlement_unavailable` |
+| `unavailable` | Can't be used here | `invalid_content`, `block_missing:<name>`, `block_disabled:<name>`, `plugin_missing:<key>`, `lite_outdated[:<version>]`, `pro_outdated:<version>`, `wp_outdated`, `role_unfiltered_html` |
 
-`lite_outdated` comes from a pattern's `requires.lite`, or from a pattern of another source that uses a Lite map key the installed Lite doesn't have (PL-D25). A missing key in one of Lite's own patterns is `invalid_content`.
+- **`lite_outdated:<version>`** comes from a pattern's `requires.lite`. Without a version it comes from a pattern of another source that uses a Lite map key the installed Lite doesn't have (PL-D25), or from a `requires` key this Lite doesn't know (a later release added it; PL-D40). A missing key in one of Lite's own patterns is `invalid_content`.
+- **`pro_outdated:<version>`** comes from a pattern's `requires.pro` while Pro is active. Without a version, `pro_outdated` is the teaser's state: Pro is active but registered no library source.
+- **On the teaser source** neither `pro_outdated:<version>` nor `block_missing` is reported: Pro's blocks are missing because Pro is, which the state already says.
 
-A pattern can carry several reasons; `locked` wins over `unavailable`.
+A pattern can carry several reasons; `locked` wins over `unavailable`. Reasons are sorted, most actionable first (`Mozo_Bna_Library::REASON_ORDER`): Pro missing, inactive or without the library; licence states; `pro_outdated:<version>`; `lite_outdated`; `block_disabled`; `block_missing`; `plugin_missing`; `wp_outdated`; `role_unfiltered_html`; `invalid_content`. The editor shows the first reason on a card, every reason in the preview, and the action for the first reason (Get WPMozo Pro, Go to Plugins, Go to Updates, Open WPMozo settings or Manage licence) when the user can take it. In the preview's details, the words that name an action link to the same place as that reason's button, for every reason that has one (also when it isn't the first reason): "Get WPMozo Pro" (`pro_missing`), "Activate it" (`pro_inactive`), "Update it" (`pro_outdated`, `lite_outdated`), "WPMozo settings" (`block_disabled`), and "Activate your WPMozo Pro licence", "Renew it" or "WPMozo Pro licence" (licence states). Get WPMozo Pro and the settings open in a new tab, so the user can come back to the editor; the others open in the same tab, like their buttons. Users who can't take the action see plain text.
 
 ## GET `/wpmozo/v1/library/patterns/<source>/<slug>`
 

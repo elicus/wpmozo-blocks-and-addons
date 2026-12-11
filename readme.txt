@@ -1,7 +1,7 @@
 === WPMozo Blocks and Addons ===
 Contributors: elicus
 Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
-Requires at least: 6.3
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.9.2
@@ -13,130 +13,135 @@ WPMozo Blocks and Addons is a plugin that enhances the Block editor with a colle
 == Description ==
 WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create stunning and interactive content in WordPress effortlessly.
 
-### [View Demo](https://wpmozoblocks.com "View Demo")
+https://www.youtube.com/watch?v=J2vzc4KdW6Q
+
+### [View Demo](https://wpmozoblocks.com)
+
+## Premium Version Available
+Upgrade to [WPMozo Blocks and Addons Pro](https://wpmozo.com/product/wpmozo-blocks-and-addons/) for 22 more blocks, including Advanced Tabs, Ajax Search, Modal Popup, Timeline, Hero Slider and five WooCommerce product blocks, plus dedicated support.
 
 ### Key Features:
 
-1. [Price List](https://wpmozoblocks.com/price-list/ "Price List for Gutenberg")
+1. [Price List](https://wpmozoblocks.com/price-list/)
 Display pricing elegantly on your website with the Price List Block.
-2. [Text Highlighter](https://wpmozoblocks.com/text-highlighter/ "Text Highlighter for Gutenberg")
+2. [Text Highlighter](https://wpmozoblocks.com/text-highlighter/)
 Highlight important text using the Text Highlighter block.
-3. [Bar Counter](https://wpmozoblocks.com/bar-counter/ "Bar Counter for Gutenberg")
+3. [Bar Counter](https://wpmozoblocks.com/bar-counter/)
 Highlight progress or achievements with bar counters, allowing you to showcase statistics or milestones effectively on your WordPress site.
-4. [Promotion Bar](https://wpmozoblocks.com/promotion-bar/ "Promotion Bar for Gutenberg")
-Highlight announcements, offers, or seasonal deals with the WPMozo Promotion Bar block. Perfect for grabbing user attention and boosting conversions.
-5. [Lottie](https://wpmozoblocks.com/lottie/ "Lottie for Gutenberg")
+4. [Promotion Bar](https://wpmozoblocks.com/promotion-bar/)
+Highlight announcements, offers, or seasonal deals with the WPMozo Promotion Bar block.
+5. [Lottie](https://wpmozoblocks.com/lottie/)
 Show interactive animations with customizable controls, triggers, and responsiveness using the Lottie Block.
-6. [Text Animator](https://wpmozoblocks.com/text-animator/ "Text Animator for Gutenberg")
+6. [Text Animator](https://wpmozoblocks.com/text-animator/)
 Animate your text with various effects to grab attention using the Text Animator Block.
-7. [Scroll Image](https://wpmozoblocks.com/scroll-image/ "Scroll Image for Gutenberg")
+7. [Scroll Image](https://wpmozoblocks.com/scroll-image/)
 Showcase images with a smooth scrolling effect using the Scroll Image Block.
-8. [Image Magnifier](https://wpmozoblocks.com/image-magnifier/ "Image Magnifier for Gutenberg")
+8. [Image Magnifier](https://wpmozoblocks.com/image-magnifier/)
 Enable users to zoom in on images for a closer look, enhancing the viewing experience for visuals on your WordPress website.
-9. [Masonry Gallery](https://wpmozoblocks.com/masonry-gallery/ "Masonry Gallery for Gutenberg")
-Craft beautiful masonry galleries with the WPMozo Blocks and Addons, offering intuitive features without the need for CSS. Customize number of columns, lightbox functionality, optimized image gaps, and enhanced visibility for an appealing showcase.
-10. [Mystery Image](https://wpmozoblocks.com/mystery-image/ "Mystery Image for Gutenberg")
-Show one random image from a number of images on you WordPress website whenever the page is refreshed using the WPMozo Mystery Image block.
-11. [Testimonial Slider](https://wpmozoblocks.com/testimonial-slider/ "Testimonial Slider for Gutenberg")
-Show testimonials with amazing sliders on your WordPress website in style and make an impression on you users with the Testimonial Slider Block.
-12. [Image Stack](https://wpmozoblocks.com/image-stack/ "Image Stack for Gutenberg")
-Display images or icons side by side with the Image Stack block. This lightweight block adds hover effects, tooltips, and full customization for size, spacing, alignment, and colors—making your image stack interactive and engaging.
-13. [Pricing Table](https://wpmozoblocks.com/pricing-table/ "Pricing Table for Gutenberg")
-Build organized and customizable pricing tables on your WordPress site with the Pricing Table block. Add headings, subtitles, icons or images, pricing period, multiple items, and a CTA with ease.
-14. [Star Rating](https://wpmozoblocks.com/star-rating/ "Star Rating for Gutenberg")
-Add star ratings to your WordPress site with Star Rating block. Showcase a review title, image, and content in one complete block, optimized with Star-rating Schema for rich snippets in search results—helping you attract more traffic.
-15. [Image Card](https://wpmozoblocks.com/image-card/ "Image Card for Gutenberg")
-The Image Card block lets you showcase images with a title, icon, and CTA. Simple to use, fully customizable, and designed to boost engagement with creative freedom.
-16. [Before After Slider](https://wpmozoblocks.com/before-after-slider/ "Before After Slider for Gutenberg")
-Create stunning before-and-after comparisons with a sleek, responsive slider. Perfect for showcasing transformations, this WordPress before-and-after slider is ideal for websites using Gutenberg. Easily compare images side by side with smooth transitions, making it a must-have for portfolios, product showcases, and more. Fully customizable for any theme.
-17. [Content Toggle](https://wpmozoblocks.com/content-toggle/ "Content Toggle for Gutenberg")
-Organize content with collapsible sections using the Content Toggle block. Ideal for FAQs, product details, or lengthy content, this feature enhances readability and user experience.
-18. [Fancy Heading](https://wpmozoblocks.com/fancy-heading/ "Fancy Heading for Gutenberg")
-Craft visually striking headings with the Fancy Heading block. Combine pre-headings, main headings, and sub-headings using fonts, vibrant colors, and animation effects. Perfect for creating bold section titles that draw attention and elevate your content presentation.
-19. [Fancy Text](https://wpmozoblocks.com/fancy-text/ "Fancy Text for Gutenberg")
-Add engaging animated text with the Fancy Text block. Create typewriter effects, text transitions, and gradient highlights to bring dynamic flair to your content. Ideal for call-to-actions, hero sections, or key messages that need to stand out.
-20. [Flip Box](https://wpmozoblocks.com/flip-box/ "Flip Box for Gutenberg")
-Add interactive, double-sided boxes with the Flip Box block. Showcase content or images on both sides with a smooth flip animation. Great for portfolios, service highlights, team member cards, or promotional sections with visual appeal.
-21. [Floating Image](https://wpmozoblocks.com/floating-image/ "Floating Image for Gutenberg")
-Make images come alive with subtle floating animations. The Floating Image block adds motion effects that capture attention and bring a modern, interactive feel to your visualsâ€”perfect for creative and tech-forward sites.
-22. [Interactive Image Card](https://wpmozoblocks.com/interactive-image-card/ "Interactive Image Card for Gutenberg")
-Display images with interactive overlays, hover effects, and call-to-action buttons using the Interactive Image Card block. Ideal for showcasing products, projects, or team members with engaging and clickable visuals.
-23. [List](https://wpmozoblocks.com/list/ "List Block for Gutenberg")
-Design beautiful and customizable lists with icons, numbers, or symbols using the List block. With advanced styling options, it's perfect for feature lists, step-by-step guides, or comparisons that match your brandâ€™s design.
-24. [Logo Slider](https://wpmozoblocks.com/logo-slider/ "Logo Slider for Gutenberg")
-Showcase brand partners, clients, or sponsors with the responsive Logo Slider block. Smooth transitions, autoplay options, and full styling control make it a perfect addition to testimonial sections or partner pages.
-25. [Separator](https://wpmozoblocks.com/wordpress-separator-block/ "Separator for Gutenberg")
-Add elegant visual dividers between sections with the Separator block. Choose from lines, icons, or custom shapes to enhance layout clarity and create a professional design flow.
-26. [Tilt Image](https://wpmozoblocks.com/tilt-image/ "Tilt Image for Gutenberg")
-Add 3D tilt effects to your images for a subtle yet interactive user experience. The Tilt Image block enhances visual depth and engagement, making it great for modern design portfolios or creative websites.
-27. [Advanced Button](https://wpmozoblocks.com/advanced-button/ "Advanced Button for Gutenberg")
+9. [Masonry Gallery](https://wpmozoblocks.com/masonry-gallery/)
+Craft masonry galleries without CSS, with settings for the number of columns, lightbox and image gaps.
+10. [Mystery Image](https://wpmozoblocks.com/mystery-image/)
+Show one random image from a number of images on your WordPress website whenever the page is refreshed using the WPMozo Mystery Image block.
+11. [Testimonial Slider](https://wpmozoblocks.com/testimonial-slider/)
+Show testimonials in sliders on your WordPress website and make an impression on your users with the Testimonial Slider Block.
+12. [Image Stack](https://wpmozoblocks.com/image-stack/)
+Display images or icons side by side with the Image Stack block, with hover effects, tooltips and settings for size, spacing, alignment and colors.
+13. [Pricing Table](https://wpmozoblocks.com/pricing-table/)
+Build pricing tables with headings, subtitles, icons or images, pricing period, multiple items, and a CTA using the Pricing Table block.
+14. [Star Rating](https://wpmozoblocks.com/star-rating/)
+Add star ratings with a review title, image, and content, with Star-rating Schema for rich snippets in search results.
+15. [Image Card](https://wpmozoblocks.com/image-card/)
+The Image Card block lets you showcase images with a title, icon, and CTA.
+16. [Before After Slider](https://wpmozoblocks.com/before-after-slider/)
+Create before-and-after comparisons with a responsive slider, for portfolios, product showcases and transformations.
+17. [Content Toggle](https://wpmozoblocks.com/content-toggle/)
+Organize content with collapsible sections using the Content Toggle block, ideal for FAQs, product details, or lengthy content.
+18. [Fancy Heading](https://wpmozoblocks.com/fancy-heading/)
+Combine pre-headings, main headings, and sub-headings with their own fonts, colors, and animation effects using the Fancy Heading block.
+19. [Fancy Text](https://wpmozoblocks.com/fancy-text/)
+Create typewriter effects, text transitions, and gradient highlights with the Fancy Text block, ideal for hero sections and calls to action.
+20. [Flip Box](https://wpmozoblocks.com/flip-box/)
+Add double-sided boxes that flip to show content or images on both sides, for services, team members or promotions.
+21. [Floating Image](https://wpmozoblocks.com/floating-image/)
+Add floating animations to images with the Floating Image block.
+22. [Interactive Image Card](https://wpmozoblocks.com/interactive-image-card/)
+Display images with interactive overlays, hover effects, and call-to-action buttons using the Interactive Image Card block.
+23. [List](https://wpmozoblocks.com/list/)
+Design lists with icons, numbers, or symbols using the List block, for feature lists, step-by-step guides, or comparisons.
+24. [Logo Slider](https://wpmozoblocks.com/logo-slider/)
+Showcase brand partners, clients, or sponsors with the responsive Logo Slider block, with autoplay and styling options.
+25. [Separator](https://wpmozoblocks.com/wordpress-separator-block/)
+Add dividers between sections with the Separator block, using lines, icons, or custom shapes.
+26. [Tilt Image](https://wpmozoblocks.com/tilt-image/)
+Add 3D tilt effects to your images with the Tilt Image block.
+27. [Advanced Button](https://wpmozoblocks.com/advanced-button/)
 Add enhanced functionality and styling options to buttons, including hover effects, animations, and customization with Advanced Button widget.
-28. [Rotating Text](https://wpmozoblocks.com/rotating-text/ "Rotating Text for Gutenberg")
-Highlight key words or phrases with smooth rotating effects using the WPMozo Rotating Text block for perfect for drawing attention and boosting engagement.
-29. [Business Hours](https://wpmozoblocks.com/business-hours/ "Business Hours for Gutenberg")
-Showcase your business’s opening hours clearly and attractively with the Business Hours Block. This block lets you display dates, weekday names, and customize the design to keep your visitors informed and engaged.
-30. [Dropdown Button](https://wpmozoblocks.com/dropdown-button/ "Dropdown Button for Gutenberg")
+28. [Rotating Text](https://wpmozoblocks.com/rotating-text/)
+Highlight key words or phrases with rotating effects using the WPMozo Rotating Text block, for drawing attention and boosting engagement.
+29. [Business Hours](https://wpmozoblocks.com/business-hours/)
+Show your business's opening hours with the Business Hours Block, with dates, weekday names and your own design.
+30. [Dropdown Button](https://wpmozoblocks.com/dropdown-button/)
 Display hidden links or content in a compact and user-friendly way with the WPMozo Dropdown Button block, perfect for navigation menus, quick actions, or additional options without cluttering the layout.
-31. [Scroll Text](https://wpmozoblocks.com/scroll-text/ "Scroll Text for Gutenberg")
-Add animated scrolling text to your WordPress site with the WPMozo Scroll Text block for perfect for highlighting important messages with smooth scroll effects.
-32. [Image Hover Effect](https://wpmozoblocks.com/image-hover-effect/ "Image Hover Effect for Gutenberg")
+31. [Scroll Text](https://wpmozoblocks.com/scroll-text/)
+Add animated scrolling text to your WordPress site with the WPMozo Scroll Text block, for highlighting important messages.
+32. [Image Hover Effect](https://wpmozoblocks.com/image-hover-effect/)
 Add stylish visual appeal to your website with interactive hover animations using the WPMozo Image Hover Effect block, ideal for highlighting images with elegant effects and smooth transitions.
-33. [Image Accordion](https://wpmozoblocks.com/image-accordion/ "Image Accordion for Gutenberg")
-Display content on your images with elegant accordion image sliders – vertical and horizontal ones. It enables you to turn simple images into stylish one and show content on them when users hover or click on them.
-34. [Facebook Embedded Video](https://wpmozoblocks.com/facebook-blocks/ "Facebook Embedded Video for Gutenberg")
+33. [Image Accordion](https://wpmozoblocks.com/image-accordion/)
+Display content on your images with vertical and horizontal accordion image sliders that show content when users hover or click on them.
+34. [Facebook Embedded Video](https://wpmozoblocks.com/facebook-blocks/)
 Embed Facebook videos directly into your website with customizable controls and responsive design using the Facebook Embedded Video Block.
-35. [Facebook Like](https://wpmozoblocks.com/facebook-blocks/ "Facebook Like for Gutenberg")
+35. [Facebook Like](https://wpmozoblocks.com/facebook-blocks/)
 Add a Facebook Like button to your website, allowing users to like your content directly from your page.
-36. [Facebook Share](https://wpmozoblocks.com/facebook-blocks/ "Facebook Share for Gutenberg")
-Integrate Facebook Comments into your website with the Facebook Comments Block enabling users to comment on your content using their Facebook accounts.
-37. [Facebook Comments](https://wpmozoblocks.com/facebook-blocks/ "Facebook Comments for Gutenberg")
+36. [Facebook Share](https://wpmozoblocks.com/facebook-blocks/)
+Add a Facebook Share button so visitors can share your page on Facebook.
+37. [Facebook Comments](https://wpmozoblocks.com/facebook-blocks/)
 Integrate Facebook Comments into your website with the Facebook Comments block enabling users to comment on your content using their Facebook accounts.
-38. [Twitter Embedded Tweet](https://wpmozoblocks.com/twitter-blocks/ "Twitter Embedded Tweet for Gutenberg")
-Embed your Tweets an show than on your wibsite pages with a number of customization options with the Twitter Embedded Tweet Block.
-39. [Twitter Share Button](https://wpmozoblocks.com/twitter-blocks/ "Twitter Share Button for Gutenberg")
+38. [Twitter Embedded Tweet](https://wpmozoblocks.com/twitter-blocks/)
+Embed your tweets and show them on your website pages with a number of customization options using the Twitter Embedded Tweet Block.
+39. [Twitter Share Button](https://wpmozoblocks.com/twitter-blocks/)
 Make users share post on their accounts containing your content right from your website page with the Twitter Share Button Block.
-40. [Twitter Follow Button](https://wpmozoblocks.com/twitter-blocks/ "Twitter Follow Button for Gutenberg")
+40. [Twitter Follow Button](https://wpmozoblocks.com/twitter-blocks/)
 Use the Twitter Follow Button Block to make users follow you on your twitter account right from your website page.
-41. [Image Card Ticker](https://wpmozoblocks.com/image-card-ticker/ "Image Card Ticker for Gutenberg")
+41. [Image Card Ticker](https://wpmozoblocks.com/image-card-ticker/)
 The Image Card Ticker block is perfect for showcasing brand logos, event snapshots, or any image-based content in a continuous scrolling format.
-42. [Background Switcher](https://wpmozoblocks.com/background-switcher/ "Background Switcher for Gutenberg")
+42. [Background Switcher](https://wpmozoblocks.com/background-switcher/)
 Display content on your WordPress website with various background in a single block be it image, color or gradient using the WPMozo Background Switcher block.
-43. [Scrolling Zoom Gallery](https://wpmozoblocks.com/scrolling-zoom-gallery/ "Scrolling Zoom Gallery for Gutenberg")
-WPMozo Background Switcher Block adds an engaging way to showcase content by changing background images based on user interaction.
-44. [Blog Timeline](https://wpmozoblocks.com/blog-timeline/ "Blog Timeline for Gutenberg")
-Showcase your blogs in a stylish and user friendly timline and make your WordPress website stunning with the Blog Timeline Block.
-45. [Advanced Tooltip](https://wpmozoblocks.com/advanced-tooltip/ "Advanced Tooltip for Gutenberg")
+43. [Scrolling Zoom Gallery](https://wpmozoblocks.com/scrolling-zoom-gallery/)
+Showcase images in a gallery that zooms as visitors scroll with the WPMozo Scrolling Zoom Gallery block.
+44. [Blog Timeline](https://wpmozoblocks.com/blog-timeline/)
+Showcase your blog posts on a timeline with the Blog Timeline Block.
+45. [Advanced Tooltip](https://wpmozoblocks.com/advanced-tooltip/)
 Enhance user interaction on your website with dynamic hover content using WPMozo Advanced Tooltip block for Gutenberg, perfect for showcasing extra information in a sleek and modern way.
-46. [Horizontal Scrolling Posts](https://wpmozoblocks.com/horizontal-scrolling-posts/ "Horizontal Scrolling Posts for Gutenberg")
+46. [Horizontal Scrolling Posts](https://wpmozoblocks.com/horizontal-scrolling-posts/)
 Showcase your blog posts in a unique horizontal layout using WPMozo Horizontal Scrolling Posts block for Gutenberg.
-47. [Team Slider](https://wpmozoblocks.com/team-slider/ "Team Slider for Gutenberg")
+47. [Team Slider](https://wpmozoblocks.com/team-slider/)
 Showcase team members or staff in an amazing slider using WPMozo Team Slider block for Gutenberg, Perfect for introducing your team or personnel on your website.
-48. [Scroll Stack Cards](https://wpmozoblocks.com/scroll-stack-cards/ "Scroll Stack Cards for Gutenberg")
+48. [Scroll Stack Cards](https://wpmozoblocks.com/scroll-stack-cards/)
 Add movement and storytelling to your website using WPMozo Scroll Stack Cards block for Gutenberg.
-49. [Hover List](https://wpmozoblocks.com/hover-list/ "Hover List for Gutenberg")
-Create interactive list sections with a title, subtitle, description, icon, and button. On hover, each row displays a background image using WPMozo Hover List block for Gutenberg.
-50. [Split Image](https://wpmozoblocks.com/split-image/ "Split Image for Gutenberg")
+49. [Hover List](https://wpmozoblocks.com/hover-list/)
+Create list sections with a title, subtitle, description, icon, and button; on hover, each row displays a background image.
+50. [Split Image](https://wpmozoblocks.com/split-image/)
 WPMozo Split Image block breaks an image into a customizable grid of square pieces, allowing unique and artistic presentations for your site.
-51. [Breadcrumbs](https://wpmozoblocks.com/breadcrumbs/ "Breadcrumbs for Gutenberg")
+51. [Breadcrumbs](https://wpmozoblocks.com/breadcrumbs/)
 WPMozo Breadcrumbs block enables both users and search crawlers to easily explore different pages of the site.
-52. [Posts Ticker](https://wpmozoblocks.com/post-ticker/ "Post Ticker for Gutenberg")
+52. [Posts Ticker](https://wpmozoblocks.com/post-ticker/)
 WPMozo Posts Ticker block displays dynamic post titles in a fully customizable ticker bar, making it ideal for highlighting the latest news, updates, or featured blog posts.
-53. [Wavy Gallery](https://wpmozoblocks.com/wavy-gallery/ "Wavy Gallery for Gutenberg")
+53. [Wavy Gallery](https://wpmozoblocks.com/wavy-gallery/)
 WPMozo Wavy Gallery block adds a unique horizontal wave animation to your image gallery, perfect for showcasing portfolios, creative projects, and visual stories.
-54. [Call To Action](https://wpmozoblocks.com/call-to-action/ "Call To Action for Gutenberg")
+54. [Call To Action](https://wpmozoblocks.com/call-to-action/)
 WPMozo Call To Action block adds a custom title, description and button.
-55. [Progress Bar](https://wpmozoblocks.com/progress-bar/ "Progress Bar for Gutenberg")
+55. [Progress Bar](https://wpmozoblocks.com/progress-bar/)
 WPMozo Progress Bar block displays a customizable progress bar with percentage, label, colors and styling options.
-56. [Portfolio Slider](https://wpmozoblocks.com/portfolio-slider/ "Portfolio Slider for Gutenberg")
+56. [Portfolio Slider](https://wpmozoblocks.com/portfolio-slider/)
 WPMozo Portfolio Slider block displays portfolio items in a responsive slider with customizable layouts, navigation, and styling options.
 
 
-This plugin is fully compatible with WordPress block editor, ensuring seamless integration with your website.
+This plugin works with the WordPress block editor.
 
 == Related Plugins ==
-- [WPMozo Product Grid for WooCommerce](https://wordpress.org/plugins/wpmozo-product-grid-for-woocommerce/) – Gutenberg block plugin to display WooCommerce products grid.
-- [WPMozo Product Carousel for WooCommerce](https://wordpress.org/plugins/wpmozo-product-carousel-for-woocommerce/) – Gutenberg block plugin to display WooCommerce products carousel.
-- [WPMozo Addons Lite for Elementor](https://wordpress.org/plugins/wpmozo-addons-lite-for-elementor/) – 55+ widgets for Elementor page builder.
+- [WPMozo Product Grid for WooCommerce](https://wordpress.org/plugins/wpmozo-product-grid-for-woocommerce/) - Gutenberg block plugin to display WooCommerce products grid.
+- [WPMozo Product Carousel for WooCommerce](https://wordpress.org/plugins/wpmozo-product-carousel-for-woocommerce/) - Gutenberg block plugin to display WooCommerce products carousel.
+- [WPMozo Addons Lite for Elementor](https://wordpress.org/plugins/wpmozo-addons-lite-for-elementor/) - 55+ widgets for Elementor page builder.
 
 
 == Screenshots ==
@@ -154,6 +159,9 @@ This plugin is fully compatible with WordPress block editor, ensuring seamless i
 12. Tilt Image block with 3D tilt effects.
 
 == Frequently Asked Questions ==
+= Is there a Pro version? =
+Yes. [WPMozo Blocks and Addons Pro](https://wpmozo.com/product/wpmozo-blocks-and-addons/) adds 22 more blocks and dedicated support.
+
 = How do I install WPMozo Blocks and Addons? =
 1. Log in to your WordPress Dashboard.
 2. Go to Plugins > Add New.
@@ -302,7 +310,7 @@ Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 
 == External services ==
 
-This plugin can connect to the following external services. The Facebook and X services are used only by the specific blocks listed below; if you do not add these blocks to your content, no data is sent to them. The WPMozo email tips service is used only if an administrator chooses to subscribe. The WPMozo Pattern Library service is used only when the Pattern Library is open in the block editor.
+This plugin can connect to the following third-party services. They are used only by the specific blocks listed below. If you do not add these blocks to your content, no data is sent to these services.
 
 = Facebook (Meta) - Facebook SDK for JavaScript =
 
@@ -325,102 +333,23 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 - Terms of Service: https://x.com/en/tos
 - Privacy Policy: https://x.com/en/privacy
 
-= WPMozo - email tips subscription =
-
-Used by the optional "Send me tips" form in the review notice that administrators may see on the Plugins screen and on the plugin's settings page, 7 days after activation. It subscribes the given email address to setup tips and release news for this plugin.
-
-- When: only when an administrator enters an email address and clicks "Send me tips". Nothing is sent when the notice is shown, dismissed or ignored.
-- What is sent: the email address entered, the plugin slug and version, and the site's URL, to https://wpmozo.com/wp-json/wpmozo/v1/subscribe. The request is made from your server, so the server's IP address is also visible to the service.
-- Service provider: WPMozo by Elicus
-- Terms of Service: https://wpmozo.com/terms-of-service/
-- Privacy Policy: https://wpmozo.com/privacy-policy/
-
-= WPMozo Pattern Library (CDN) =
-
-Used by the Pattern Library window in the block editor, which lists ready-made sections and inserts them as normal blocks. The pattern list, the pattern content and the images come from the WPMozo CDN.
-
-- When: only while a user who can edit posts has the Pattern Library open in the block editor (the library can be switched off in the plugin settings, and then nothing is requested). The pattern list and a pattern's content are requested from the CDN's index file; preview thumbnails and images are loaded from the CDN by the browser. Answers are cached on your site for one hour.
-- Images: when a user inserts a pattern, its images are downloaded from the CDN once and saved in your Media Library, and the inserted blocks use those copies. Inserting the same pattern again, or another pattern that uses the same image, reuses the saved copy and downloads nothing. If an image can't be saved, the block uses the CDN address of the image instead. On a local development address (localhost) images are used by their CDN address and are not copied.
-- What is sent: the request type (pattern list, pattern content or image file name) and the pattern name. Requests from your server also reveal the server's IP address, and requests from the browser reveal the visitor's IP address, browser and device information. If the WPMozo Pro add-on is active, a request for the content of a Pro pattern also sends the add-on's licence key and your site's URL, so the CDN can check the licence.
-- Service provider: WPMozo by Elicus (https://cdn.wpmozoaddons.com)
-- Terms of Service: https://wpmozo.com/terms-of-service/
-- Privacy Policy: https://wpmozo.com/privacy-policy/
-
 == Third Party Code Credits ==
-### GSAP
-- File Location: includes/assets/js/vendors/gsap.min.js
-- License: GSAP License
-- License URI: https://gsap.com/community/standard-license/
-#### Images Loaded
-- File Location: includes/assets/js/vendors/imagesloaded.pkgd.js
-- License: MIT
-- License URI: https://desandro.mit-license.org/
-#### Isotope
-- File Location: includes/assets/js/vendors/isotope.pkgd.js
-- License: GPLv3
-- License URI: https://www.gnu.org/licenses/gpl-3.0.html
-### Event Move
-- File Location: includes/assets/js/vendors/jquery_event_move.js
-- License: WTFPL
-- License URI: https://plugins.jquery.com/event.move/  http://www.wtfpl.net/txt/copying/
-### Twenty Twenty
-- File Location: includes/assets/js/vendors/jquery_twentytwenty.js
-- File Location: includes/assets/css/vendors/twentytwenty.css
-- License: ISC License
-- License URI: https://www.isc.org/licenses/
-### Lottie
-- File Location: includes/assets/js/vendors/lottie.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/airbnb/lottie-web (v5.7.3)
-### Magnific Popup
-- File Location: includes/assets/js/vendors/magnificPopup.js
-- File Location: includes/assets/css/vendors/magnificPopup.css
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-### Popper
-- File Location: includes/assets/js/vendors/popper.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/floating-ui/floating-ui/tree/v2.x (Popper v2.11.8)
-### ScrollTrigger
-- File Location: includes/assets/js/vendors/ScrollTrigger.min.js
-- License: GSAP License
-- License URI: https://gsap.com/community/standard-license/
-### Swiper
-- File Location: includes/assets/js/vendors/swiper-bundle.js
-- File Location: includes/assets/css/vendors/swiper-bundle.css
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-### Tilt
-- File Location: includes/assets/js/vendors/tilt-jquery.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-### Tippy
-- File Location: includes/assets/js/vendors/tippy-bundle.umd.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/atomiks/tippyjs
-### TWBSPagination
-- File Location: includes/assets/js/vendors/twbsPagination.min.js
-- License: Apache
-- License URI: http://www.apache.org/licenses/LICENSE-2.0
-- Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
-### Waypoints
-- File Location: includes/assets/js/vendors/waypoints.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/imakewebthings/waypoints
-### Chart JS
-- File Location: includes/assets/js/vendors/chart.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/chartjs/Chart.js (v4.5.1)
-### Magnify
-- File Location: includes/assets/js/vendors/magnify.min.js
-- License: MIT
-- License URI: https://opensource.org/licenses/MIT
-- Source: https://github.com/thdoan/magnify (v2.3.3)
+* GSAP: includes/assets/js/vendors/gsap.min.js. GSAP License (https://gsap.com/community/standard-license/).
+* Images Loaded: includes/assets/js/vendors/imagesloaded.pkgd.js. MIT (https://desandro.mit-license.org/).
+* Isotope: includes/assets/js/vendors/isotope.pkgd.js. GPLv3 (https://www.gnu.org/licenses/gpl-3.0.html).
+* Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
+* Twenty Twenty: includes/assets/js/vendors/jquery_twentytwenty.js, includes/assets/css/vendors/twentytwenty.css. ISC License (https://www.isc.org/licenses/).
+* Lottie: includes/assets/js/vendors/lottie.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/airbnb/lottie-web (v5.7.3)
+* Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT).
+* Popper: includes/assets/js/vendors/popper.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/floating-ui/floating-ui/tree/v2.x
+* ScrollTrigger: includes/assets/js/vendors/ScrollTrigger.min.js. GSAP License (https://gsap.com/community/standard-license/).
+* Swiper: includes/assets/js/vendors/swiper-bundle.js, includes/assets/css/vendors/swiper-bundle.css. MIT (https://opensource.org/licenses/MIT).
+* Tilt: includes/assets/js/vendors/tilt-jquery.js. MIT (https://opensource.org/licenses/MIT).
+* Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
+* TWBSPagination: includes/assets/js/vendors/twbsPagination.min.js. Apache (http://www.apache.org/licenses/LICENSE-2.0). Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
+* Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints
+* Chart JS: includes/assets/js/vendors/chart.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/chartjs/Chart.js (v4.5.1)
+* Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3)
 
 == Documentation and Support ==
 - For detailed usage instructions, check out the [plugin documentation](https://wpmozo.com/documentation/wpmozo-blocks-and-addons/).

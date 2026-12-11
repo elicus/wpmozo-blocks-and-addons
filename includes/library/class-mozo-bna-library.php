@@ -39,6 +39,48 @@ final class Mozo_Bna_Library {
 	const CACHE_TTL = WEEK_IN_SECONDS;
 
 	/**
+	 * Id of the Pro source. Pro registers it; without Pro, Lite registers a teaser under the same id.
+	 *
+	 * @var string
+	 */
+	const PRO_SOURCE = 'pro';
+
+	/**
+	 * Entitlement states a premium source may report. Only `entitled` allows inserting. The `pro_*`
+	 * states come only from Lite's teaser source (register_pro_teaser()).
+	 *
+	 * @var string[]
+	 */
+	const ENTITLEMENT_STATES = array( 'entitled', 'license_inactive', 'license_expired', 'license_revoked', 'pro_missing', 'pro_inactive', 'pro_outdated' );
+
+	/**
+	 * Order of availability reasons, most actionable first: the first reason is the one a card shows.
+	 * A code that isn't listed sorts last. `pro_outdated` without a version is the teaser's state (a
+	 * Pro without a library source) and sorts with the other Pro states; with a version it is a
+	 * pattern's Pro requirement and sorts after the licence states, because an unlicensed site can't
+	 * download Pro updates anyway.
+	 *
+	 * @var string[]
+	 */
+	const REASON_ORDER = array(
+		'pro_missing',
+		'pro_inactive',
+		'pro_outdated',
+		'license_inactive',
+		'license_expired',
+		'license_revoked',
+		'entitlement_unavailable',
+		'pro_outdated:',
+		'lite_outdated',
+		'block_disabled',
+		'block_missing',
+		'plugin_missing',
+		'wp_outdated',
+		'role_unfiltered_html',
+		'invalid_content',
+	);
+
+	/**
 	 * The single instance.
 	 *
 	 * @var Mozo_Bna_Library|null
@@ -86,6 +128,13 @@ final class Mozo_Bna_Library {
 	 * @var string|null
 	 */
 	private $environment = null;
+
+	/**
+	 * Whether the `pro` source is Lite's teaser rather than Pro's own source.
+	 *
+	 * @var bool
+	 */
+	private $pro_teaser = false;
 
 	/**
 	 * Main instance.
@@ -152,8 +201,24 @@ final class Mozo_Bna_Library {
 			 * @param Mozo_Bna_Library_Registry $registry Source registry.
 			 */
 			do_action( 'wpmozo_bna_library_register_sources', $this->registry );
+
+			// No Pro source (Pro missing, inactive or too old): list Pro patterns as locked previews.
+			if ( null === $this->registry->get_source( self::PRO_SOURCE ) ) {
+				$this->register_pro_teaser( $this->registry );
+				$this->pro_teaser = null !== $this->registry->get_source( self::PRO_SOURCE );
+			}
 		}
 		return $this->registry;
+	}
+
+	/**
+	 * Whether the `pro` source is Lite's teaser (no Pro source registered).
+	 *
+	 * @return bool
+	 */
+	public function is_pro_teaser() {
+		$this->registry();
+		return $this->pro_teaser;
 	}
 
 	/**
@@ -281,11 +346,20 @@ final class Mozo_Bna_Library {
 				$reasons[] = $entitlement['state'];
 			}
 		}
+		$teaser = $locked && 0 === strpos( $reasons[0], 'pro_' );
 
-		if ( ! empty( $analysis['lite_outdated'] ) ) {
+		$requires = $pattern['requires'];
+		if ( '' !== $requires['lite'] && ! self::satisfies( WPMOZO_BNA_VERSION, $requires['lite'] ) ) {
+			$reasons[] = 'lite_outdated' . self::version_detail( $requires['lite'] );
+		} elseif ( ! empty( $analysis['lite_outdated'] ) || ! empty( $requires['unknown'] ) ) {
+			// A Lite map key or a requirement this version doesn't know: a newer Lite has it.
 			$reasons[] = 'lite_outdated';
 		} elseif ( ! $analysis['valid'] ) {
 			$reasons[] = 'invalid_content';
+		}
+		// Only with Pro active: without it the teaser's state already says what to do.
+		if ( '' !== $requires['pro'] && defined( 'WPMOZO_BNA_PRO_VERSION' ) && ! $teaser && ! self::satisfies( WPMOZO_BNA_PRO_VERSION, $requires['pro'] ) ) {
+			$reasons[] = 'pro_outdated' . self::version_detail( $requires['pro'] );
 		}
 
 		$disabled = array();
@@ -296,20 +370,18 @@ final class Mozo_Bna_Library {
 		foreach ( $analysis['blocks'] as $name ) {
 			if ( isset( $disabled[ $name ] ) ) {
 				$reasons[] = 'block_disabled:' . $name;
-			} elseif ( ! $block_registry->is_registered( $name ) ) {
+			} elseif ( ! $teaser && ! $block_registry->is_registered( $name ) ) {
+				// Skipped on the teaser: Pro's blocks are missing because Pro is, which its state says.
 				$reasons[] = 'block_missing:' . $name;
 			}
 		}
 
-		foreach ( $pattern['requires']['plugins'] as $plugin => $constraint ) {
+		foreach ( $requires['plugins'] as $plugin => $constraint ) {
 			if ( ! $this->plugin_available( $plugin, $constraint ) ) {
 				$reasons[] = 'plugin_missing:' . $plugin;
 			}
 		}
-		if ( '' !== $pattern['requires']['lite'] && ! self::satisfies( WPMOZO_BNA_VERSION, $pattern['requires']['lite'] ) && ! in_array( 'lite_outdated', $reasons, true ) ) {
-			$reasons[] = 'lite_outdated';
-		}
-		if ( '' !== $pattern['requires']['wp'] && ! self::satisfies( get_bloginfo( 'version' ), $pattern['requires']['wp'] ) ) {
+		if ( '' !== $requires['wp'] && ! self::satisfies( get_bloginfo( 'version' ), $requires['wp'] ) ) {
 			$reasons[] = 'wp_outdated';
 		}
 
@@ -327,8 +399,39 @@ final class Mozo_Bna_Library {
 
 		return array(
 			'state'   => $state,
-			'reasons' => $reasons,
+			'reasons' => self::sort_reasons( $reasons ),
 		);
+	}
+
+	/**
+	 * Reasons in REASON_ORDER, keeping the original order within one rank.
+	 *
+	 * @param string[] $reasons Reason codes.
+	 * @return string[]
+	 */
+	public static function sort_reasons( $reasons ) {
+		$ranked = array();
+		foreach ( array_values( $reasons ) as $index => $reason ) {
+			$colon = strpos( $reason, ':' );
+			$code  = false === $colon ? $reason : substr( $reason, 0, $colon );
+			$rank  = array_search( false === $colon ? $code : $code . ':', self::REASON_ORDER, true );
+			if ( false === $rank ) {
+				$rank = array_search( $code, self::REASON_ORDER, true );
+			}
+			$ranked[] = array( false === $rank ? count( self::REASON_ORDER ) : $rank, $index, $reason );
+		}
+		sort( $ranked );
+		return array_values( array_unique( array_column( $ranked, 2 ) ) );
+	}
+
+	/**
+	 * The ":x.y.z" detail of a version reason, from a constraint such as "1.11.0" or ">=1.11.0".
+	 *
+	 * @param string $constraint Constraint.
+	 * @return string Empty when the constraint holds no plain version.
+	 */
+	private static function version_detail( $constraint ) {
+		return preg_match( '/(\d+(?:\.\d+){0,2})\s*$/', $constraint, $match ) ? ':' . $match[1] : '';
 	}
 
 	/**
@@ -355,8 +458,7 @@ final class Mozo_Bna_Library {
 			} catch ( Throwable $e ) {
 				$answer = null;
 			}
-			$known = array( 'entitled', 'license_inactive', 'license_expired', 'license_revoked' );
-			if ( is_array( $answer ) && isset( $answer['state'] ) && in_array( $answer['state'], $known, true ) ) {
+			if ( is_array( $answer ) && isset( $answer['state'] ) && in_array( $answer['state'], self::ENTITLEMENT_STATES, true ) ) {
 				$state = array(
 					'state'  => $answer['state'],
 					'manage' => ! empty( $answer['manage'] ),
@@ -465,6 +567,78 @@ final class Mozo_Bna_Library {
 				'access'    => 'free',
 			)
 		);
+	}
+
+	/**
+	 * Register the Pro catalog as a teaser when Pro registered no source: Pro isn't installed, isn't
+	 * active, or is too old to have a library source. The CDN serves the Pro catalog and previews
+	 * without a licence, so Lite-only sites see every Pro pattern as a locked card with its preview.
+	 * The teaser never fetches content (analyse() skips premium sources that aren't entitled, and the
+	 * CDN refuses Pro content without a licence), and its entitlement is never `entitled`.
+	 *
+	 * @param Mozo_Bna_Library_Registry $registry Registry.
+	 */
+	private function register_pro_teaser( $registry ) {
+		$registry->register_source(
+			self::PRO_SOURCE,
+			array(
+				'contract'    => Mozo_Bna_Library_Registry::CONTRACT,
+				'label'       => __( 'Pro', 'wpmozo-blocks-and-addons' ),
+				'version'     => '',
+				'url'         => self::cdn_url() . self::CDN_SLUG . '/patterns/pro/',
+				'remote'      => array(
+					'endpoint' => self::cdn_url() . 'index.php',
+					'slug'     => self::CDN_SLUG,
+					'source'   => self::PRO_SOURCE,
+				),
+				'access'      => 'pro',
+				'entitlement' => array( __CLASS__, 'teaser_entitlement' ),
+			)
+		);
+	}
+
+	/**
+	 * Entitlement of the Pro teaser: why this site has no Pro source. `manage` says whether this user
+	 * can fix it (install, activate or update plugins).
+	 *
+	 * @return array { state: string, manage: bool }
+	 */
+	public static function teaser_entitlement() {
+		if ( defined( 'WPMOZO_BNA_PRO_VERSION' ) ) {
+			// Active, but registered no source: a Pro from before the library, or one that can't use this Lite.
+			return array(
+				'state'  => 'pro_outdated',
+				'manage' => current_user_can( 'update_plugins' ),
+			);
+		}
+		if ( self::pro_installed() ) {
+			return array(
+				'state'  => 'pro_inactive',
+				'manage' => current_user_can( 'activate_plugins' ),
+			);
+		}
+		return array(
+			'state'  => 'pro_missing',
+			'manage' => current_user_can( 'install_plugins' ),
+		);
+	}
+
+	/**
+	 * Whether Pro is installed (active or not), found by its file name or text domain so a renamed
+	 * plugin folder still counts.
+	 *
+	 * @return bool
+	 */
+	public static function pro_installed() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		foreach ( get_plugins() as $file => $plugin ) {
+			if ( 'wpmozo-blocks-and-addons-pro.php' === basename( $file ) || ( isset( $plugin['TextDomain'] ) && 'wpmozo-blocks-and-addons-pro' === $plugin['TextDomain'] ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

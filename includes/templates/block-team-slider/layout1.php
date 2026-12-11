@@ -20,6 +20,10 @@ $helpers = new Mozo_Bna_Helpers();
 // Attributes.
 $name_level        = $attributes['nameLevel'] ?? 'h2';
 $designation_level = $attributes['designationLevel'] ?? 'h4';
+// Both levels are printed as tag names: whitelist them (esc_html() does not stop e.g. `h2 onmouseover=…`).
+$allowed_tags      = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span' );
+$name_level        = in_array( $name_level, $allowed_tags, true ) ? $name_level : 'h2';
+$designation_level = in_array( $designation_level, $allowed_tags, true ) ? $designation_level : 'h4';
 $show_designation  = boolval( $attributes['showDesignation'] ) ?? true;
 $show_short_desc   = boolval( $attributes['showShortDesc'] ) ?? true;
 

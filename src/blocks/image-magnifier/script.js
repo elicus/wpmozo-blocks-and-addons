@@ -1,3 +1,4 @@
+import $ from 'jquery';
 ( function ( $ ) {
     $( ".wpmozo-bna-image-magnifier-wrapper" ).each( function() {
 

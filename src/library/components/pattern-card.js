@@ -10,7 +10,7 @@ import Thumbnail from './thumbnail';
 import { reasonMessage } from '../messages';
 
 function PatternCard(
-	{ pattern, categoryLabel, onPreview, onInsert, isInserting, manage },
+	{ pattern, categoryLabel, onPreview, onInsert, isInserting, manage, links },
 	ref
 ) {
 	const { state, reasons } = pattern.availability;
@@ -53,7 +53,7 @@ function PatternCard(
 				<p className="wpmozo-library__card-meta">{ categoryLabel }</p>
 				{ state !== 'available' && (
 					<p className="wpmozo-library__card-reason">
-						{ reasonMessage( reasons[ 0 ] || '', manage ) }
+						{ reasonMessage( reasons[ 0 ] || '', manage, links ) }
 					</p>
 				) }
 				<div className="wpmozo-library__card-actions">

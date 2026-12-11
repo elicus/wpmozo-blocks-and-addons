@@ -15,6 +15,59 @@ if ( 'cli' !== PHP_SAPI && ! defined( 'WPMOZO_PL_TOOL_TEST' ) ) {
 require_once __DIR__ . '/library-files.php';
 
 /**
+ * The plain version in a constraint such as "1.11.0" or ">=1.11"; null when there is none.
+ *
+ * @param string|null $constraint Constraint.
+ * @return string|null
+ */
+function wpmozo_pl_constraint_version( $constraint ) {
+	return is_string( $constraint ) && preg_match( '/(\d+(?:\.\d+){0,2})\s*$/', $constraint, $match ) ? $match[1] : null;
+}
+
+/**
+ * The Lite and Pro releases a pattern needs: the highest `since` in block-versions.json among the
+ * WPMozo blocks it uses, raised by an explicit <lite>/<pro> in pattern.xml. A value no higher than
+ * the map's `floor` is left out (every site with the library meets it).
+ *
+ * @param array    $map      Decoded block-versions.json.
+ * @param string[] $blocks   Block names the content uses.
+ * @param array    $explicit { lite: ?string, pro: ?string } from pattern.xml.
+ * @param string   $access   'free' or 'pro'.
+ * @param callable $fail     Problem reporter: fn( string $message ).
+ * @return array { lite: string, pro: string } Empty strings for no requirement.
+ */
+function wpmozo_pl_required_versions( $map, $blocks, $explicit, $access, $fail ) {
+	$need = array(
+		'lite' => wpmozo_pl_constraint_version( $explicit['lite'] ),
+		'pro'  => wpmozo_pl_constraint_version( $explicit['pro'] ),
+	);
+	foreach ( $blocks as $block ) {
+		if ( 0 !== strpos( $block, 'wpmozo/' ) ) {
+			continue;
+		}
+		if ( ! isset( $map['blocks'][ $block ]['plugin'], $map['blocks'][ $block ]['since'] ) || ! array_key_exists( $map['blocks'][ $block ]['plugin'], $need ) ) {
+			$fail( "$block isn't in tools/pattern-library/block-versions.json: add it with its plugin and the release that first ships it" );
+			continue;
+		}
+		$plugin = $map['blocks'][ $block ]['plugin'];
+		if ( 'pro' === $plugin && 'pro' !== $access ) {
+			$fail( "$block is a Pro block: a free pattern can't use it" );
+		}
+		if ( null === $need[ $plugin ] || version_compare( $map['blocks'][ $block ]['since'], $need[ $plugin ], '>' ) ) {
+			$need[ $plugin ] = $map['blocks'][ $block ]['since'];
+		}
+	}
+	if ( null !== $need['pro'] && 'pro' !== $access ) {
+		$fail( 'a free pattern can\'t require WPMozo Pro' );
+	}
+	foreach ( $need as $plugin => $version ) {
+		$floor           = isset( $map['floor'][ $plugin ] ) ? $map['floor'][ $plugin ] : '0';
+		$need[ $plugin ] = null !== $version && version_compare( $version, $floor, '>' ) ? $version : '';
+	}
+	return $need;
+}
+
+/**
  * Check every patterns/<slug>/pattern.xml of a source and write (or, with $check, compare)
  * catalog.json and data/strings.php. See compile.php for the checks.
  *
@@ -80,6 +133,13 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check, $boot
 		if ( ! isset( $entry['sha256'] ) || $hash !== $entry['sha256'] || ! isset( $entry['bytes'] ) || filesize( $file ) !== $entry['bytes'] ) {
 			$fail( $library . 'data/media.json', "media $key: \"sha256\" must be \"$hash\" and \"bytes\" " . filesize( $file ) );
 		}
+	}
+
+	// Which plugin owns each block, and since which release (requires.lite / requires.pro).
+	$versions = wpmozo_pl_read_json( dirname( __DIR__ ) . '/block-versions.json', $error );
+	if ( null === $versions || ! isset( $versions['blocks'] ) || ! is_array( $versions['blocks'] ) ) {
+		$fail( dirname( __DIR__ ) . '/block-versions.json', null === $versions ? $error : 'no "blocks" map' );
+		$versions = array( 'blocks' => array() );
 	}
 
 	$schema = dirname( __DIR__ ) . '/schema/pattern.xsd';
@@ -207,14 +267,30 @@ function wpmozo_pl_compile( $source, $library, $lite, $textdomain, $check, $boot
 		foreach ( $xp->query( '/pattern/requires/plugin' ) as $node ) {
 			$plugins[ $node->getAttribute( 'slug' ) ] = trim( $node->textContent );
 		}
-		if ( $plugins || null !== $text( '/pattern/requires/wordpress' ) || null !== $text( '/pattern/requires/lite' ) ) {
+		$declared = $list( '/pattern/requires/blocks/block' );
+		$need     = wpmozo_pl_required_versions(
+			$versions,
+			array_unique( $declared ),
+			array(
+				'lite' => $text( '/pattern/requires/lite' ),
+				'pro'  => $text( '/pattern/requires/pro' ),
+			),
+			$access,
+			function ( $message ) use ( $fail, $where ) {
+				$fail( $where, $message );
+			}
+		);
+		if ( $plugins || null !== $text( '/pattern/requires/wordpress' ) || '' !== $need['lite'] || '' !== $need['pro'] ) {
 			$entry['requires'] = array(
 				'plugins' => (object) $plugins,
-				'lite'    => (string) $text( '/pattern/requires/lite' ),
-				'wp'      => (string) $text( '/pattern/requires/wordpress' ),
+				'lite'    => $need['lite'],
 			);
+			// Only when set, so catalogs without a Pro requirement keep their shape.
+			if ( '' !== $need['pro'] ) {
+				$entry['requires']['pro'] = $need['pro'];
+			}
+			$entry['requires']['wp'] = (string) $text( '/pattern/requires/wordpress' );
 		}
-		$declared = $list( '/pattern/requires/blocks/block' );
 
 		// Checks the schema can't express.
 		if ( $slug !== $entry['slug'] ) {

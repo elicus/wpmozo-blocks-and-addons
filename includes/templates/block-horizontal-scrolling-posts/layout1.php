@@ -41,9 +41,13 @@ if ( ! empty( $attributes['showFeaturedImage'] ) && has_post_thumbnail( $post_id
 	);
 }
 
+// The title level is printed as a tag name: whitelist it (esc_attr() does not stop e.g. `h2 onmouseover=…`).
+$title_level = $attributes['nameHeadingLevel'] ?? 'h2';
+$title_level = in_array( $title_level, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span' ), true ) ? $title_level : 'h2';
+
 $post_title = sprintf(
 	'<%1$s class="wpmozo_horizontal_scrolling_post_title"><a href="%2$s">%3$s</a></%1$s>',
-	esc_attr( $attributes['nameHeadingLevel'] ),
+	$title_level,
 	esc_url( get_permalink( $post_id ) ),
 	esc_html( get_the_title( $post_id ) )
 );

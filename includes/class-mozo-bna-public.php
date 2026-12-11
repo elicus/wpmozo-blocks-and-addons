@@ -90,6 +90,18 @@ class Mozo_Bna_Public {
 			return;
 		}
 
+		// Visitors can call this action, so only a team member they could view on the site is returned:
+		// published (or private for a user who may read it) and not behind a password.
+		$member = get_post( $id );
+		if (
+			! $member
+			|| 'wpmozoae-team-member' !== $member->post_type
+			|| ! ( 'publish' === $member->post_status || ( 'private' === $member->post_status && current_user_can( 'read_post', $member->ID ) ) )
+			|| post_password_required( $member )
+		) {
+			return;
+		}
+
 		$valid_heading_tag = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
 		if ( ! in_array( $popup_name_level, $valid_heading_tag, true ) ) {
 			$popup_name_level = esc_html( 'h2' );

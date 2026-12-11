@@ -1,3 +1,4 @@
+import $ from 'jquery';
 jQuery('.wpmozo-bna-before-after-image-wrapper').each( function( key, el ) {
     let $this         = jQuery( this ),
         before_label  = $this.data('before-label'),

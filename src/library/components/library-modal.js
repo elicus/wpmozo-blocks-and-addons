@@ -106,6 +106,9 @@ export default function LibraryModal() {
 	);
 	const licenseUrl = proSource?.links?.license || '';
 	const manage = !! licenseUrl;
+	const links = catalog?.context?.links || {};
+	// Lite's teaser lists Pro patterns when Pro has no source; only Pro's own source adds patterns.
+	const hasProSource = !! proSource && ! proSource.teaser;
 	const hasPro = !! catalog?.patterns.some(
 		( item ) => item.access === 'pro'
 	);
@@ -154,7 +157,7 @@ export default function LibraryModal() {
 				}
 			);
 		} catch ( error ) {
-			const message = insertErrorMessage( error );
+			const message = insertErrorMessage( error, links );
 			setInsertError( message );
 			speak( message, 'assertive' );
 		} finally {
@@ -208,6 +211,7 @@ export default function LibraryModal() {
 				categories={ labels }
 				insertingId={ insertingId }
 				manage={ manage }
+				links={ links }
 				cardRefs={ cardRefs }
 				onPreview={ openPreview }
 				onInsert={ insert }
@@ -215,7 +219,7 @@ export default function LibraryModal() {
 					source !== 'pro' && (
 						<UpsellCard
 							context={ catalog.context }
-							hasPremiumSource={ !! proSource }
+							hasPremiumSource={ hasProSource }
 						/>
 					)
 				}
@@ -233,10 +237,7 @@ export default function LibraryModal() {
 			headerActions={
 				previewPattern ? (
 					<Button icon={ arrowLeft } onClick={ closePreview }>
-						{ __(
-							'Back to patterns',
-							'wpmozo-blocks-and-addons'
-						) }
+						{ __( 'Back to patterns', 'wpmozo-blocks-and-addons' ) }
 					</Button>
 				) : null
 			}
@@ -279,6 +280,7 @@ export default function LibraryModal() {
 								labels[ previewPattern.category ] || ''
 							}
 							manage={ manage }
+							links={ links }
 							licenseUrl={ licenseUrl }
 							isInserting={ insertingId === previewPattern.id }
 							onInsert={ () => insert( previewPattern ) }

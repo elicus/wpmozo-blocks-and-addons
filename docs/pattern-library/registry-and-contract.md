@@ -107,6 +107,8 @@ add_action( 'wpmozo_bna_library_register_sources', function ( $registry ) {
 
 `register_source()` returns `true` or a `WP_Error`.
 
+**Pro teaser (PL-D40):** after the action, when no `pro` source is registered, Lite registers one itself: the same CDN catalog and previews, `access` `pro`, and an entitlement that answers `pro_missing` (Pro not installed), `pro_inactive` (installed, not active) or `pro_outdated` (active, but registered no source). Pro registers first when it can, so the teaser never replaces it (`duplicate`). The teaser never fetches content.
+
 **Refusals:**
 
 | Code | When |
@@ -121,7 +123,7 @@ add_action( 'wpmozo_bna_library_register_sources', function ( $registry ) {
 
 **Entitlement callback:**
 - **Called with:** `array( 'user_id' => int )`.
-- **Returns:** `array( 'state' => 'entitled'|'license_inactive'|'license_expired'|'license_revoked', 'manage' => bool )`. Any other key is ignored (an older add-on's `cutoff` included).
+- **Returns:** `array( 'state' => 'entitled'|'license_inactive'|'license_expired'|'license_revoked', 'manage' => bool )`. Any other key is ignored (an older add-on's `cutoff` included). The states `pro_missing`, `pro_inactive` and `pro_outdated` are also accepted; only Lite's own teaser source uses them.
 - **Called once per request.** Anything else, or an exception, locks the source (`entitlement_unavailable`).
 - **Only `entitled` allows inserting** (PL-D34, since 2026-11-19). Every other state locks every pattern of the source, whatever its `published` date; previews stay available. Until 2026-11-18 an expired state with a `cutoff` kept older patterns available; that rule is removed.
 
@@ -212,6 +214,8 @@ The content analysis is cached in a transient per source. The cache key includes
 **Rules for sources, learned in the 2026-11-05 audit** ([known-issues.md](known-issues.md)):
 - **Map keys are shared contract.** Another source may use Lite's map keys (Pro patterns use Lite icons). Released keys are never removed or renamed; a pattern that needs a key added in a newer Lite declares `requires.lite`.
 - **Block attributes follow the same rule:** a pattern that uses a block attribute added in a newer Lite declares `requires.lite`, because the catalog can't see attributes (the importer refuses unknown ones at insert).
+- **`requires.lite` and `requires.pro` are computed (PL-D40).** `compile.php` takes the highest `since` in `tools/pattern-library/block-versions.json` among the pattern's WPMozo blocks, raised by a `<lite>` or `<pro>` in `pattern.xml`, and leaves the value out when it is no higher than the map's `floor` (the first release with the library). A `wpmozo/*` block missing from the map, a Pro block in a free pattern, or a free pattern that needs Pro fails the compile. `<lite>`/`<pro>` in `pattern.xml` are needed only for what the map can't see, such as a new map key.
+- **Unknown requirements (PL-D40):** a `requires` key Lite doesn't know makes the pattern `lite_outdated`. A later release may add a requirement type; older Lite versions then show "update" instead of ignoring it.
 - **Contract and schema negotiation:** an add-on that needs a newer source contract or metadata schema checks `supports( 'library', N )` first and otherwise registers with what Lite supports. Pattern metadata is static data compiled into `catalog.json`, so a pattern can't choose its `schema` at runtime. Lite refuses a contract it doesn't know and hides patterns with a newer schema.
 - **Entitlement states:** only the four documented states. Anything else locks the source on that Lite version.
 

@@ -170,9 +170,10 @@ final class Mozo_Bna_Library_Rest {
 				'access' => $source['access'],
 			);
 			if ( 'pro' === $source['access'] ) {
-				$entitlement   = $this->library->entitlement( $source['id'] );
-				$item['state'] = $entitlement['state'];
-				$item['links'] = $entitlement['manage'] ? $source['links'] : array();
+				$entitlement    = $this->library->entitlement( $source['id'] );
+				$item['state']  = $entitlement['state'];
+				$item['links']  = $entitlement['manage'] ? $source['links'] : array();
+				$item['teaser'] = Mozo_Bna_Library::PRO_SOURCE === $source['id'] && $this->library->is_pro_teaser();
 			}
 			$sources[] = $item;
 		}
@@ -188,6 +189,11 @@ final class Mozo_Bna_Library_Rest {
 				'pro'                 => $this->pro_context( $registry ),
 				'links'               => array(
 					'pro_upgrade' => isset( $lite_links['pro-upgrade'] ) && is_string( $lite_links['pro-upgrade'] ) ? esc_url_raw( $lite_links['pro-upgrade'] ) : '',
+					// Only for users who can act on them; the notices say "ask your administrator" otherwise.
+					'updates'     => current_user_can( 'update_plugins' ) ? admin_url( 'update-core.php' ) : '',
+					'plugins'     => current_user_can( 'activate_plugins' ) ? admin_url( 'plugins.php' ) : '',
+					// The WPMozo settings page, where blocks are turned on and off (block_disabled).
+					'settings'    => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=wpmozo-blocks-and-addons' ) : '',
 				),
 			),
 			'sources'    => $sources,
@@ -230,7 +236,7 @@ final class Mozo_Bna_Library_Rest {
 		if ( 'locked' === $availability['state'] ) {
 			return new WP_Error(
 				'wpmozo_library_locked',
-				__( 'This pattern needs WPMozo Pro with an activated licence.', 'wpmozo-blocks-and-addons' ),
+				__( 'This pattern needs WPMozo Pro, active and with an activated licence.', 'wpmozo-blocks-and-addons' ),
 				array(
 					'status'  => 403,
 					'reasons' => $availability['reasons'],
@@ -351,24 +357,11 @@ final class Mozo_Bna_Library_Rest {
 	 * @return array
 	 */
 	private function pro_context( $registry ) {
-		$installed = null;
-		if ( current_user_can( 'activate_plugins' ) ) {
-			// Found by its file name or text domain, so a renamed plugin folder still counts.
-			if ( ! function_exists( 'get_plugins' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			}
-			$installed = false;
-			foreach ( get_plugins() as $file => $plugin ) {
-				if ( 'wpmozo-blocks-and-addons-pro.php' === basename( $file ) || ( isset( $plugin['TextDomain'] ) && 'wpmozo-blocks-and-addons-pro' === $plugin['TextDomain'] ) ) {
-					$installed = true;
-					break;
-				}
-			}
-		}
+		$installed = current_user_can( 'activate_plugins' ) ? Mozo_Bna_Library::pro_installed() : null;
 		return array(
 			'active'    => defined( 'WPMOZO_BNA_PRO_VERSION' ),
 			'version'   => defined( 'WPMOZO_BNA_PRO_VERSION' ) ? WPMOZO_BNA_PRO_VERSION : null,
-			'source'    => null !== $registry->get_source( 'pro' ),
+			'source'    => null !== $registry->get_source( Mozo_Bna_Library::PRO_SOURCE ) && ! $this->library->is_pro_teaser(),
 			'installed' => $installed,
 		);
 	}

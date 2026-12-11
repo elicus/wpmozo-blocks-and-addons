@@ -154,7 +154,10 @@
 					<xs:complexType>
 						<xs:sequence>
 							<xs:element name="wordpress" type="constraint" minOccurs="0"/>
+							<!-- Optional floors. compile.php raises them from block-versions.json, so set one only
+							     when a pattern needs a later release than its blocks say. -->
 							<xs:element name="lite" type="constraint" minOccurs="0"/>
+							<xs:element name="pro" type="constraint" minOccurs="0"/>
 							<xs:element name="plugin" minOccurs="0" maxOccurs="unbounded">
 								<xs:complexType>
 									<xs:simpleContent>

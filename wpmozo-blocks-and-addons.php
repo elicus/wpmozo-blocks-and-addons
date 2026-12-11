@@ -11,7 +11,7 @@
  * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor.
  * It provides a variety of blocks to help you create interactive content in WordPress.
  * Version:           1.9.2
- * Requires at least: 6.3
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Elicus
  * Author URI:        https://elicus.com
@@ -99,15 +99,15 @@ function create_block_wpmozo_blocks_and_addons_block_init() {
 	 * Added to WordPress 6.7 to improve the performance of block type registration.
 	 */
 	if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
-		wp_register_block_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+		wp_register_block_metadata_collection( __DIR__ . '/build/blocks', __DIR__ . '/build/blocks-manifest.php' );
 	}
 	/**
-	 * Registers the block type(s) in the `blocks-manifest.php` file.
+	 * Registers the block type(s) in the `blocks-manifest.php` file. The blocks are built into
+	 * build/blocks/{block}, the same folder the 6.8 branch above uses.
 	 */
-	$manifest_data   = require __DIR__ . '/build/blocks-manifest.php';
-	$disabled_blocks = Mozo_Bna_Blocks_And_Addons::get_deactivate_blocks();
+	$manifest_data = require __DIR__ . '/build/blocks-manifest.php';
 	foreach ( array_keys( $manifest_data ) as $block_type ) {
-		register_block_type( __DIR__ . "/build/{$block_type}" );
+		register_block_type( __DIR__ . "/build/blocks/{$block_type}" );
 	}
 }
 

@@ -807,3 +807,18 @@ Decision PL-D38 (owner, 2026-11-26): every pattern's content is plain `patterns/
 **Browser:** **LocalWP** (WordPress 7.1.5, PHP 8.2.23, nginx 1.26.1; both working trees; administrator): a test post with patterns inserted earlier stayed valid after the switch (62 blocks); the library window listed 2 free and 2 premium patterns with every thumbnail; the premium Preview showed its full image and details; 2 premium and 1 free pattern were inserted (136 blocks in the post, none invalid; content images from both plugins load); saved and reloaded unchanged; the front end showed every content image and no PHP error. A published post and a page were unchanged afterwards. The console showed only known block issues (on hold); `debug.log` only a known warning from a stale add-on block build. **WordPress 7.1.3 / PHP 8.2 and 6.8.11 / PHP 7.4** (temporary offline Playground sites from the test harness, stopped afterwards): on each, the library window listed the 4 patterns with their thumbnails, a premium Preview worked, 1 free and 2 premium patterns were inserted (62 blocks, none invalid), saved and reloaded unchanged, and the front end showed every content image with no PHP error. With the test licence removed, both premium patterns were locked in the catalog and at the content route (403, no markup), the window showed the activation message and Insert only for the free patterns, and the inserted premium blocks stayed valid. No fatal error and no network connection. On these two sites the library buttons were triggered with DOM clicks (coordinate clicks were unreliable in the scaled browser pane); on LocalWP real mouse clicks were used. **Not repeated in the browser this time:** the expired, revoked and "can't be checked" states (the `entitlement` and the add-on's `status` suites cover every state on both pairs; the content format doesn't change how entitlement is decided); other browsers; non-administrator roles.
 
 **Temporary limitation (stated in PL-D38):** a premium add-on's bundled `content.json` is as readable as the plugin that ships it (its zip and its folder; a web server serves it as a static file). Inserting premium patterns still requires the entitlement at the content route. Remote delivery is planned to replace the bundled files.
+
+## Version gating and Pro teaser (PL-D40), 2026-12-10
+
+Run on the LocalWP site from the command line (Lite 1.9.2 and Pro 1.1.0 working trees, PHP 8.5; the site's web server was down, so CDN requests were answered from disk). The Playground suites were not run: this machine has no Playground CLI, and they predate CDN delivery ([tests README](../../tools/pattern-library/tests/README.md), "Local tests").
+
+| Check | Result |
+|---|---|
+| `tests/local/version-gating.php` (5 scenarios: Pro not installed, inactive, without the library, unlicensed, licensed; a turned-off block in each) | 104/104 |
+| `tests/local/compile-requires.php` | 16/16 |
+| `wp-scripts test-unit-js src/library` | 33/33 |
+| `compile.php --check`, Lite and Pro CDN catalogs | Pass, unchanged |
+
+- **The local test detects regressions:** with the reason order swapped and the teaser's `block_missing` filter removed, 13 of its checks failed.
+- **Not checked:** the editor UI in a browser (cards, preview button, upsell card) and PHP 7.4.
+- **Lint:** PHPCS (WordPress) clean on the changed library classes; ESLint couldn't load in this checkout (`@typescript-eslint` plugin error, unrelated to the change).

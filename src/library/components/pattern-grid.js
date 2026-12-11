@@ -14,6 +14,7 @@ export default function PatternGrid( {
 	categories,
 	insertingId,
 	manage,
+	links,
 	cardRefs,
 	onPreview,
 	onInsert,
@@ -61,6 +62,7 @@ export default function PatternGrid( {
 						pattern={ pattern }
 						categoryLabel={ categories[ pattern.category ] || '' }
 						manage={ manage }
+						links={ links }
 						isInserting={ insertingId === pattern.id }
 						onPreview={ () => onPreview( pattern.id ) }
 						onInsert={ () => onInsert( pattern ) }

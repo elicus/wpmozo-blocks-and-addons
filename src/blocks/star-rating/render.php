@@ -13,6 +13,10 @@
  * @var string $content Saved block markup.
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! function_exists( 'wpmozo_bna_star_rating_icon_svg' ) ) {
 	/**
 	 * SVG markup of one rating icon, read once per request.
