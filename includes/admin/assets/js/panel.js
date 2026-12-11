@@ -87,14 +87,6 @@ jQuery( document ).ready( function ( $ ) {
 		}
 	);
 
-	// Without the Pro plugin active, Pro-only blocks cannot be toggled.
-	$( 'body .wpmozo_bna_panel_wrapper:not(.proactive) .wpmozo_pro' ).each(
-		function () {
-			$( this ).find( '.wpmozo_bna_panel_checkbox' ).prop( 'disabled', true );
-			$( this ).find( '.wpmozo_toggle_slider' ).prop( 'disabled', true );
-		}
-	);
-
 	// Save the settings of the active section via AJAX.
 	$( document ).on( 'click', '.wpmozo_bna_panel_save_options', function ( event ) {
 		event.preventDefault();
