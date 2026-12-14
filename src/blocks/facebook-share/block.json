@@ -17,7 +17,7 @@
 		"className": { "type": "string" },
 
 		"fbAppId": { "type": "string" },
-		"pageURL": { "type": "string", "default": "https://wpmozoblocks.com/" },
+		"pageURL": { "type": "string", "default": "" },
 		"lazyLoading": { "type": "boolean", "default": false },
 
 		"buttonLayout": { "type": "string", "default": "button" },

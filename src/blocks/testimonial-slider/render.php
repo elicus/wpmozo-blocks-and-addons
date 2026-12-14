@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'testimonial_slider_render_callback' ) ) {
-	function testimonial_slider_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_testimonial_slider_render_callback' ) ) {
+	function wpmozo_bna_testimonial_slider_render_callback( $attributes ) {
 
 		$helpers = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
-		$layout              = $attributes['layout'] ?? 'layout1';
+		$layout              = Mozo_Bna_Helpers::sanitize_layout( $attributes['layout'] ?? 'layout1' );
 		$posts_to_show       = $attributes['postsToShow'] ?? 5;
 		$post_order          = $attributes['postOrder'] ?? 'DESC';
 		$post_order_by       = $attributes['postOrderBy'] ?? 'date';
@@ -27,6 +27,8 @@ if ( ! function_exists( 'testimonial_slider_render_callback' ) ) {
 		);
 		if ( is_user_logged_in() ) {
 			$query_args['post_status'] = array( 'publish', 'private' );
+			// Private posts only for users who may read them (authors see their own).
+			$query_args['perm'] = 'readable';
 		}
 		if ( ! empty( $includes_categories ) ) {
 			$query_args['tax_query'] = array( array(
@@ -295,4 +297,4 @@ if ( ! function_exists( 'testimonial_slider_render_callback' ) ) {
 	}
 }
 
-echo testimonial_slider_render_callback( $attributes );
+echo wp_kses( wpmozo_bna_testimonial_slider_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );

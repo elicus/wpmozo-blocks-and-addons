@@ -5,8 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'advanced_button_generate_dynamic_style' ) ) {
-	function advanced_button_generate_dynamic_style( $attrs ) {
+if ( ! function_exists( 'wpmozo_bna_advanced_button_generate_dynamic_style' ) ) {
+	function wpmozo_bna_advanced_button_generate_dynamic_style( $attrs ) {
 
 		if ( empty( $attrs['ID'] ) ) {
 			return '';

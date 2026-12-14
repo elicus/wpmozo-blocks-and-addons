@@ -114,7 +114,7 @@ class Mozo_Bna_Admin {
 			return;
 		}
 		// if current user can not edit the post.
-		if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -150,7 +150,7 @@ class Mozo_Bna_Admin {
 			return;
 		}
 		// if current user can not edit the post.
-		if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
@@ -187,7 +187,7 @@ class Mozo_Bna_Admin {
 			$existing_values_array = !empty($existing_values) ? array_map('trim', explode(',', $existing_values)) : array();
 
 			// Prepare new arrays by appending $_POST values
-			$skills_input = isset($_POST['wpmozo_ae_team_member_skills']) && is_array($_POST['wpmozo_ae_team_member_skills']) ? $_POST['wpmozo_ae_team_member_skills'] : array();
+			$skills_input = map_deep( wp_unslash( $_POST['wpmozo_ae_team_member_skills'] ), 'sanitize_text_field' );
 
 			$new_titles_array = array();
 			$new_values_array = array();
@@ -241,7 +241,7 @@ class Mozo_Bna_Admin {
 			return;
 		}
 		// if current user can not edit the post.
-		if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 

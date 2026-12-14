@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'masonry_gallery_render_callback' ) ) {
-	function masonry_gallery_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_masonry_gallery_render_callback' ) ) {
+	function wpmozo_bna_masonry_gallery_render_callback( $attributes ) {
 
 		$helpers = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
@@ -80,4 +80,4 @@ if ( ! function_exists( 'masonry_gallery_render_callback' ) ) {
 		return $render_output;
 	}
 }
-echo masonry_gallery_render_callback( $attributes );
+echo wp_kses( wpmozo_bna_masonry_gallery_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );

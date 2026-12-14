@@ -117,10 +117,11 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 			WPMOZO_BNA_VERSION
 		);
 
+		// imagesLoaded ships with WordPress: this handle only loads the core copy (kept for blocks and Pro that use it).
 		wp_register_script(
 			$this->plugin_name . '-imagesloaded-script',
-			WPMOZO_BNA_ASSETS_DIR_URL . 'js/vendors/imagesloaded.pkgd.js',
-			array( 'jquery' ),
+			false,
+			array( 'jquery', 'imagesloaded' ),
 			WPMOZO_BNA_VERSION,
 			true
 		);
@@ -265,7 +266,6 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 		$all_options = array(
 			'placeholderImg' => WPMOZO_BNA_ASSETS_DIR_URL . 'images/placeholder.webp',
 			'icons'          => $icons,
-			'url'            => rest_url( 'wpmozo/v1/save-dynamic-style' ),
 			'assets_url'     => WPMOZO_BNA_ASSETS_DIR_URL,
 			'themeName' 	 => wp_get_theme()->get( 'Name' ),
 			'wordCountType'  => wp_get_word_count_type()
@@ -400,8 +400,13 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 		{
 			wp_enqueue_style( $this->plugin_name . '-plugins' );
 		}
+		// Meta boxes of the plugin's post types; media screens only with Pro, which adds attachment fields.
+		$metabox_post_types = array( 'wpmozoae-testimonial', 'wpmozoae-team-member', 'wpmozoae-portfolio' );
+		if ( defined( 'WPMOZO_BNA_PRO_VERSION' ) ) {
+			$metabox_post_types[] = 'attachment';
+		}
 		if ( isset( $screen->post_type ) && ( $screen->base === 'post' || $screen->base === 'upload' ) &&
-			( $screen->post_type === 'wpmozoae-testimonial' || $screen->post_type === 'wpmozoae-team-member' || $screen->post_type === 'wpmozoae-portfolio' || $screen->post_type === 'attachment' )
+			in_array( $screen->post_type, $metabox_post_types, true )
 		) {
 			wp_enqueue_script( $this->plugin_name . '-metaboxes' );
 			wp_enqueue_style( $this->plugin_name . '-metaboxes' );

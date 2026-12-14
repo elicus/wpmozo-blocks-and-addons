@@ -48,7 +48,7 @@ const Edit = ( props ) => {
 	// Get attributes.
 	const fbAppId      = attributes.fbAppId ?? '';
 	const buttonLayout = attributes.buttonLayout ?? '';
-	const pageURL      = attributes.pageURL ?? 'https://wpmozoblocks.com/';
+	const pageURL      = attributes.pageURL ?? '';
 	const lazyLoading  = attributes.lazyLoading ?? '';
 	const buttonSize   = attributes.buttonSize ?? 'small';
 
@@ -74,7 +74,7 @@ const Edit = ( props ) => {
 				{ ( fbAppId && '' !== fbAppId ) && (
 					<div className="fb-share-button"
 						data-fb-app={ fbAppId }
-						data-href={ pageURL }
+						data-href={ pageURL || undefined }
 						data-layout={ buttonLayout }
 						data-size={ buttonSize }
 						data-lazy={ lazyLoading }

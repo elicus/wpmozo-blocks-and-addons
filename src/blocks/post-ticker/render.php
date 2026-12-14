@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'post_ticker_render_callback' ) ) {
-	function post_ticker_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
+	function wpmozo_bna_post_ticker_render_callback( $attributes ) {
 
 		$helpers       = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
@@ -211,4 +211,7 @@ if ( ! function_exists( 'post_ticker_render_callback' ) ) {
 	}
 }
 
-echo post_ticker_render_callback( $attributes );
+// The ticker bar sets its initial animation-duration inline; allow it only while this block's markup is escaped.
+add_filter( 'safe_style_css', array( 'WPMOZO\\BNA\\Helpers\\Mozo_Bna_Block_Helpers', 'allow_animation_style' ) );
+echo wp_kses( wpmozo_bna_post_ticker_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );
+remove_filter( 'safe_style_css', array( 'WPMOZO\\BNA\\Helpers\\Mozo_Bna_Block_Helpers', 'allow_animation_style' ) );

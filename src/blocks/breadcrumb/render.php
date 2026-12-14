@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'breadcrumb_render_callback' ) ) {
-	function breadcrumb_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_breadcrumb_render_callback' ) ) {
+	function wpmozo_bna_breadcrumb_render_callback( $attributes ) {
 
 		$helpers       = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
@@ -31,7 +31,7 @@ if ( ! function_exists( 'breadcrumb_render_callback' ) ) {
 		$separator_icon_val = isset( $attributes['separatorIcon'] ) ? esc_attr( $attributes['separatorIcon'] ) : '';
 		$Seprator_Icon      = ( 'icon_separator' === $separator_type_val && '' !== $separator_icon_val ) ? '<span class="breadcrumb-home-icon"><i class="' . $separator_icon_val . '"></i></span>' : '';
 
-		$breadcrumb = traverse_breadcrumbs( $attributes );
+		$breadcrumb = wpmozo_bna_traverse_breadcrumbs( $attributes );
 
 		$breadcrumb_size = (int) esc_attr( count( $breadcrumb ) );
 		for ( $i = 0; $i < $breadcrumb_size; $i ++ ) {
@@ -248,8 +248,8 @@ if ( ! function_exists( 'breadcrumb_render_callback' ) ) {
 	}
 }
 
-if ( ! function_exists( 'traverse_breadcrumbs' ) ) {
-	function traverse_breadcrumbs( $args = array(), $conditional_tags = array(), $current_page = array() ) {
+if ( ! function_exists( 'wpmozo_bna_traverse_breadcrumbs' ) ) {
+	function wpmozo_bna_traverse_breadcrumbs( $args = array(), $conditional_tags = array(), $current_page = array() ) {
 		global $paged, $wp_query;
 		$defaults = array(
 			'homeLinkText' => '',
@@ -266,6 +266,7 @@ if ( ! function_exists( 'traverse_breadcrumbs' ) ) {
 				$home_link_text => get_home_url(),
 			);
 
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the REST "context" (editor preview); nothing is saved.
 			if ( is_singular() || ( defined( 'REST_REQUEST' ) && REST_REQUEST && isset( $_REQUEST['context'] ) && 'edit' === $_REQUEST['context'] ) ) {
 				$post_object = get_post( $page_id );
 				if ( $post_object instanceof WP_Post ) {
@@ -399,4 +400,4 @@ if ( ! function_exists( 'traverse_breadcrumbs' ) ) {
 	}
 }
 
-echo breadcrumb_render_callback( $attributes );
+echo wp_kses( wpmozo_bna_breadcrumb_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );

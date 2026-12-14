@@ -31,6 +31,43 @@ class Mozo_Bna_Helpers{
 	}
 
 	/**
+	 * Return a heading tag name from a block attribute, limited to h1-h6.
+	 *
+	 * Block attributes are saved by the user, so they must never be printed
+	 * as a tag name without checking them against a fixed list.
+	 *
+	 * @since 1.9.4
+	 *
+	 * @param mixed  $tag     Tag from the block attribute.
+	 * @param string $default Tag to use when $tag is not allowed.
+	 * @return string One of h1, h2, h3, h4, h5, h6.
+	 */
+	public static function sanitize_heading_tag( $tag, $default = 'h2' ) {
+		$allowed = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
+		$tag     = is_string( $tag ) ? strtolower( trim( $tag ) ) : '';
+
+		if ( in_array( $tag, $allowed, true ) ) {
+			return $tag;
+		}
+
+		return in_array( $default, $allowed, true ) ? $default : 'h2';
+	}
+
+	/**
+	 * Return a layout name from a block attribute, limited to the given list.
+	 *
+	 * @since 1.9.4
+	 *
+	 * @param mixed  $layout  Layout from the block attribute.
+	 * @param array  $allowed Allowed layout names.
+	 * @param string $default Layout to use when $layout is not allowed.
+	 * @return string
+	 */
+	public static function sanitize_layout( $layout, $allowed = array( 'layout1', 'layout2' ), $default = 'layout1' ) {
+		return ( is_string( $layout ) && in_array( $layout, $allowed, true ) ) ? $layout : $default;
+	}
+
+	/**
 	 * Count words, characters (excluding spaces),
 	 * or characters (including spaces).
 	 *

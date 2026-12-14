@@ -90,6 +90,20 @@ class Mozo_Bna_Public {
 			return;
 		}
 
+		// Only team members the visitor is allowed to see: published, or private and readable.
+		$member = get_post( $id );
+		if (
+			! $member ||
+			'wpmozoae-team-member' !== $member->post_type ||
+			post_password_required( $member ) ||
+			! (
+				'publish' === $member->post_status ||
+				( 'private' === $member->post_status && current_user_can( 'read_post', $member->ID ) )
+			)
+		) {
+			wp_send_json_error();
+		}
+
 		$valid_heading_tag = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
 		if ( ! in_array( $popup_name_level, $valid_heading_tag, true ) ) {
 			$popup_name_level = esc_html( 'h2' );
@@ -132,8 +146,9 @@ class Mozo_Bna_Public {
 		// Social Icons.
 		$social_icons = '';
 		$linkTarget = '';
-		if(isset($_POST['props']['social_icons_target']) && !empty($_POST['props']['social_icons_target'])){
-			$linkTarget = $_POST['props']['social_icons_target'];
+		if ( ! empty( $_POST['props']['social_icons_target'] ) ) {
+			// Already unslashed and sanitized in the defaults loop above.
+			$linkTarget = $social_icons_target;
 		}
 		if ( 'on' === $show_social_icons ) {
 			$social_icons .= $helpers::get_team_member_social( 'website', $wpmozo_ae_team_member_website, 'fas fa-globe', $linkTarget );
@@ -249,6 +264,61 @@ class Mozo_Bna_Public {
 
 
 	/**
+	 * Rebuild a saved wrapStyle attribute from validated parts.
+	 *
+	 * The editor saves wrapStyle as CSS for the block's own wrapper only
+	 * (see getWrapperProps() in src/common/utils.js):
+	 *   body .wpmozo-wrap-{ID}#block-{ID} { ... }
+	 *   body .wpmozo-wrap-{ID}#block-{ID}:hover,body .wpmozo-wrap-{ID}#block-{ID}.is_hover { ... }
+	 * Only those two rules are kept, and only declarations whose property name
+	 * and value are valid. Anything else in the saved string is dropped, so a
+	 * crafted attribute cannot add rules for other elements.
+	 *
+	 * @since 1.9.4
+	 *
+	 * @param mixed $wrap_style Saved wrapStyle attribute.
+	 * @param mixed $id         Block ID attribute.
+	 *
+	 * @return string Safe CSS, or an empty string.
+	 */
+	public static function sanitize_wrap_style( $wrap_style, $id ) {
+		if ( ! is_string( $wrap_style ) || '' === trim( $wrap_style ) || ! Mozo_Bna_Block_Helpers::is_valid_block_id( $id ) ) {
+			return '';
+		}
+
+		$base              = 'body .wpmozo-wrap-' . $id . '#block-' . $id;
+		$allowed_selectors = array( $base, $base . ':hover,' . $base . '.is_hover' );
+
+		if ( ! preg_match_all( '/([^{}]+)\{([^{}]*)\}/', $wrap_style, $rules, PREG_SET_ORDER ) ) {
+			return '';
+		}
+
+		$css = '';
+		foreach ( $rules as $rule ) {
+			$selector = preg_replace( '/\s*,\s*/', ',', preg_replace( '/\s+/', ' ', trim( $rule[1] ) ) );
+			if ( ! in_array( $selector, $allowed_selectors, true ) ) {
+				continue;
+			}
+
+			$declarations = array();
+			foreach ( explode( ';', $rule[2] ) as $declaration ) {
+				if ( ! preg_match( '/^\s*(-{0,2}[a-zA-Z][a-zA-Z0-9-]*)\s*:\s*(.+?)\s*$/s', $declaration, $parts ) ) {
+					continue;
+				}
+				if ( Mozo_Bna_Block_Helpers::is_safe_css_value( $parts[2] ) ) {
+					$declarations[] = strtolower( $parts[1] ) . ':' . $parts[2];
+				}
+			}
+
+			if ( ! empty( $declarations ) ) {
+				$css .= $selector . '{' . implode( ';', $declarations ) . ";}\n";
+			}
+		}
+
+		return $css;
+	}
+
+	/**
 	 * Recursively sabhi blocks (aur inner blocks) se wrapStyle collect karo.
 	 *
 	 * @param array $blocks parse_blocks() ka output
@@ -260,9 +330,9 @@ class Mozo_Bna_Public {
 		foreach ( $blocks as $block ) {
 			// Sirf wpmozo blocks
 			if ( isset( $block['blockName'] ) && 0 === strpos( (string) $block['blockName'], 'wpmozo/' ) ) {
-				$wrap_style = $block['attrs']['wrapStyle'] ?? '';
-				if ( ! empty( trim( $wrap_style ) ) ) {
-					$css .= $wrap_style . "\n";
+				$wrap_style = self::sanitize_wrap_style( $block['attrs']['wrapStyle'] ?? '', $block['attrs']['ID'] ?? '' );
+				if ( '' !== $wrap_style ) {
+					$css .= $wrap_style;
 				}
 			}
 

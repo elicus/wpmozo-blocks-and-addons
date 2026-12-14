@@ -465,9 +465,6 @@
 	display: none;
 }
 
-.block-editor-inserter__panel-title, .block-editor-inserter__panel-title button{
-    text-transform: capitalize;
-}
 .block-editor-block-types-list__list-item:has( .wpmozo-block-icon) .components-button.block-editor-block-types-list__item:not(:disabled,[aria-disabled=true]):hover .block-editor-block-types-list__item-title span{
     color: #3D3EED;
 }

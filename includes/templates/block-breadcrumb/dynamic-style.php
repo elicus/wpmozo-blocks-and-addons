@@ -5,8 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'breadcrumb_generate_dynamic_style' ) ) {
-	function breadcrumb_generate_dynamic_style( $attrs ) {
+if ( ! function_exists( 'wpmozo_bna_breadcrumb_generate_dynamic_style' ) ) {
+	function wpmozo_bna_breadcrumb_generate_dynamic_style( $attrs ) {
 
 		if ( empty( $attrs['ID'] ) ) {
 			return '';

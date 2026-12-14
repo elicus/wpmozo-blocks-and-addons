@@ -48,7 +48,7 @@ const Edit = ( props ) => {
 
 	// Get attributes.
 	const fbAppId     = attributes.fbAppId ?? '';
-	const pageURL     = attributes.pageURL ?? 'https://wpmozoblocks.com/';
+	const pageURL     = attributes.pageURL ?? '';
 	const numPosts    = attributes.numPosts ?? 10;
 	const orderBy     = attributes.orderBy ?? 'social';
 	const lazyLoading = attributes.lazyLoading ?? false;
