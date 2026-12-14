@@ -142,6 +142,43 @@ class Mozo_Bna_Block_Helpers {
 	}
 
 	/**
+	 * HTML allowed in the rendered inner blocks of a container block.
+	 *
+	 * Same as get_allowed_block_html(), plus the <iframe> that core/embed
+	 * blocks print for providers such as YouTube and Vimeo. <script> is not
+	 * allowed.
+	 *
+	 * @since 1.9.4
+	 *
+	 * @return array
+	 */
+	public static function get_allowed_inner_blocks_html() {
+		static $allowed = null;
+
+		if ( null !== $allowed ) {
+			return $allowed;
+		}
+
+		$allowed           = self::get_allowed_block_html();
+		$allowed['iframe'] = array(
+			'src'             => true,
+			'title'           => true,
+			'width'           => true,
+			'height'          => true,
+			'frameborder'     => true,
+			'allow'           => true,
+			'allowfullscreen' => true,
+			'loading'         => true,
+			'referrerpolicy'  => true,
+			'sandbox'         => true,
+			'class'           => true,
+			'style'           => true,
+		);
+
+		return $allowed;
+	}
+
+	/**
 	 * Add animation-duration to the CSS properties wp_kses() keeps in style attributes.
 	 *
 	 * Hooked to "safe_style_css" only while a block's own markup is escaped.

@@ -116,15 +116,10 @@ echo wp_kses( $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes
 		<div class="wpmozo_advanced_tooltip_content_wrap tooltip-content" style="display: none">
 			<div class="tooltip-inner-blocks">
 				<?php
-				/*
-				 * $content is the inner blocks HTML that WordPress has already rendered
-				 * (render_block() of each inner block), the same as core blocks such as
-				 * core/group print it. Saved block markup is filtered by kses when the
-				 * post is saved by a user without the unfiltered_html capability.
-				 * wp_kses_post() is not used here because it would remove the <style>
-				 * elements, SVG icons, embeds and forms of the nested blocks.
-				 */
-				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				// Nested blocks such as the Post Ticker use an inline animation-duration.
+				add_filter( 'safe_style_css', array( Mozo_Bna_Block_Helpers::class, 'allow_animation_style' ) );
+				echo wp_kses( $content, Mozo_Bna_Block_Helpers::get_allowed_inner_blocks_html() );
+				remove_filter( 'safe_style_css', array( Mozo_Bna_Block_Helpers::class, 'allow_animation_style' ) );
 				?>
 			</div>
 		</div>
