@@ -30,6 +30,7 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 				onChange={ ( newValue ) => setAttributes( { pageURL: newValue } ) }
 				__next40pxDefaultSize={ true } __nextHasNoMarginBottom={ true }
 				placeholder={ siteUrl }
+				help={ __( 'Leave empty to share the page the button is on.', 'wpmozo-blocks-and-addons' ) }
 			/><hr />
 			<ToggleControl
 				label={ __( 'Enable lazy loading', 'wpmozo-blocks-and-addons' ) }

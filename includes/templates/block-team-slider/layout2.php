@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $helpers = new Mozo_Bna_Helpers();
 
 // Attributes.
-$name_level        = $attributes['nameLevel'] ?? 'h2';
-$designation_level = $attributes['designationLevel'] ?? 'h4';
+$name_level        = \WPMOZO\BNA\Helpers\Mozo_Bna_Helpers::sanitize_heading_tag( $attributes['nameLevel'] ?? 'h2', 'h2' );
+$designation_level = \WPMOZO\BNA\Helpers\Mozo_Bna_Helpers::sanitize_heading_tag( $attributes['designationLevel'] ?? 'h4', 'h4' );
 $show_designation  = boolval( $attributes['showDesignation'] ) ?? true;
 $show_short_desc   = boolval( $attributes['showShortDesc'] ) ?? true;
 

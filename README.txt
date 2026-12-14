@@ -2,9 +2,9 @@
 Contributors: elicus
 Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,11 +192,16 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 3. Activate the plugin through the Plugins menu in WordPress.
 
 == Upgrade Notice ==
-= 1.9.3 =
-Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
+= 1.9.4 =
+Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for all users.
 
 == Changelog ==
-2026-12-11 - Version 1.9.3
+2026-12-14 - Version 1.9.4
+* Fixed: Blocks not registering on WordPress 6.3–6.6.
+* Fixed: Security - Team Slider and Testimonial Slider no longer show private posts to users who cannot read them; the Team Slider popup only loads team members the visitor may see.
+* Fixed: Security - Heading level settings in Team Slider and Horizontal Scrolling Posts accept only H1–H6.
+* Fixed: Security - Post Ticker separator icon is now escaped.
+* Fixed: Security - Block style values and Block panel styles are validated so they can only style their own block.
 * Fixed: Security - Block style settings are now sanitized before output in Team Slider, Testimonial Slider, Portfolio Slider, Horizontal Scrolling Posts, Post Ticker, Breadcrumb, Advanced Tooltip and Masonry Gallery blocks.
 * Fixed: Security - Added direct file access protection to block template files.
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
@@ -205,8 +210,6 @@ Security and compatibility fixes. Requires WordPress 6.3 and PHP 7.4 or later.
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
 * Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
-* Updated: Replaced the GSAP and ScrollTrigger libraries with Anime.js (MIT) and a built-in scroll helper so every bundled library is now GPL-compatible. Animations look and behave the same.
-* Removed: GSAP and ScrollTrigger library files.
 
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
@@ -337,7 +340,6 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 
 == Third Party Code Credits ==
 * Anime.js: includes/assets/js/vendors/anime/anime.umd.min.js. MIT (https://opensource.org/licenses/MIT), licence file included in the same folder. Source: https://github.com/juliangarnier/anime (v5.0.0)
-* Images Loaded: includes/assets/js/vendors/imagesloaded.pkgd.js. MIT (https://desandro.mit-license.org/).
 * Isotope: includes/assets/js/vendors/isotope.pkgd.js. GPLv3 (https://www.gnu.org/licenses/gpl-3.0.html).
 * Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
 * Twenty Twenty: includes/assets/js/vendors/jquery_twentytwenty.js, includes/assets/css/vendors/twentytwenty.css. ISC License (https://www.isc.org/licenses/).
@@ -346,8 +348,9 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 * Popper: includes/assets/js/vendors/popper.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/floating-ui/floating-ui/tree/v2.x
 * Swiper: includes/assets/js/vendors/swiper-bundle.js, includes/assets/css/vendors/swiper-bundle.css. MIT (https://opensource.org/licenses/MIT).
 * Tilt: includes/assets/js/vendors/tilt-jquery.js. MIT (https://opensource.org/licenses/MIT).
-* Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
+* Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js, includes/assets/css/vendors/tippy.min.css, includes/assets/css/vendors/all-animation.css (Tippy's animation styles). MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
 * TWBSPagination: includes/assets/js/vendors/twbsPagination.min.js. Apache (http://www.apache.org/licenses/LICENSE-2.0). Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
+* Font Awesome Free 6.7.2: includes/assets/fonts/fontawesome/. Icons: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Fonts: SIL OFL 1.1 (https://openfontlicense.org/), Code: MIT (https://opensource.org/licenses/MIT). Source: https://github.com/FortAwesome/Font-Awesome
 * Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints
 * Chart JS: includes/assets/js/vendors/chart.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/chartjs/Chart.js (v4.5.1)
 * Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3)
@@ -360,12 +363,13 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 The JavaScript and CSS in the `build/` folder are compiled and minified. Their complete, human-readable source code is publicly available on GitHub:
 
 - Source code repository : [GitHub Repository](https://github.com/elicus/wpmozo-blocks-and-addons).
-- Source code for this release : [Version 1.9.3](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.3).
+- Source code for this release : [Version 1.9.4](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.4).
 
 What the source contains:
 
 - `src/` - the source of every block (block.json, React editor code, front-end scripts and SCSS). It is compiled into `build/`.
 - `includes/admin/assets/js/panel.js` and `includes/admin/assets/css/panel.css` - the source of the admin settings panel files `panel.min.js` and `panel.min.css`. Both source files are included in this plugin.
+- `includes/assets/css/wpmozoicon/wpmozoicon.css` - the source of `wpmozoicon.min.css` (icon font for the settings panel), included in this plugin.
 - `includes/assets/js/wpmozo-bna-scroll.js` - the shared scroll helper used by the scroll blocks. It is hand-written and shipped as it is (not built or minified).
 - Third-party libraries in `includes/assets/js/vendors/` and `includes/assets/css/vendors/` - see "Third Party Code Credits" above for each library's source.
 

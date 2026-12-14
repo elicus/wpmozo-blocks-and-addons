@@ -124,8 +124,8 @@ wp_nonce_field( 'wpmozo_metaboxes_nonce', 'wpmozo_team_member_metabox_nonce' );
 		} ?>
 		<div class="wpmozo_bna_repeator_meta_field_row">
 			<div class="wpmozo_bna_repeator_meta_field">
-				<input type="text" name="wpmozo_ae_team_member_skills[<?php echo $lastI; ?>][title]" placeholder="<?php esc_html_e( 'Skill', 'wpmozo-blocks-and-addons' ); ?>" />
-				<input type="number" name="wpmozo_ae_team_member_skills[<?php echo $lastI; ?>][value]" placeholder="<?php esc_html_e( 'Skill Value Between 0 to 100', 'wpmozo-blocks-and-addons' ); ?>" step="1" min="0" max="100" />
+				<input type="text" name="wpmozo_ae_team_member_skills[<?php echo absint( $lastI ); ?>][title]" placeholder="<?php esc_html_e( 'Skill', 'wpmozo-blocks-and-addons' ); ?>" />
+				<input type="number" name="wpmozo_ae_team_member_skills[<?php echo absint( $lastI ); ?>][value]" placeholder="<?php esc_html_e( 'Skill Value Between 0 to 100', 'wpmozo-blocks-and-addons' ); ?>" step="1" min="0" max="100" />
 			</div>
 			<p class="wpmozo_bna_repeator_meta_field_row_controls">
 				<span class="wpmozo_bna_repeator_meta_field_add_row_control wpmozo_bna_repeator_meta_field_remove_row">-</span>

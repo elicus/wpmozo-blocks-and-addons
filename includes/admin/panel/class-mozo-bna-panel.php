@@ -100,12 +100,14 @@ class Mozo_Bna_Panel {
 			exit;
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized.
-		$options       = isset( $_POST['options'] ) ? $_POST['options'] : array();
+		$options       = isset( $_POST['options'] ) && is_array( $_POST['options'] ) ? map_deep( wp_unslash( $_POST['options'] ), 'sanitize_text_field' ) : array();
 		$plugin_option = get_option( WPMOZO_BNA_OPTION, array() );
 
-		if ( is_array( $options ) && ! empty( $options ) ) {
+		if ( ! empty( $options ) ) {
 			foreach ( $options as $option ) {
+				if ( ! is_array( $option ) || ! isset( $option['name'], $option['value'] ) ) {
+					continue;
+				}
 				$name                   = sanitize_text_field( $option['name'] );
 				$value                  = sanitize_text_field( $option['value'] );
 				$plugin_option[ $name ] = $value;

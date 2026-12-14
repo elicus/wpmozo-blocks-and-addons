@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'horizontal_scrolling_post_render_callback' ) ) {
-	function horizontal_scrolling_post_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_horizontal_scrolling_post_render_callback' ) ) {
+	function wpmozo_bna_horizontal_scrolling_post_render_callback( $attributes ) {
 
 		$helpers = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
-		$layout              = $attributes['layout'] ?? 'layout1';
+		$layout              = Mozo_Bna_Helpers::sanitize_layout( $attributes['layout'] ?? 'layout1' );
 		$posts_to_show       = $attributes['postsToShow'] ?? 5;
 		$ignore_sticky_posts = $attributes['ignoreStickyPosts'] ?? false;
 		$post_order          = $attributes['postOrder'] ?? 'DESC';
@@ -93,7 +93,7 @@ if ( ! function_exists( 'horizontal_scrolling_post_render_callback' ) ) {
 
 				$post_id = esc_attr( get_the_ID() );
 
-				$horizontal_scrolling_posts .= '<div class="wpmozo_horizontal_scrolling_post_item item_'.$layout.'">';
+				$horizontal_scrolling_posts .= '<div class="wpmozo_horizontal_scrolling_post_item item_' . esc_attr( $layout ) . '">';
 				if ( file_exists( WPMOZO_BNA_PLUGIN_DIR_PATH . 'includes/templates/block-horizontal-scrolling-posts/' . sanitize_file_name( $layout ) . '.php' ) ) {
 					include WPMOZO_BNA_PLUGIN_DIR_PATH . 'includes/templates/block-horizontal-scrolling-posts/' . sanitize_file_name( $layout ) . '.php';
 				}
@@ -138,4 +138,4 @@ if ( ! function_exists( 'horizontal_scrolling_post_render_callback' ) ) {
 	}
 }
 
-echo horizontal_scrolling_post_render_callback( $attributes );
+echo wp_kses( wpmozo_bna_horizontal_scrolling_post_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );

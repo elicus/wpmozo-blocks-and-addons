@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
-if ( ! function_exists( 'portfolio_slider_render_callback' ) ) {
-	function portfolio_slider_render_callback( $attributes ) {
+if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
+	function wpmozo_bna_portfolio_slider_render_callback( $attributes ) {
 
 		$helpers = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
-		$layout              = $attributes['layout'] ?? 'layout1';
+		$layout              = Mozo_Bna_Helpers::sanitize_layout( $attributes['layout'] ?? 'layout1' );
 		$posts_to_show       = $attributes['postsToShow'] ?? 5;
 		$offset_number       = $attributes['offsetNumber'] ?? 0;
 		$post_order          = $attributes['postOrder'] ?? 'DESC';
@@ -217,4 +217,4 @@ if ( ! function_exists( 'portfolio_slider_render_callback' ) ) {
 	}
 }
 
-echo portfolio_slider_render_callback( $attributes );
+echo wp_kses( wpmozo_bna_portfolio_slider_render_callback( $attributes ), Mozo_Bna_Block_Helpers::get_allowed_block_html() );

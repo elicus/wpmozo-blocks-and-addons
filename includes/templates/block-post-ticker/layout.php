@@ -19,7 +19,7 @@ $post_title = sprintf(
 
 $seprator_icon = '';
 if('scroll' === $attributes['tickerEffect'] && 'icon' === $attributes['separatorType']){
-	$seprator_icon = sprintf('<span class="wpmozo_ticker_icon_separator"><i class="%s"></i></span>', $attributes['separatorIcon']);
+	$seprator_icon = sprintf('<span class="wpmozo_ticker_icon_separator"><i class="%s"></i></span>', esc_attr( $attributes['separatorIcon'] ?? '' ) );
 }
 
 

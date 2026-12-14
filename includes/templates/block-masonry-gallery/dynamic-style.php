@@ -3,8 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-if ( ! function_exists( 'masonry_gallery_get_typography_styles' ) ) {
-	function masonry_gallery_get_typography_styles( $attrs, $key ) {
+if ( ! function_exists( 'wpmozo_bna_masonry_gallery_get_typography_styles' ) ) {
+	function wpmozo_bna_masonry_gallery_get_typography_styles( $attrs, $key ) {
 		$css = '';
 		if ( ! empty( $attrs[ $key . 'FontSize' ] ) ) {
 			$fontSize = is_numeric( $attrs[ $key . 'FontSize' ] ) ? $attrs[ $key . 'FontSize' ] . 'px' : $attrs[ $key . 'FontSize' ];
@@ -34,8 +34,8 @@ if ( ! function_exists( 'masonry_gallery_get_typography_styles' ) ) {
 	}
 }
 
-if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
-	function masonry_gallery_generate_dynamic_style( $attrs ) {
+if ( ! function_exists( 'wpmozo_bna_masonry_gallery_generate_dynamic_style' ) ) {
+	function wpmozo_bna_masonry_gallery_generate_dynamic_style( $attrs ) {
 
 		if ( empty( $attrs['ID'] ) ) {
 			return '';
@@ -142,7 +142,7 @@ if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
 		if ( ! empty( $attrs['captionColor'] ) ) {
 			$captionNormalCss .= "color: {$attrs['captionColor']};";
 		}
-		$captionNormalCss .= masonry_gallery_get_typography_styles( $attrs, 'caption' );
+		$captionNormalCss .= wpmozo_bna_masonry_gallery_get_typography_styles( $attrs, 'caption' );
 		if ( ! empty( $captionNormalCss ) ) {
 			$styles .= "{$mainSelector} figcaption.wp-element-caption, .block-{$attrs['ID']}-lightbox .mfp-title figcaption.wp-element-caption { {$captionNormalCss} }";
 		}
@@ -152,7 +152,7 @@ if ( ! function_exists( 'masonry_gallery_generate_dynamic_style' ) ) {
 		if ( ! empty( $attrs['captionHoverColor'] ) ) {
 			$captionHoverCss .= "color: {$attrs['captionHoverColor']};";
 		}
-		$captionHoverCss .= masonry_gallery_get_typography_styles( $attrs, 'captionHover' );
+		$captionHoverCss .= wpmozo_bna_masonry_gallery_get_typography_styles( $attrs, 'captionHover' );
 		if ( ! empty( $captionHoverCss ) ) {
 			$styles .= "{$mainSelector} figcaption.wp-element-caption:hover, .block-{$attrs['ID']}-lightbox .mfp-title figcaption.wp-element-caption:hover { {$captionHoverCss} }";
 		}

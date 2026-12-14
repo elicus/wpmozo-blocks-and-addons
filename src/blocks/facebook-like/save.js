@@ -17,7 +17,7 @@ const Save = ( { attributes } ) => {
 	// Get attributes.
 	const fbAppId      = attributes.fbAppId ?? '';
 	const buttonLayout = attributes.buttonLayout ?? '';
-	const pageURL      = attributes.pageURL ?? 'https://wpmozoblocks.com/';
+	const pageURL      = attributes.pageURL ?? 'https://www.facebook.com/facebook/';
 	const lazyLoading  = attributes.lazyLoading ?? '';
 	const buttonSize   = attributes.buttonSize ?? 'small';
 

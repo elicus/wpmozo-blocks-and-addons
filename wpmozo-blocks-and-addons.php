@@ -10,7 +10,7 @@
  * Plugin URI:        https://wpmozo.com/product/wpmozo-blocks-and-addons
  * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor.
  * It provides a variety of blocks to help you create interactive content in WordPress.
- * Version:           1.9.3
+ * Version:           1.9.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Elicus
@@ -24,7 +24,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-define( 'WPMOZO_BNA_VERSION', '1.9.3' ); // Current plugin version.
+define( 'WPMOZO_BNA_VERSION', '1.9.4' ); // Current plugin version.
 define( 'WPMOZO_BNA_FILE', __FILE__ ); // Plugin main file.
 define( 'WPMOZO_BNA_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) ); // Plugin dir path.
 define( 'WPMOZO_BNA_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ) ); // Plugin dir url.
@@ -75,7 +75,7 @@ register_activation_hook( __FILE__, 'wpmozo_bna_activate' );
  * Behind the scenes, it also registers all assets so they can be enqueued
  * through the block editor in the corresponding context.
  */
-function create_block_wpmozo_blocks_and_addons_block_init() {
+function wpmozo_bna_register_blocks() {
 	/**
 	 * Registers the block(s) metadata from the `blocks-manifest.php` and registers the block type(s)
 	 * based on the registered block metadata.
@@ -91,22 +91,22 @@ function create_block_wpmozo_blocks_and_addons_block_init() {
 	 * Added to WordPress 6.7 to improve the performance of block type registration.
 	 */
 	if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
-		wp_register_block_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+		wp_register_block_metadata_collection( __DIR__ . '/build/blocks', __DIR__ . '/build/blocks-manifest.php' );
 	}
 	/**
 	 * Registers the block type(s) in the `blocks-manifest.php` file.
+	 * The manifest keys are the block folder names inside build/blocks/.
 	 */
-	$manifest_data   = require __DIR__ . '/build/blocks-manifest.php';
-	$disabled_blocks = Mozo_Bna_Blocks_And_Addons::get_deactivate_blocks();
+	$manifest_data = require __DIR__ . '/build/blocks-manifest.php';
 	foreach ( array_keys( $manifest_data ) as $block_type ) {
-		register_block_type( __DIR__ . "/build/{$block_type}" );
+		register_block_type( __DIR__ . "/build/blocks/{$block_type}" );
 	}
 }
 
 /**
  * Unregister blocks which are disabled in panel.
  */
-function unregister_block_wpmozo_blocks_and_addons_block_init() {
+function wpmozo_bna_unregister_disabled_blocks() {
 	// Get the disabled blocks.
 	$disabled_blocks = array_filter( Mozo_Bna_Blocks_And_Addons::get_deactivate_blocks() );
 	$registry = WP_Block_Type_Registry::get_instance();
@@ -126,8 +126,8 @@ function wpmozo_add_block_category($categories) {
 	) );
 }
 add_filter( 'block_categories_all', 'wpmozo_add_block_category');
-add_action( 'init', 'create_block_wpmozo_blocks_and_addons_block_init' );
-add_action( 'init', 'unregister_block_wpmozo_blocks_and_addons_block_init', 50 );
+add_action( 'init', 'wpmozo_bna_register_blocks' );
+add_action( 'init', 'wpmozo_bna_unregister_disabled_blocks', 50 );
 
 /**
  * Runs init class which loads all the necessory resources

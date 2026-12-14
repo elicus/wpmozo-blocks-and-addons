@@ -31,8 +31,9 @@ if ( isset( $attributes['image'] ) && is_array( $attributes['image'] ) && isset(
 if ( ! empty( $entrance_animation ) && 'fade' !== $entrance_animation ) {
 	wp_enqueue_style( 'wpmozo-tippy-animation-style', WPMOZO_BNA_ASSETS_DIR_URL . 'css/vendors/all-animation.css' );
 }
-echo $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ); ?>
-<div <?php echo get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ))); ?> id="block-<?php echo esc_attr($attributes['ID']); ?>">
+// The <style> CSS is built from validated values (see Mozo_Bna_Block_Helpers::get_block_dynamic_style()).
+echo wp_kses( $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ), array( 'style' => array() ) ); ?>
+<div <?php echo wp_kses_data( get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ) ) ) ); ?> id="block-<?php echo esc_attr($attributes['ID']); ?>">
 	<div class="wpmozo_advanced_tooltip icon_">
 		<div
 			class="wpmozo_tooltip_trigger_element_wrap trigger_type_<?php echo esc_attr( $trigger_element ); ?>"
@@ -84,18 +85,16 @@ echo $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ); ?>
 				$url    = ( isset( $attributes['trigerAction'] ) && $attributes['trigerAction'] === 'mouseenter' && ! empty( $attributes['triggerButtonUrl'] ) )
 					? $attributes['triggerButtonUrl']
 					: 'javascript:void(0)';
-				$target = ( isset( $attributes['trigerAction'], $attributes['buttonLinkTarget'] )
+				$open_new_tab = ( isset( $attributes['trigerAction'], $attributes['buttonLinkTarget'] )
 							&& $attributes['trigerAction'] === 'mouseenter'
-							&& $attributes['buttonLinkTarget'] === 'external' )
-					? ' target="_blank"'
-					: '';
+							&& $attributes['buttonLinkTarget'] === 'external' );
 
 				?>
 				<div class="wpmozo-bna-button-wrap">
-					<a href="<?php echo esc_url( $url ); ?>"<?php echo $target; ?>
+					<a href="<?php echo esc_url( $url ); ?>"<?php if ( $open_new_tab ) : ?> target="_blank"<?php endif; ?>
 					   class="<?php echo esc_attr( implode( ' ', $button_classes ) ); ?>">
 						<span class="wpmozo-bna-btn-text"><?php echo esc_html( $trigger_button_text ); ?></span>
-						<?php echo $button_icon_html; ?>
+						<?php echo wp_kses( $button_icon_html, array( 'i' => array( 'class' => true ) ) ); ?>
 					</a>
 				</div>
 			<?php endif; ?>
@@ -116,7 +115,17 @@ echo $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ); ?>
 		</div>
 		<div class="wpmozo_advanced_tooltip_content_wrap tooltip-content" style="display: none">
 			<div class="tooltip-inner-blocks">
-				<?php echo $content; ?>
+				<?php
+				/*
+				 * $content is the inner blocks HTML that WordPress has already rendered
+				 * (render_block() of each inner block), the same as core blocks such as
+				 * core/group print it. Saved block markup is filtered by kses when the
+				 * post is saved by a user without the unfiltered_html capability.
+				 * wp_kses_post() is not used here because it would remove the <style>
+				 * elements, SVG icons, embeds and forms of the nested blocks.
+				 */
+				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				?>
 			</div>
 		</div>
 	</div>

@@ -24,7 +24,7 @@ $member_output .= '<div class="wpmozo_bna_team_member_content_wrapper">';
 	// Member name.
 	$member_output .= sprintf(
 		'<%1$s class="wpmozo_bna_team_member_name">%2$s</%1$s>',
-		esc_html( $popup_name_level ),
+		esc_html( \WPMOZO\BNA\Helpers\Mozo_Bna_Helpers::sanitize_heading_tag( $popup_name_level, 'h2' ) ),
 		esc_html( get_the_title( $id ) )
 	);
 
