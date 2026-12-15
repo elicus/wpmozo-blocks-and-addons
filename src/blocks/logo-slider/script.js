@@ -1,7 +1,7 @@
 import $ from 'jquery';
 import { wpmozo_is_empty } from "../../common/utils";
 let swiperInstances = {};
-$(window).load(function() {
+$(window).on('load', function() {
 	window.addEventListener('propsChanged', () => {
         $('.wpmozo-bna-logo-slider-wrap').trigger('change');
     });

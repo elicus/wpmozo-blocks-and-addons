@@ -3,13 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
 if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 	function wpmozo_bna_post_ticker_render_callback( $attributes ) {
 
-		$helpers       = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
 		$layout             = $attributes['layout'] ?? 'layout1';
@@ -47,6 +45,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 				array(
 					'post_type'           => $postType,
 					'post_status'         => 'publish',
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Needed to skip sticky posts.
 					'post__not_in'        => $sticky_posts,
 					'orderby'             => $post_order_by,
 					'order'               => $post_order,
@@ -110,7 +109,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 			wp_reset_postdata();
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] :''). ' ' .(isset($attributes['className']) ? $attributes['className'] :'')
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] :''). ' ' .(isset($attributes['className']) ? $attributes['className'] :'')
 			));
 
 			// Get data attrs.
@@ -142,7 +141,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 			$slider_end = '';
 			if('scroll'!==$attributes['tickerEffect']){
 				if('fade' === $attributes['tickerEffect']){
-					$slider_start = '<div class="swiper-container swiper-container-fade swiper-' . esc_attr( $attributes['tickerEffect'] ) . '" data-order-id='.esc_attr( $attributes['ID'] ).'><div class="swiper-wrapper">';
+					$slider_start = '<div class="swiper-container swiper-container-fade swiper-' . esc_attr( $attributes['tickerEffect'] ) . '" data-order-id='.esc_attr( ( $attributes['ID'] ?? '' ) ).'><div class="swiper-wrapper">';
 				} else {
 					$slider_start = '<div class="swiper-container swiper-container-' . esc_attr( $attributes['tickerEffect'] ) . '"><div class="swiper-wrapper">';
 				}
@@ -176,8 +175,8 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 						</div>
 					</div>
 				</div>%9$s',
-				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $wrapper_attributes ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
+				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),
 				'' !== $attributes['tickerLabel'] ? '<div class="wpmozo_post_ticker_label">'.esc_html( $attributes['tickerLabel'] ).'</div>' : '',
@@ -199,8 +198,8 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 						</div>
 					</div>
 				</div>',
-				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $wrapper_attributes ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
+				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),
 				!empty( $attributes['noResultText'] ) ? esc_html( $attributes['noResultText'] ) : 'No Results Found',

@@ -29,11 +29,11 @@ if ( isset( $attributes['image'] ) && is_array( $attributes['image'] ) && isset(
 	$image = $attributes['image'];
 }
 if ( ! empty( $entrance_animation ) && 'fade' !== $entrance_animation ) {
-	wp_enqueue_style( 'wpmozo-tippy-animation-style', WPMOZO_BNA_ASSETS_DIR_URL . 'css/vendors/all-animation.css' );
+	wp_enqueue_style( 'wpmozo-tippy-animation-style', WPMOZO_BNA_ASSETS_DIR_URL . 'css/vendors/all-animation.css', array(), WPMOZO_BNA_VERSION );
 }
 // The <style> CSS is built from validated values (see Mozo_Bna_Block_Helpers::get_block_dynamic_style()).
 echo wp_kses( $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ), array( 'style' => array() ) ); ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ) ) ) ); ?> id="block-<?php echo esc_attr($attributes['ID']); ?>">
+<div <?php echo wp_kses_data( get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ) ) ) ); ?> id="block-<?php echo esc_attr(( $attributes['ID'] ?? '' )); ?>">
 	<div class="wpmozo_advanced_tooltip icon_">
 		<div
 			class="wpmozo_tooltip_trigger_element_wrap trigger_type_<?php echo esc_attr( $trigger_element ); ?>"
@@ -116,15 +116,10 @@ echo wp_kses( $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes
 		<div class="wpmozo_advanced_tooltip_content_wrap tooltip-content" style="display: none">
 			<div class="tooltip-inner-blocks">
 				<?php
-				/*
-				 * $content is the inner blocks HTML that WordPress has already rendered
-				 * (render_block() of each inner block), the same as core blocks such as
-				 * core/group print it. Saved block markup is filtered by kses when the
-				 * post is saved by a user without the unfiltered_html capability.
-				 * wp_kses_post() is not used here because it would remove the <style>
-				 * elements, SVG icons, embeds and forms of the nested blocks.
-				 */
-				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				// Nested blocks such as the Post Ticker use an inline animation-duration.
+				add_filter( 'safe_style_css', array( Mozo_Bna_Block_Helpers::class, 'allow_animation_style' ) );
+				echo wp_kses( $content, Mozo_Bna_Block_Helpers::get_allowed_inner_blocks_html() );
+				remove_filter( 'safe_style_css', array( Mozo_Bna_Block_Helpers::class, 'allow_animation_style' ) );
 				?>
 			</div>
 		</div>

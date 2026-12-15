@@ -27,7 +27,10 @@ class Mozo_Bna_Public {
 			register_rest_route('wpmozo/v1', '/image-sizes', array(
 				'methods'  => 'GET',
 				'callback' => array(__class__,'wpmozo_get_image_sizes'),
-				'permission_callback' => '__return_true',
+				// Only the block editor (Blog Timeline settings) asks for this.
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
 			));
 		});
 	}
@@ -138,7 +141,7 @@ class Mozo_Bna_Public {
 			if ( ! empty( $thumbnail_image ) ) {
 				$thumbnail = sprintf(
 					'<div class="wpmozo_bna_team_member_image_wrapper">%1$s</div>',
-					$helpers::esc_previously( $thumbnail_image )
+					$thumbnail_image
 				);
 			}
 		}
@@ -201,8 +204,8 @@ class Mozo_Bna_Public {
 							</div>
 						</div>',
 						esc_html( $skill['title'] ),
-						$helpers::esc_previously( $filled_chunks_output ),
-						$helpers::esc_previously( $empty_chunks_output ),
+						$filled_chunks_output,
+						$empty_chunks_output,
 						intval( $skill['value'] ) . '%'
 					);
 				} else {

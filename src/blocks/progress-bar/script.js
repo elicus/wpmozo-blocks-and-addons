@@ -86,14 +86,14 @@ function initProgressBar($bar) {
         if (circleFg) {
             const totalLength = 2 * Math.PI * 45; // ~282.74
             const offset = totalLength - (percent / 100) * totalLength;
-            circleFg.css('strokeDashoffset', offset);
+            circleFg.css('strokeDashoffset', offset + 'px');
         }
     } else if (isHalfCircle) {
         const pathFg = wrapper.find('.wpmozo-bna-circle-fg');
         if (pathFg) {
             const totalLength = 282.74;
             const offset = totalLength - (percent / 100) * totalLength;
-            pathFg.css('strokeDashoffset', offset);
+            pathFg.css('strokeDashoffset', offset + 'px');
         }
     } else {
         const inner = wrapper.find('.wpmozo-bna-progress-bar-inner');

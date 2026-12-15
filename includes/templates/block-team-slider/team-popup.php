@@ -8,16 +8,12 @@
  * @version    1.6.0
  */
 
-use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-$helpers = new Mozo_Bna_Helpers();
-
 // Add image html.
-$member_output .= $helpers::esc_previously( $thumbnail );
+$member_output .= $thumbnail;
 
 $member_output .= '<div class="wpmozo_bna_team_member_content_wrapper">';
 
@@ -40,7 +36,7 @@ $member_output .= '<div class="wpmozo_bna_team_member_content_wrapper">';
 	if ( 'on' === $show_social_icons && ! empty( $social_icons ) ) {
 		$member_output .= sprintf(
 			'<div class="wpmozo_bna_team_social_wrapper">%1$s</div>',
-			$helpers::esc_previously( $social_icons )
+			$social_icons
 		);
 	}
 
@@ -56,7 +52,7 @@ $member_output .= '<div class="wpmozo_bna_team_member_content_wrapper">';
 	if ( 'on' === $show_skills_bars && ! empty( $skill_bars ) ) {
 		$member_output .= sprintf(
 			'<div class="wpmozo_bna_skill_bar_wrapper">%1$s</div>',
-			$helpers::esc_previously( $skill_bars )
+			$skill_bars
 		);
 	}
 

@@ -68,7 +68,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_generate_dynamic_style' ) ) {
 		if('scroll' === $attrs['tickerEffect']){
 			if('custom' ===  $attrs['separatorType']){
 				$styles .= "{$mainSelector} .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after{";
-				$styles .= ( ! empty( $attrs['customSeparator'] ) ? 'content: "' . ( $attrs['customSeparator'] ) . '" !important;' : '' );
+				$styles .= ( ! empty( $attrs['customSeparator'] ) ? 'content: "' . str_replace( array( '"', "'" ), '', $attrs['customSeparator'] ) . '" !important;' : '' );
 				$styles .= ( ! empty( $attrs['separatorFontSize'] ) ? "font-size: {$attrs['separatorFontSize']}px;" : '' );
 				$styles .= ( ! empty( $attrs['postSeparatorColor'] ) ? "color: {$attrs['postSeparatorColor']};" : '' );
 				$styles .= $block_helpers::get_padding_style( 'postSeparator', $attrs );

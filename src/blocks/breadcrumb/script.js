@@ -1,5 +1,5 @@
 import $ from 'jquery';
-$(window).load(function() {
+$(window).on('load', function() {
 	updateBreadcrumbBorder();
 	window.addEventListener('WPMozoBreadcrumbPropsChanged', (e) => {
 		const clientId = e?.detail?.clientId;

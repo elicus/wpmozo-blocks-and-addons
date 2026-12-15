@@ -119,7 +119,11 @@ if ( ! class_exists( 'Mozo_Bna_Deactivation' ) ) {
 		 */
 		public static function register_page() {
 			add_submenu_page(
-				'', // Hidden from the menu.
+				// options.php has no top-level menu item, so the page stays out of the
+				// menu. An empty parent hides it too, but then WordPress cannot find the
+				// page title: the browser tab title is blank and PHP 8.1+ logs a
+				// strip_tags() deprecation from admin-header.php.
+				'options.php',
 				esc_html__( 'Before you deactivate', 'wpmozo-blocks-and-addons' ),
 				esc_html__( 'WPMozo deactivation', 'wpmozo-blocks-and-addons' ),
 				self::deactivate_cap(),

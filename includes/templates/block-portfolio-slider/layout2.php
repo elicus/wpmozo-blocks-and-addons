@@ -104,7 +104,7 @@ if ( true === $show_project_url ) {
 if ( ! empty( $buttons_html ) ) {
 	$portfolio_buttons = sprintf(
 		'<div class="wpmozo_portfolio_slider_button_wrap">%1$s</div>',
-		$helpers::esc_previously( $buttons_html )
+		$buttons_html
 	);
 }
 
@@ -113,11 +113,11 @@ $content_wrapper = '';
 if ( ! empty( $portfolio_cats ) || ! empty( $portfolio_title ) || ! empty( $portfolio_content ) || ! empty( $portfolio_excerpt ) || ! empty( $portfolio_buttons ) ) {
 	$content_wrapper = sprintf(
 		'<div class="wpmozo_portfolio_slider_content_wrap">%1$s%2$s%3$s%4$s%5$s</div>',
-		$helpers::esc_previously( $portfolio_cats ),
-		$helpers::esc_previously( $portfolio_title ),
-		$helpers::esc_previously( $portfolio_content ),
-		$helpers::esc_previously( $portfolio_excerpt ),
-		$helpers::esc_previously( $portfolio_buttons )
+		$portfolio_cats,
+		$portfolio_title,
+		$portfolio_content,
+		$portfolio_excerpt,
+		$portfolio_buttons
 	);
 }
 
@@ -125,6 +125,6 @@ $portfolios .= sprintf(
 	'<div class="wpmozo_portfolio_slider_item_card">
 		%1$s%2$s
 	</div>',
-	$helpers::esc_previously( $portfolio_image ),
-	$helpers::esc_previously( $content_wrapper )
+	$portfolio_image,
+	$content_wrapper
 );

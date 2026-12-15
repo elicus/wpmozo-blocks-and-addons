@@ -286,6 +286,7 @@ class Mozo_Bna_Post_Types {
 		// Check if categories are not empty.
 		if ( ! empty( $request['categories'] ) ) {
 			$term_ids = array_map( 'absint', explode( ',', $request['categories'] ) );
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to filter by category.
 			$args['tax_query'][] = array(
 				'taxonomy' => 'wpmozo-ae-testimonial-category',
 				'field'    => 'term_id',
@@ -340,6 +341,7 @@ class Mozo_Bna_Post_Types {
 		// Check if categories are not empty.
 		if ( ! empty( $request['categories'] ) ) {
 			$term_ids = array_map( 'absint', explode( ',', $request['categories'] ) );
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to filter by category.
 			$args['tax_query'][] = array(
 				'taxonomy' => 'wpmozo-ae-team-member-category',
 				'field'    => 'term_id',
@@ -506,6 +508,7 @@ class Mozo_Bna_Post_Types {
 		// Check if categories are not empty.
 		if ( ! empty( $request['categories'] ) ) {
 			$term_ids = array_map( 'absint', explode( ',', $request['categories'] ) );
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to filter by category.
 			$args['tax_query'][] = array(
 				'taxonomy' => 'wpmozo-ae-portfolio-category',
 				'field'    => 'term_id',

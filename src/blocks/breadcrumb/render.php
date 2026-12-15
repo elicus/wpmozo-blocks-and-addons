@@ -3,13 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
 if ( ! function_exists( 'wpmozo_bna_breadcrumb_render_callback' ) ) {
 	function wpmozo_bna_breadcrumb_render_callback( $attributes ) {
 
-		$helpers       = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
 		$breadcrumb_layout  = isset( $attributes['breadcrumbLayout'] ) ? esc_attr( $attributes['breadcrumbLayout'] ) : 'layout1';
@@ -237,8 +235,8 @@ if ( ! function_exists( 'wpmozo_bna_breadcrumb_render_callback' ) ) {
 					</ol>
 				</div>
 			</div>%5$s',
-			esc_attr( $attributes['ID'] ),
-			$helpers::esc_previously( $wrapper_attributes ),
+			esc_attr( ( $attributes['ID'] ?? '' ) ),
+			$wrapper_attributes,
 			$breadcrumb_layout,
 			$breadcrumb_list,
 			$block_helpers::get_block_dynamic_style( 'breadcrumb', $attributes )

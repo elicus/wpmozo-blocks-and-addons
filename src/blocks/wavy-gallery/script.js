@@ -262,13 +262,13 @@ function initWavyGallery( thisObj ) {
 		openOverlayWithImage( jQuery(this) );
 	} );
 
-	let overlayScrollTriggered = false;
+	let isOverlayClosingOnScroll = false;
 	function handleManualScrollClose() {
-		if ( ! overlayScrollTriggered ) {
-			overlayScrollTriggered = true;
+		if ( ! isOverlayClosingOnScroll ) {
+			isOverlayClosingOnScroll = true;
 			closeOverlay();
 			setTimeout( () => {
-				overlayScrollTriggered = false;
+				isOverlayClosingOnScroll = false;
 			}, 0 );
 		}
 	}

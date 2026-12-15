@@ -1,7 +1,7 @@
 === WPMozo Blocks and Addons ===
 Contributors: elicus
 Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
-Requires at least: 6.3
+Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.9.4
@@ -27,7 +27,7 @@ Display pricing elegantly on your website with the Price List Block.
 2. [Text Highlighter](https://wpmozoblocks.com/text-highlighter/)
 Highlight important text using the Text Highlighter block.
 3. [Bar Counter](https://wpmozoblocks.com/bar-counter/)
-Highlight progress or achievements with bar counters, allowing you to showcase statistics or milestones effectively on your WordPress site.
+Show statistics or milestones with animated bar counters.
 4. [Promotion Bar](https://wpmozoblocks.com/promotion-bar/)
 Highlight announcements, offers, or seasonal deals with the WPMozo Promotion Bar block.
 5. [Lottie](https://wpmozoblocks.com/lottie/)
@@ -41,7 +41,7 @@ Enable users to zoom in on images for a closer look, enhancing the viewing exper
 9. [Masonry Gallery](https://wpmozoblocks.com/masonry-gallery/)
 Craft masonry galleries without CSS, with settings for the number of columns, lightbox and image gaps.
 10. [Mystery Image](https://wpmozoblocks.com/mystery-image/)
-Show one random image from a number of images on your WordPress website whenever the page is refreshed using the WPMozo Mystery Image block.
+Show one random image from a set each time the page loads.
 11. [Testimonial Slider](https://wpmozoblocks.com/testimonial-slider/)
 Show testimonials in sliders on your WordPress website and make an impression on your users with the Testimonial Slider Block.
 12. [Image Stack](https://wpmozoblocks.com/image-stack/)
@@ -75,17 +75,17 @@ Add dividers between sections with the Separator block, using lines, icons, or c
 26. [Tilt Image](https://wpmozoblocks.com/tilt-image/)
 Add 3D tilt effects to your images with the Tilt Image block.
 27. [Advanced Button](https://wpmozoblocks.com/advanced-button/)
-Add enhanced functionality and styling options to buttons, including hover effects, animations, and customization with Advanced Button widget.
+Buttons with hover effects, animations and more styling options.
 28. [Rotating Text](https://wpmozoblocks.com/rotating-text/)
 Highlight key words or phrases with rotating effects using the WPMozo Rotating Text block, for drawing attention and boosting engagement.
 29. [Business Hours](https://wpmozoblocks.com/business-hours/)
 Show your business's opening hours with the Business Hours Block, with dates, weekday names and your own design.
 30. [Dropdown Button](https://wpmozoblocks.com/dropdown-button/)
-Display hidden links or content in a compact and user-friendly way with the WPMozo Dropdown Button block, perfect for navigation menus, quick actions, or additional options without cluttering the layout.
+Show hidden links or content in a compact dropdown, for menus, quick actions or extra options.
 31. [Scroll Text](https://wpmozoblocks.com/scroll-text/)
 Add animated scrolling text to your WordPress site with the WPMozo Scroll Text block, for highlighting important messages.
 32. [Image Hover Effect](https://wpmozoblocks.com/image-hover-effect/)
-Add stylish visual appeal to your website with interactive hover animations using the WPMozo Image Hover Effect block, ideal for highlighting images with elegant effects and smooth transitions.
+Add hover animations and smooth transitions to images.
 33. [Image Accordion](https://wpmozoblocks.com/image-accordion/)
 Display content on your images with vertical and horizontal accordion image sliders that show content when users hover or click on them.
 34. [Facebook Embedded Video](https://wpmozoblocks.com/facebook-blocks/)
@@ -99,23 +99,23 @@ Integrate Facebook Comments into your website with the Facebook Comments block e
 38. [Twitter Embedded Tweet](https://wpmozoblocks.com/twitter-blocks/)
 Embed your tweets and show them on your website pages with a number of customization options using the Twitter Embedded Tweet Block.
 39. [Twitter Share Button](https://wpmozoblocks.com/twitter-blocks/)
-Make users share post on their accounts containing your content right from your website page with the Twitter Share Button Block.
+Let visitors share your page on X (Twitter).
 40. [Twitter Follow Button](https://wpmozoblocks.com/twitter-blocks/)
-Use the Twitter Follow Button Block to make users follow you on your twitter account right from your website page.
+Let visitors follow your X (Twitter) account from your page.
 41. [Image Card Ticker](https://wpmozoblocks.com/image-card-ticker/)
-The Image Card Ticker block is perfect for showcasing brand logos, event snapshots, or any image-based content in a continuous scrolling format.
+Show logos or image cards in a continuous scrolling ticker.
 42. [Background Switcher](https://wpmozoblocks.com/background-switcher/)
-Display content on your WordPress website with various background in a single block be it image, color or gradient using the WPMozo Background Switcher block.
+Show content with switchable image, color or gradient backgrounds.
 43. [Scrolling Zoom Gallery](https://wpmozoblocks.com/scrolling-zoom-gallery/)
 Showcase images in a gallery that zooms as visitors scroll with the WPMozo Scrolling Zoom Gallery block.
 44. [Blog Timeline](https://wpmozoblocks.com/blog-timeline/)
 Showcase your blog posts on a timeline with the Blog Timeline Block.
 45. [Advanced Tooltip](https://wpmozoblocks.com/advanced-tooltip/)
-Enhance user interaction on your website with dynamic hover content using WPMozo Advanced Tooltip block for Gutenberg, perfect for showcasing extra information in a sleek and modern way.
+Show extra content in a tooltip when visitors hover over or click a button, icon, image or text.
 46. [Horizontal Scrolling Posts](https://wpmozoblocks.com/horizontal-scrolling-posts/)
 Showcase your blog posts in a unique horizontal layout using WPMozo Horizontal Scrolling Posts block for Gutenberg.
 47. [Team Slider](https://wpmozoblocks.com/team-slider/)
-Showcase team members or staff in an amazing slider using WPMozo Team Slider block for Gutenberg, Perfect for introducing your team or personnel on your website.
+Show your team members in a slider, with an optional popup for each member.
 48. [Scroll Stack Cards](https://wpmozoblocks.com/scroll-stack-cards/)
 Add movement and storytelling to your website using WPMozo Scroll Stack Cards block for Gutenberg.
 49. [Hover List](https://wpmozoblocks.com/hover-list/)
@@ -125,9 +125,9 @@ WPMozo Split Image block breaks an image into a customizable grid of square piec
 51. [Breadcrumbs](https://wpmozoblocks.com/breadcrumbs/)
 WPMozo Breadcrumbs block enables both users and search crawlers to easily explore different pages of the site.
 52. [Posts Ticker](https://wpmozoblocks.com/post-ticker/)
-WPMozo Posts Ticker block displays dynamic post titles in a fully customizable ticker bar, making it ideal for highlighting the latest news, updates, or featured blog posts.
+Show post titles in a customizable ticker bar, for the latest news or featured posts.
 53. [Wavy Gallery](https://wpmozoblocks.com/wavy-gallery/)
-WPMozo Wavy Gallery block adds a unique horizontal wave animation to your image gallery, perfect for showcasing portfolios, creative projects, and visual stories.
+Add a horizontal wave animation to an image gallery.
 54. [Call To Action](https://wpmozoblocks.com/call-to-action/)
 WPMozo Call To Action block adds a custom title, description and button.
 55. [Progress Bar](https://wpmozoblocks.com/progress-bar/)
@@ -176,9 +176,9 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 
 == Installation ==
 ### Minimum Requirements
-- PHP 7.0 or higher (PHP 7.3+ recommended).
+- PHP 7.4 or higher.
 - MySQL 5.6 or higher, or MariaDB 10.1 or higher.
-- WordPress 6.4 or higher.
+- WordPress 6.6 or higher.
 
 ### Automatic Installation
 1. Log in to your WordPress Dashboard.
@@ -193,15 +193,26 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 
 == Upgrade Notice ==
 = 1.9.4 =
-Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for all users.
+Security fixes. Now requires WordPress 6.6 or later. Recommended for all users.
 
 == Changelog ==
-2026-12-14 - Version 1.9.4
-* Fixed: Blocks not registering on WordPress 6.3–6.6.
+2026-12-15 - Version 1.9.4
+* Fixed: Security - Post Ticker custom separator text can no longer break out of its CSS value.
+* Fixed: Security - Advanced Tooltip inner content is now escaped.
 * Fixed: Security - Team Slider and Testimonial Slider no longer show private posts to users who cannot read them; the Team Slider popup only loads team members the visitor may see.
 * Fixed: Security - Heading level settings in Team Slider and Horizontal Scrolling Posts accept only H1–H6.
 * Fixed: Security - Post Ticker separator icon is now escaped.
 * Fixed: Security - Block style values and Block panel styles are validated so they can only style their own block.
+* Fixed: Blocks not registering on WordPress 6.6.
+* Fixed: The block editor could crash after publishing a post that contains a Post Ticker block.
+* Fixed: PHP warnings on the front end for Advanced Tooltip, Breadcrumb, Horizontal Scrolling Posts, Masonry Gallery, Portfolio Slider, Post Ticker, Team Slider and Testimonial Slider blocks saved without a block ID.
+* Fixed: Advanced Tooltip, Breadcrumb, Content Toggle, Flip Box and Logo Slider blocks not starting on sites that do not load jQuery Migrate.
+* Fixed: The Deactivate options page had an empty browser tab title and logged a PHP deprecation notice on PHP 8.1 and newer.
+* Updated: Magnific Popup lightbox library to version 1.2.0.
+* Updated: .json uploads, used by the Lottie block, are now allowed only while the Lottie block is enabled.
+* Updated: Minimum required WordPress version is now 6.6.
+
+2026-12-11 - Version 1.9.3
 * Fixed: Security - Block style settings are now sanitized before output in Team Slider, Testimonial Slider, Portfolio Slider, Horizontal Scrolling Posts, Post Ticker, Breadcrumb, Advanced Tooltip and Masonry Gallery blocks.
 * Fixed: Security - Added direct file access protection to block template files.
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
@@ -210,6 +221,8 @@ Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for 
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
 * Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
+* Updated: Replaced the GSAP and ScrollTrigger libraries with Anime.js (MIT) and a built-in scroll helper so every bundled library is now GPL-compatible. Animations look and behave the same.
+* Removed: GSAP and ScrollTrigger library files.
 
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
@@ -344,16 +357,16 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 * Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
 * Twenty Twenty: includes/assets/js/vendors/jquery_twentytwenty.js, includes/assets/css/vendors/twentytwenty.css. ISC License (https://www.isc.org/licenses/).
 * Lottie: includes/assets/js/vendors/lottie.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/airbnb/lottie-web (v5.7.3)
-* Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT).
+* Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/dimsemenov/Magnific-Popup (v1.2.0). The stylesheet is edited to remove `!important` from the `.mfp-wrap` outline and `.mfp-hide` display rules.
 * Popper: includes/assets/js/vendors/popper.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/floating-ui/floating-ui/tree/v2.x
 * Swiper: includes/assets/js/vendors/swiper-bundle.js, includes/assets/css/vendors/swiper-bundle.css. MIT (https://opensource.org/licenses/MIT).
 * Tilt: includes/assets/js/vendors/tilt-jquery.js. MIT (https://opensource.org/licenses/MIT).
 * Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js, includes/assets/css/vendors/tippy.min.css, includes/assets/css/vendors/all-animation.css (Tippy's animation styles). MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
 * TWBSPagination: includes/assets/js/vendors/twbsPagination.min.js. Apache (http://www.apache.org/licenses/LICENSE-2.0). Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
 * Font Awesome Free 6.7.2: includes/assets/fonts/fontawesome/. Icons: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Fonts: SIL OFL 1.1 (https://openfontlicense.org/), Code: MIT (https://opensource.org/licenses/MIT). Source: https://github.com/FortAwesome/Font-Awesome
-* Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints
+* Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints. Patched to replace jQuery APIs that jQuery 4 removes.
 * Chart JS: includes/assets/js/vendors/chart.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/chartjs/Chart.js (v4.5.1)
-* Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3)
+* Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3). Patched to replace jQuery APIs that jQuery 4 removes.
 
 == Documentation and Support ==
 - For detailed usage instructions, check out the [plugin documentation](https://wpmozo.com/documentation/wpmozo-blocks-and-addons/).

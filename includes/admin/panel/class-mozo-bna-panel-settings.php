@@ -38,7 +38,7 @@ class Mozo_Bna_Panel_Settings{
 				return $this->render_multiple_checkbox( $atts );
 				break;
 			default:
-				return 'Please define a field type.';
+				return esc_html__( 'Please define a field type.', 'wpmozo-blocks-and-addons' );
 		}
 	}
 
@@ -107,8 +107,8 @@ class Mozo_Bna_Panel_Settings{
 			return sprintf(
 				'<div class="wpmozo_bna_panel_field wpmozo_bna_panel_multiple_checkbox">
 					<div class="wpmozo_bna_panel_select_deselect" >
-						<span><input type="button" class="wpmozo_bna_panel_select_all" value="Select All"></span>
-						<span><input type="button" class="wpmozo_bna_panel_deselect_all" value="Deselect All"></span>
+						<span><input type="button" class="wpmozo_bna_panel_select_all" value="%5$s"></span>
+						<span><input type="button" class="wpmozo_bna_panel_deselect_all" value="%6$s"></span>
 						<span class="wpmozo_bna_panel_settings_info">%4$s</span>
 					</div>
 					<div class="wpmozo_bna_panel_multiple_checkboxes">
@@ -119,7 +119,9 @@ class Mozo_Bna_Panel_Settings{
 				$list,
 				esc_attr( $inactive_name ),
 				esc_attr( $inactive_value ),
-				$info
+				$info,
+				esc_attr__( 'Select All', 'wpmozo-blocks-and-addons' ),
+				esc_attr__( 'Deselect All', 'wpmozo-blocks-and-addons' )
 			);
 		}
 	}

@@ -9,7 +9,6 @@ use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 if ( ! function_exists( 'wpmozo_bna_horizontal_scrolling_post_render_callback' ) ) {
 	function wpmozo_bna_horizontal_scrolling_post_render_callback( $attributes ) {
 
-		$helpers = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
 		$layout              = Mozo_Bna_Helpers::sanitize_layout( $attributes['layout'] ?? 'layout1' );
@@ -48,6 +47,7 @@ if ( ! function_exists( 'wpmozo_bna_horizontal_scrolling_post_render_callback' )
 				array(
 					'post_type'           => 'post',
 					'post_status'         => 'publish',
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Needed to skip sticky posts.
 					'post__not_in'        => $sticky_posts,
 					'orderby'             => $post_order_by,
 					'order'               => $post_order,
@@ -125,10 +125,10 @@ if ( ! function_exists( 'wpmozo_bna_horizontal_scrolling_post_render_callback' )
 						</div>
 					</div>
 				</div>%5$s',
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				esc_attr( $layout ),
-				$helpers::esc_previously( $horizontal_scrolling_posts ),
-				esc_attr( $attributes['ID'] ),
+				$horizontal_scrolling_posts,
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$block_helpers::get_block_dynamic_style( 'horizontal-scrolling-posts', $attributes )
 			);
 		}

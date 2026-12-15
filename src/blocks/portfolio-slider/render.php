@@ -32,6 +32,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 			$query_args['offset'] = $offset_number;
 		}
 		if ( ! empty( $includes_categories ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to filter by category.
 			$query_args['tax_query'] = array( array(
 				'taxonomy' => 'wpmozo-ae-portfolio-category',
 				'field'    => 'term_id',
@@ -130,7 +131,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
 			));
 
 			$auto_height = ( $attributes['autoHeight'] ) ? 'true' : 'false';
@@ -187,28 +188,28 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 						</div>
 					</div>
 				</div>%9$s',
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				esc_attr( $layout ),
-				$helpers::esc_previously( $portfolios ),
-				$helpers::esc_previously( $data_attr_str ),
-				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $slider_arrows ),
-				$helpers::esc_previously( $pagination_dots ),
+				$portfolios,
+				$data_attr_str,
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
+				$slider_arrows,
+				$pagination_dots,
 				esc_attr( $equal_height_class ),
 				$block_helpers::get_block_dynamic_style( 'portfolio-slider', $attributes )
 			);
 		} else {
 			// No results output.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
 			));
 			$no_results_text = $attributes['noResultText'] ?? 'The portfolios you requested could not be found.';
 			$render_output = sprintf(
 				'<div id="block-%2$s" %1$s>
 					<div class="wpmozo_no_results">%3$s</div>
 				</div>',
-				$helpers::esc_previously( $wrapper_attributes ),
-				esc_attr( $attributes['ID'] ),
+				$wrapper_attributes,
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				esc_html( $no_results_text )
 			);
 		}

@@ -59,6 +59,8 @@ export default function Edit(props) {
 		_embed: true,
 		sticky: true,
 		_fields: 'id,title.rendered',
+		// Separate cache from the post being edited, so this partial record never replaces it (editor crash after publishing on older WordPress).
+		context: 'view',
 	};
 	const stickyPosts = useSelect(
 		(select) =>
@@ -71,6 +73,8 @@ export default function Edit(props) {
 		orderby: postOrderBy,
 		_embed: true,
 		_fields: 'id,title.rendered',
+		// Separate cache from the post being edited, so this partial record never replaces it (editor crash after publishing on older WordPress).
+		context: 'view',
 	};
 	if(stickyPosts){
 		queryArgs.per_page= postsToShow - (stickyPosts?.length || 0);
