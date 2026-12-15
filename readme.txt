@@ -207,6 +207,7 @@ Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for 
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
 * Fixed: "Rate us" link now opens the main reviews page.
 * Fixed: Advanced Tooltip, Breadcrumb, Content Toggle, Flip Box and Logo Slider blocks not starting on sites that do not load jQuery Migrate.
+* Fixed: The Deactivate options page had an empty browser tab title and logged a PHP deprecation notice on PHP 8.1 and newer.
 * IMPROVEMENT: Settings panel logo is now loaded from the plugin instead of an external site.
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
