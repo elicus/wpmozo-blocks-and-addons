@@ -33,7 +33,7 @@ if ( ! empty( $entrance_animation ) && 'fade' !== $entrance_animation ) {
 }
 // The <style> CSS is built from validated values (see Mozo_Bna_Block_Helpers::get_block_dynamic_style()).
 echo wp_kses( $helpers::get_block_dynamic_style( 'advanced-tooltip', $attributes ), array( 'style' => array() ) ); ?>
-<div <?php echo wp_kses_data( get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ) ) ) ); ?> id="block-<?php echo esc_attr($attributes['ID']); ?>">
+<div <?php echo wp_kses_data( get_block_wrapper_attributes(array('class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : '' ) ) ) ); ?> id="block-<?php echo esc_attr(( $attributes['ID'] ?? '' )); ?>">
 	<div class="wpmozo_advanced_tooltip icon_">
 		<div
 			class="wpmozo_tooltip_trigger_element_wrap trigger_type_<?php echo esc_attr( $trigger_element ); ?>"

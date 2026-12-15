@@ -123,6 +123,24 @@ function wpmozo_add_block_category($categories) {
 	) );
 }
 add_filter( 'block_categories_all', 'wpmozo_add_block_category');
+/**
+ * Register the `react-jsx-runtime` script on WordPress 6.3–6.5.
+ *
+ * The block editor scripts are built with the JSX runtime, which WordPress
+ * core only registers from 6.6. Without it, WordPress skips every block editor
+ * script, so the blocks are missing from the inserter. This registers the same
+ * file core ships (React 18.3.1) only when core has not registered it.
+ *
+ * @since 1.9.4
+ */
+function wpmozo_bna_register_jsx_runtime() {
+	if ( wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+		return;
+	}
+	$file = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? 'react-jsx-runtime.js' : 'react-jsx-runtime.min.js';
+	wp_register_script( 'react-jsx-runtime', WPMOZO_BNA_ASSETS_DIR_URL . 'js/vendors/react-jsx-runtime/' . $file, array( 'react' ), '18.3.1', false );
+}
+add_action( 'init', 'wpmozo_bna_register_jsx_runtime', 1 );
 add_action( 'init', 'wpmozo_bna_register_blocks' );
 add_action( 'init', 'wpmozo_bna_unregister_disabled_blocks', 50 );
 

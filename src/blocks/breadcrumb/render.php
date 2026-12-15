@@ -235,7 +235,7 @@ if ( ! function_exists( 'wpmozo_bna_breadcrumb_render_callback' ) ) {
 					</ol>
 				</div>
 			</div>%5$s',
-			esc_attr( $attributes['ID'] ),
+			esc_attr( ( $attributes['ID'] ?? '' ) ),
 			$wrapper_attributes,
 			$breadcrumb_layout,
 			$breadcrumb_list,

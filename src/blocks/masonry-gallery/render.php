@@ -69,7 +69,7 @@ if ( ! function_exists( 'wpmozo_bna_masonry_gallery_render_callback' ) ) {
 					</div>
 				</div>%4$s',
 				$wrapper_attributes,
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$gallery_images,
 				$block_helpers::get_block_dynamic_style( 'masonry-gallery', $attributes )
 			);

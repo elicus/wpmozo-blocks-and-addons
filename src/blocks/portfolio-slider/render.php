@@ -131,7 +131,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
 			));
 
 			$auto_height = ( $attributes['autoHeight'] ) ? 'true' : 'false';
@@ -192,7 +192,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 				esc_attr( $layout ),
 				$portfolios,
 				$data_attr_str,
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$slider_arrows,
 				$pagination_dots,
 				esc_attr( $equal_height_class ),
@@ -201,7 +201,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 		} else {
 			// No results output.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-portfolio-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' '
 			));
 			$no_results_text = $attributes['noResultText'] ?? 'The portfolios you requested could not be found.';
 			$render_output = sprintf(
@@ -209,7 +209,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 					<div class="wpmozo_no_results">%3$s</div>
 				</div>',
 				$wrapper_attributes,
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				esc_html( $no_results_text )
 			);
 		}

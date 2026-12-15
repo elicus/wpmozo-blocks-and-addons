@@ -303,7 +303,7 @@ if ( ! function_exists( 'wpmozo_bna_team_slider_render_callback' ) ) {
 
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-team-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass']: ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-team-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass']: ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
 			));
 
 			// Equal height team class.
@@ -321,7 +321,7 @@ if ( ! function_exists( 'wpmozo_bna_team_slider_render_callback' ) ) {
 						</div>
 					</div>
 				</div>%9$s',
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$wrapper_attributes,
 				esc_attr( $equal_height_class ),
 				$data_attr_str,

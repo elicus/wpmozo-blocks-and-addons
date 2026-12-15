@@ -109,7 +109,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 			wp_reset_postdata();
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] :''). ' ' .(isset($attributes['className']) ? $attributes['className'] :'')
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-advanced-tooltip' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] :''). ' ' .(isset($attributes['className']) ? $attributes['className'] :'')
 			));
 
 			// Get data attrs.
@@ -141,7 +141,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 			$slider_end = '';
 			if('scroll'!==$attributes['tickerEffect']){
 				if('fade' === $attributes['tickerEffect']){
-					$slider_start = '<div class="swiper-container swiper-container-fade swiper-' . esc_attr( $attributes['tickerEffect'] ) . '" data-order-id='.esc_attr( $attributes['ID'] ).'><div class="swiper-wrapper">';
+					$slider_start = '<div class="swiper-container swiper-container-fade swiper-' . esc_attr( $attributes['tickerEffect'] ) . '" data-order-id='.esc_attr( ( $attributes['ID'] ?? '' ) ).'><div class="swiper-wrapper">';
 				} else {
 					$slider_start = '<div class="swiper-container swiper-container-' . esc_attr( $attributes['tickerEffect'] ) . '"><div class="swiper-wrapper">';
 				}
@@ -175,7 +175,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 						</div>
 					</div>
 				</div>%9$s',
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),
@@ -198,7 +198,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 						</div>
 					</div>
 				</div>',
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),

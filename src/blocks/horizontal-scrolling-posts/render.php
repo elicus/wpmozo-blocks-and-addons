@@ -128,7 +128,7 @@ if ( ! function_exists( 'wpmozo_bna_horizontal_scrolling_post_render_callback' )
 				$wrapper_attributes,
 				esc_attr( $layout ),
 				$horizontal_scrolling_posts,
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$block_helpers::get_block_dynamic_style( 'horizontal-scrolling-posts', $attributes )
 			);
 		}

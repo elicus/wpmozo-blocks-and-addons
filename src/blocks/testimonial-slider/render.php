@@ -223,7 +223,7 @@ if ( ! function_exists( 'wpmozo_bna_testimonial_slider_render_callback' ) ) {
 
 			// Get wrapper attributes.
 			$wrapper_attributes = get_block_wrapper_attributes(array(
-				'class'=>'wpmozo-wrap-'.$attributes['ID'] . ' ' . 'wpmozo-testimonial-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
+				'class'=>'wpmozo-wrap-'.( $attributes['ID'] ?? '' ) . ' ' . 'wpmozo-testimonial-slider' . ' ' .(isset($attributes['wrapCustomClass']) ? $attributes['wrapCustomClass'] : ''). ' ' .(isset($attributes['className']) ? $attributes['className'] : '')
 			));
 
 			$auto_height = ( $attributes['autoHeight'] ) ? 'true' : 'false';
@@ -285,7 +285,7 @@ if ( ! function_exists( 'wpmozo_bna_testimonial_slider_render_callback' ) ) {
 				esc_attr( $layout ),
 				$testimonials,
 				$data_attr_str,
-				esc_attr( $attributes['ID'] ),
+				esc_attr( ( $attributes['ID'] ?? '' ) ),
 				$slider_arrows,
 				$pagination_dots,
 				esc_attr( $equal_height_class ),

@@ -193,10 +193,18 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 
 == Upgrade Notice ==
 = 1.9.4 =
-Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for all users.
+Security fixes, and blocks now register and show in the editor on WordPress 6.3–6.6. Recommended for all users.
 
 == Changelog ==
-2026-12-14 - Version 1.9.4
+2026-12-15 - Version 1.9.4
+* Fixed: Security - Post Ticker custom separator text can no longer break out of its CSS value.
+* Fixed: Blocks missing from the block editor on WordPress 6.3–6.5.
+* Fixed: The block editor could crash after publishing a post that contains a Post Ticker block (WordPress 6.3–6.x).
+* Fixed: PHP warnings on the front end for Advanced Tooltip, Breadcrumb, Horizontal Scrolling Posts, Masonry Gallery, Portfolio Slider, Post Ticker, Team Slider and Testimonial Slider blocks saved without a block ID.
+* Fixed: Advanced Tooltip, Breadcrumb, Content Toggle, Flip Box and Logo Slider blocks not starting on sites that do not load jQuery Migrate.
+* Fixed: The Deactivate options page had an empty browser tab title and logged a PHP deprecation notice on PHP 8.1 and newer.
+* Updated: Magnific Popup lightbox library to version 1.2.0.
+* Updated: .json uploads, used by the Lottie block, are now allowed only while the Lottie block is enabled.
 * Fixed: Blocks not registering on WordPress 6.3–6.6.
 * Fixed: Security - Team Slider and Testimonial Slider no longer show private posts to users who cannot read them; the Team Slider popup only loads team members the visitor may see.
 * Fixed: Security - Heading level settings in Team Slider and Horizontal Scrolling Posts accept only H1–H6.
@@ -206,14 +214,10 @@ Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for 
 * Fixed: Security - Added direct file access protection to block template files.
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
 * Fixed: "Rate us" link now opens the main reviews page.
-* Fixed: Advanced Tooltip, Breadcrumb, Content Toggle, Flip Box and Logo Slider blocks not starting on sites that do not load jQuery Migrate.
-* Fixed: The Deactivate options page had an empty browser tab title and logged a PHP deprecation notice on PHP 8.1 and newer.
 * IMPROVEMENT: Settings panel logo is now loaded from the plugin instead of an external site.
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
 * Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
-* Updated: Magnific Popup lightbox library to version 1.2.0.
-* Updated: .json uploads, used by the Lottie block, are now allowed only while the Lottie block is enabled.
 
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
@@ -343,6 +347,7 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 - Privacy Policy: https://x.com/en/privacy
 
 == Third Party Code Credits ==
+* React JSX runtime: includes/assets/js/vendors/react-jsx-runtime/react-jsx-runtime.min.js (readable source: react-jsx-runtime.js in the same folder), copied from WordPress core. Loaded only on WordPress 6.3–6.5, where core does not include it. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/facebook/react (v18.3.1)
 * Anime.js: includes/assets/js/vendors/anime/anime.umd.min.js. MIT (https://opensource.org/licenses/MIT), licence file included in the same folder. Source: https://github.com/juliangarnier/anime (v5.0.0)
 * Isotope: includes/assets/js/vendors/isotope.pkgd.js. GPLv3 (https://www.gnu.org/licenses/gpl-3.0.html).
 * Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
