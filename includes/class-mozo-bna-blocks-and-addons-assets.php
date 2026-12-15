@@ -174,6 +174,16 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 			true
 		);
 
+		// Pro 1.1.0 and older pass HTML lightbox captions without opting in to
+		// Magnific Popup 1.2.0's allowHTMLInTemplate, so 1.2.0 would print the tags as text.
+		// Remove once those Pro versions are no longer supported.
+		if ( defined( 'WPMOZO_BNA_PRO_VERSION' ) && version_compare( WPMOZO_BNA_PRO_VERSION, '1.1.0', '<=' ) ) {
+			wp_add_inline_script(
+				$this->plugin_name . '-magnificPopup-script',
+				'jQuery.magnificPopup.defaults.allowHTMLInTemplate = true;'
+			);
+		}
+
 		wp_register_script(
 			$this->plugin_name . '-popper-script',
 			WPMOZO_BNA_ASSETS_DIR_URL . 'js/vendors/popper.min.js',

@@ -77,7 +77,6 @@ $(document).ready(function(e) {
 						'<div class="mfp-close"></div>' +
 						'<div class="mfp-img"></div>' +
 						'</div>',
-					tError: '<a href="%url%">The image</a> could not be loaded.',
 				},
 			});
 		}

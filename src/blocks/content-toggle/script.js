@@ -1,5 +1,5 @@
 import $ from 'jquery';
-$(window).load(function() {
+$(window).on('load', function() {
     window.addEventListener('toggleAdded', () => {
         $('.wpmozo-bna-toggle-field').trigger('change');
     });

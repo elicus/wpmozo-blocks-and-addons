@@ -7,10 +7,10 @@ var wpmozo_init_rotating_text = function( $, element = null ) {
             textWrap = $(this).find('.wpmozo-bna-rotating-text-wrap');
         let text    = $textEl.text().trim() + ' '; // Add space at end to show space.
         if ( parseInt( textWrap.attr( 'data-pause' ) ) ) {
-            textWrap.mouseenter(function(){
+            textWrap.on('mouseenter', function(){
                 $textEl.css('animation-play-state', 'paused');
             });
-            textWrap.mouseleave(function(){
+            textWrap.on('mouseleave', function(){
                 $textEl.css('animation-play-state', 'running');
             });
         } else{

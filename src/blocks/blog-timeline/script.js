@@ -27,7 +27,7 @@ jQuery( document ).ready( function($) {
 	} );
 
 	// On resize.
-	$( window ).resize( function() {
+	$( window ).on( 'resize', function() {
 		$('body').find('.wp-block-wpmozo-blog-timeline').each( function() {
 			var $this = $(this);
 			if ($this.find( '.wpmozo_bna_blog_timeline_post').length > 0 ) {

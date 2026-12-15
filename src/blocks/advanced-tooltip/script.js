@@ -1,5 +1,5 @@
 import $ from 'jquery';
-$(window).load(function() {
+$(window).on('load', function() {
 	$('.wp-block-wpmozo-advanced-tooltip').each(function() {
 		initAdvancedButton($(this), 'load');
 	});

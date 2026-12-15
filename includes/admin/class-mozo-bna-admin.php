@@ -41,7 +41,7 @@ class Mozo_Bna_Admin {
 		if ( ! self::meta_box_exists( 'wpmozo_ae_testimonial_metabox', 'wpmozoae-testimonial', 'normal' ) ) {
 			add_meta_box(
 				'wpmozo_ae_testimonial_metabox',
-				'<img class="wpmozo_ae_meta_image" src="'.WPMOZO_BNA_ASSETS_DIR_URL.'images/favicon-for-wpmozo-addons-for-blocks.png'.'"/>Testimonial Meta Fields',
+				self::metabox_icon() . esc_html__( 'Testimonial Meta Fields', 'wpmozo-blocks-and-addons' ),
 				array( __class__, 'testimonial_metabox_callback' ),
 				'wpmozoae-testimonial',
 				'normal',
@@ -52,7 +52,7 @@ class Mozo_Bna_Admin {
 		if ( ! self::meta_box_exists( 'wpmozo_ae_team_member_metabox', 'wpmozoae-team-member', 'normal' ) ) {
 			add_meta_box(
 				'wpmozo_ae_team_member_metabox',
-				'<img class="wpmozo_ae_meta_image" src="'.WPMOZO_BNA_ASSETS_DIR_URL.'images/favicon-for-wpmozo-addons-for-blocks.png'.'"/>Team Member Information',
+				self::metabox_icon() . esc_html__( 'Team Member Information', 'wpmozo-blocks-and-addons' ),
 				array( __class__, 'team_member_metabox_callback' ),
 				'wpmozoae-team-member',
 				'normal',
@@ -63,13 +63,24 @@ class Mozo_Bna_Admin {
 		if ( ! self::meta_box_exists( 'wpmozo_ae_portfolio_metabox', 'wpmozoae-portfolio', 'normal' ) ) {
 			add_meta_box(
 				'wpmozo_ae_portfolio_metabox',
-				'<img class="wpmozo_ae_meta_image" src="'.WPMOZO_BNA_ASSETS_DIR_URL.'images/favicon-for-wpmozo-addons-for-blocks.png'.'"/>Portfolio Details',
+				self::metabox_icon() . esc_html__( 'Portfolio Details', 'wpmozo-blocks-and-addons' ),
 				array( __class__, 'portfolio_metabox_callback' ),
 				'wpmozoae-portfolio',
 				'normal',
 				'high'
 			);
 		}
+	}
+
+	/**
+	 * Plugin icon shown before the metabox titles.
+	 *
+	 * @since 1.9.4
+	 *
+	 * @return string
+	 */
+	private static function metabox_icon() {
+		return '<img class="wpmozo_ae_meta_image" src="' . esc_url( WPMOZO_BNA_ASSETS_DIR_URL . 'images/favicon-for-wpmozo-addons-for-blocks.png' ) . '" alt="" />';
 	}
 
 	/**

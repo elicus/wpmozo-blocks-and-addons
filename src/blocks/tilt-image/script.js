@@ -361,7 +361,7 @@ jQuery(document).ready(function ($) {
 		wpmozoInitTilt($(this));
 	});
 
-	jQuery(window).resize(
+	jQuery(window).on('resize',
 		function () {
 
 			jQuery("body").find(".wpmozo-bna-tilt-image").each(function () {

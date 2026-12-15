@@ -77,7 +77,6 @@ function initMasonryGallery($galleryContainer) {
 				titleSrc: function(item) {
 					return item.el.find('.wpmozo_masonry_gallery_title_caption_wrapper').length > 0 ? item.el.find('.wpmozo_masonry_gallery_title_caption_wrapper').html() : '';
 				},
-				tError: '<a href="%url%">The image</a> could not be loaded.',
 			},
 			allowHTMLInTemplate: true
 		});

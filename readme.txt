@@ -176,9 +176,9 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 
 == Installation ==
 ### Minimum Requirements
-- PHP 7.0 or higher (PHP 7.3+ recommended).
+- PHP 7.4 or higher.
 - MySQL 5.6 or higher, or MariaDB 10.1 or higher.
-- WordPress 6.4 or higher.
+- WordPress 6.3 or higher.
 
 ### Automatic Installation
 1. Log in to your WordPress Dashboard.
@@ -206,10 +206,13 @@ Security fixes, and blocks now register on WordPress 6.3–6.6. Recommended for 
 * Fixed: Security - Added direct file access protection to block template files.
 * Fixed: Fatal error on PHP 7 caused by a PHP 8-only function.
 * Fixed: "Rate us" link now opens the main reviews page.
+* Fixed: Advanced Tooltip, Breadcrumb, Content Toggle, Flip Box and Logo Slider blocks not starting on sites that do not load jQuery Migrate.
 * IMPROVEMENT: Settings panel logo is now loaded from the plugin instead of an external site.
 * IMPROVEMENT: Added readable source for the admin settings panel script and stylesheet.
 * IMPROVEMENT: Readme now documents the external services used by the Facebook and Twitter blocks, the plugin source code and build instructions, and source links for third-party libraries.
 * Updated: Minimum requirements are now WordPress 6.3 and PHP 7.4.
+* Updated: Magnific Popup lightbox library to version 1.2.0.
+* Updated: .json uploads, used by the Lottie block, are now allowed only while the Lottie block is enabled.
 
 2026-11-29 - Version 1.9.1
 * New: Design tab > Block panel (background, padding, margin, border, box shadow, transition duration) shared by every block.
@@ -344,16 +347,16 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 * Event Move: includes/assets/js/vendors/jquery_event_move.js. WTFPL (https://plugins.jquery.com/event.move/).
 * Twenty Twenty: includes/assets/js/vendors/jquery_twentytwenty.js, includes/assets/css/vendors/twentytwenty.css. ISC License (https://www.isc.org/licenses/).
 * Lottie: includes/assets/js/vendors/lottie.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/airbnb/lottie-web (v5.7.3)
-* Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT).
+* Magnific Popup: includes/assets/js/vendors/magnificPopup.js, includes/assets/css/vendors/magnificPopup.css. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/dimsemenov/Magnific-Popup (v1.2.0). The stylesheet is edited to remove `!important` from the `.mfp-wrap` outline and `.mfp-hide` display rules.
 * Popper: includes/assets/js/vendors/popper.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/floating-ui/floating-ui/tree/v2.x
 * Swiper: includes/assets/js/vendors/swiper-bundle.js, includes/assets/css/vendors/swiper-bundle.css. MIT (https://opensource.org/licenses/MIT).
 * Tilt: includes/assets/js/vendors/tilt-jquery.js. MIT (https://opensource.org/licenses/MIT).
 * Tippy: includes/assets/js/vendors/tippy-bundle.umd.min.js, includes/assets/css/vendors/tippy.min.css, includes/assets/css/vendors/all-animation.css (Tippy's animation styles). MIT (https://opensource.org/licenses/MIT). Source: https://github.com/atomiks/tippyjs
 * TWBSPagination: includes/assets/js/vendors/twbsPagination.min.js. Apache (http://www.apache.org/licenses/LICENSE-2.0). Source: https://github.com/josecebe/twbs-pagination (v1.4.2)
 * Font Awesome Free 6.7.2: includes/assets/fonts/fontawesome/. Icons: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Fonts: SIL OFL 1.1 (https://openfontlicense.org/), Code: MIT (https://opensource.org/licenses/MIT). Source: https://github.com/FortAwesome/Font-Awesome
-* Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints
+* Waypoints: includes/assets/js/vendors/waypoints.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/imakewebthings/waypoints. Patched to replace jQuery APIs that jQuery 4 removes.
 * Chart JS: includes/assets/js/vendors/chart.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/chartjs/Chart.js (v4.5.1)
-* Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3)
+* Magnify: includes/assets/js/vendors/magnify.min.js. MIT (https://opensource.org/licenses/MIT). Source: https://github.com/thdoan/magnify (v2.3.3). Patched to replace jQuery APIs that jQuery 4 removes.
 
 == Documentation and Support ==
 - For detailed usage instructions, check out the [plugin documentation](https://wpmozo.com/documentation/wpmozo-blocks-and-addons/).

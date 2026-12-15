@@ -188,13 +188,13 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 						</div>
 					</div>
 				</div>%9$s',
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				esc_attr( $layout ),
-				$helpers::esc_previously( $portfolios ),
-				$helpers::esc_previously( $data_attr_str ),
+				$portfolios,
+				$data_attr_str,
 				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $slider_arrows ),
-				$helpers::esc_previously( $pagination_dots ),
+				$slider_arrows,
+				$pagination_dots,
 				esc_attr( $equal_height_class ),
 				$block_helpers::get_block_dynamic_style( 'portfolio-slider', $attributes )
 			);
@@ -208,7 +208,7 @@ if ( ! function_exists( 'wpmozo_bna_portfolio_slider_render_callback' ) ) {
 				'<div id="block-%2$s" %1$s>
 					<div class="wpmozo_no_results">%3$s</div>
 				</div>',
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				esc_attr( $attributes['ID'] ),
 				esc_html( $no_results_text )
 			);

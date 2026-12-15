@@ -153,7 +153,7 @@ if ( ! function_exists( 'wpmozo_bna_team_slider_render_callback' ) ) {
 						</div>',
 						get_the_permalink(),
 						esc_html( $button_text ),
-						$helpers::esc_previously( $button_icon_html ),
+						$button_icon_html,
 						implode( ' ', $btn_classes )
 					);
 				}
@@ -322,13 +322,13 @@ if ( ! function_exists( 'wpmozo_bna_team_slider_render_callback' ) ) {
 					</div>
 				</div>%9$s',
 				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				esc_attr( $equal_height_class ),
-				$helpers::esc_previously( $data_attr_str ),
+				$data_attr_str,
 				esc_attr( $layout ),
-				$helpers::esc_previously( $team_members ),
-				$helpers::esc_previously( $slider_arrows ),
-				$helpers::esc_previously( $pagination_dots ),
+				$team_members,
+				$slider_arrows,
+				$pagination_dots,
 				$block_helpers::get_block_dynamic_style( 'team-slider', $attributes )
 			);
 		}

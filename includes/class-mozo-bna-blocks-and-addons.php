@@ -215,7 +215,7 @@ class Mozo_Bna_Blocks_And_Addons {
 		add_action( 'wp_enqueue_scripts', array( $this->classes['astreg'], 'enqueue_block_script_in_footer' ), 20 );
 
 		// Use a higher priority to ensure our filter runs after others.
-		add_filter( 'upload_mimes', array( $this, 'wpmozo_custom_upload_mimes' ), 999 );
+		add_filter( 'upload_mimes', array( $this, 'wpmozo_custom_upload_mimes' ), 999, 2 );
 		add_filter( 'wp_theme_json_data_theme', array( $this, 'wpmozo_override_theme_json' ), 20 );
 	}
 
@@ -274,19 +274,25 @@ class Mozo_Bna_Blocks_And_Addons {
 	}
 
 	/**
-	 * Add .json files as supported format in the uploader.
+	 * Allow .json uploads for the Lottie block's animation files.
+	 *
+	 * Only while the Lottie block is enabled in the settings panel, and only
+	 * for users who can upload files.
 	 *
 	 * @param array<string, string> $mimes Already supported mime types.
+	 * @param int|WP_User|null      $user  User the list is for, null for the current user.
 	 * @return array<string, string>
 	 */
-	public function wpmozo_custom_upload_mimes( $mimes ){
-		// Remove any existing .json mime type to avoid conflicts.
-		foreach ( $mimes as $ext => $type ) {
-			if ( $ext === 'json' ) {
-				unset( $mimes[ $ext ] );
-			}
+	public function wpmozo_custom_upload_mimes( $mimes, $user = null ) {
+		if ( in_array( 'lottie', self::get_deactivate_blocks(), true ) ) {
+			return $mimes;
 		}
-		// Allow JSON files.
+
+		$can_upload = null === $user ? current_user_can( 'upload_files' ) : user_can( $user, 'upload_files' );
+		if ( ! $can_upload ) {
+			return $mimes;
+		}
+
 		$mimes['json'] = 'application/json';
 		return $mimes;
 	}

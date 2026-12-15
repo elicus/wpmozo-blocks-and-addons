@@ -3,13 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-use WPMOZO\BNA\Helpers\Mozo_Bna_Helpers;
 use WPMOZO\BNA\Helpers\Mozo_Bna_Block_Helpers;
 
 if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 	function wpmozo_bna_post_ticker_render_callback( $attributes ) {
 
-		$helpers       = new Mozo_Bna_Helpers();
 		$block_helpers = new Mozo_Bna_Block_Helpers();
 
 		$layout             = $attributes['layout'] ?? 'layout1';
@@ -178,7 +176,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 					</div>
 				</div>%9$s',
 				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),
 				'' !== $attributes['tickerLabel'] ? '<div class="wpmozo_post_ticker_label">'.esc_html( $attributes['tickerLabel'] ).'</div>' : '',
@@ -201,7 +199,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 					</div>
 				</div>',
 				esc_attr( $attributes['ID'] ),
-				$helpers::esc_previously( $wrapper_attributes ),
+				$wrapper_attributes,
 				isset( $attributes['tickerEffect'] ) ? esc_attr( $attributes['tickerEffect'] ) : 'slide',
 				esc_attr( wp_json_encode( $dataAttr ) ),
 				!empty( $attributes['noResultText'] ) ? esc_html( $attributes['noResultText'] ) : 'No Results Found',

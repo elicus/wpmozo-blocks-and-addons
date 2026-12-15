@@ -1,5 +1,5 @@
 import $ from 'jquery';
-$(window).load(function() {
+$(window).on('load', function() {
     jQuery('body').find('.wpmozo-bna-flip-box-wrap').each(function () {
         jQuery('.wpmozo-bna-flip-box-wrap').each(function () {
             const $sides = $(this).find('.wpmozo-bna-flip-box-side');

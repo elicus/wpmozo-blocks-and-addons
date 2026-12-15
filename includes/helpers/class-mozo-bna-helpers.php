@@ -19,12 +19,18 @@ if ( ! defined( 'WPINC' ) ) {
 class Mozo_Bna_Helpers{
 
 	/**
-	 * Pass thru semantical previously escaped acknowledgement.
+	 * Returns the value unchanged. This is not an escaping function.
+	 *
+	 * Nothing in this plugin calls it any more: its output is escaped where it
+	 * is printed. It is kept only because WPMozo Blocks and Addons Pro 1.1.0
+	 * and older call it, and removing it would be a fatal error on sites that
+	 * update this plugin before Pro. Remove it once Pro no longer uses it.
 	 *
 	 * @since 1.5.0
+	 * @deprecated 1.9.4 Escape at output instead.
 	 *
-	 * @param string value being passed through
-	 * @return string
+	 * @param mixed $passthru Value to return.
+	 * @return mixed
 	 */
 	public static function esc_previously( $passthru ) {
 		return $passthru;
