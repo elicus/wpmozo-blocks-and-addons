@@ -31,6 +31,7 @@ if ( ! function_exists( 'wpmozo_bna_team_slider_render_callback' ) ) {
 			$query_args['perm'] = 'readable';
 		}
 		if ( ! empty( $includes_categories ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Needed to filter by category.
 			$query_args['tax_query'] = array( array(
 				'taxonomy' => 'wpmozo-ae-team-member-category',
 				'field'    => 'term_id',

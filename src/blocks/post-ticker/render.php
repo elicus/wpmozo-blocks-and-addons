@@ -47,6 +47,7 @@ if ( ! function_exists( 'wpmozo_bna_post_ticker_render_callback' ) ) {
 				array(
 					'post_type'           => $postType,
 					'post_status'         => 'publish',
+					// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Needed to skip sticky posts.
 					'post__not_in'        => $sticky_posts,
 					'orderby'             => $post_order_by,
 					'order'               => $post_order,

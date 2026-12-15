@@ -135,7 +135,6 @@ class Mozo_Bna_Blocks_And_Addons {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Defines core functions available on both the front-end and admin.
-	 * - Mozo_Bna_Blocks_And_Addons_i18n. Defines internationalization functionality.
 	 *
 	 * Create an instance of the loader which will be used to register the hooks
 	 * with WordPress.
@@ -158,12 +157,6 @@ class Mozo_Bna_Blocks_And_Addons {
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'helpers/class-mozo-bna-block-helpers.php';
 
 		/**
-		 * The class responsible for defining internationalization functionality
-		 * of the plugin.
-		 */
-		require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-blocks-and-addons-i18n.php';
-
-		/**
 		 * The class responsible for registering and enqueuing scripts and styles
 		 * for the plugin.
 		 */
@@ -180,10 +173,8 @@ class Mozo_Bna_Blocks_And_Addons {
 		 */
 		require_once WPMOZO_BNA_INC_DIR_PATH . 'class-mozo-bna-public.php';
 
-		$wpmozo_i18n   = new Mozo_Bna_Blocks_And_Addons_I18n();
 		$wpmozo_assets = new Mozo_Bna_Blocks_And_Addons_Assets();
 
-		$this->classes['i18n']  = $wpmozo_i18n;
 		$this->classes['astreg']  = $wpmozo_assets;
 	}
 
@@ -216,7 +207,6 @@ class Mozo_Bna_Blocks_And_Addons {
 	 * @since  1.0.0
 	 */
 	public function add_hooks() {
-		add_action( 'plugins_loaded', array( $this->classes['i18n'], 'load_plugin_textdomain' ) );
 		add_action( 'init', array( $this->classes['astreg'], 'wpmozo_register_scripts_and_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this->classes['astreg'], 'enqueue_block_editor_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( $this->classes['astreg'], 'enqueue_block_assets' ) );

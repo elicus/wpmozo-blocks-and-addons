@@ -392,7 +392,8 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 			$this->plugin_name . '-metaboxes',
 			WPMOZO_BNA_ASSETS_DIR_URL . 'js/wpmozo-admin-metaboxes.js',
 			array( 'jquery' ),
-			WPMOZO_BNA_VERSION
+			WPMOZO_BNA_VERSION,
+			true
 		);
 
 		// Check if we're on post edit/add screen for a specific CPT

@@ -1,15 +1,9 @@
 <?php
 /**
- *
- * * @link            https://elicus.com
- * @since             1.0.0
- * @package           WPMozo_Blocks_And_Addons
- *
  * @wordpress-plugin
  * Plugin Name:       WPMozo Blocks and Addons
  * Plugin URI:        https://wpmozo.com/product/wpmozo-blocks-and-addons
- * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor.
- * It provides a variety of blocks to help you create interactive content in WordPress.
+ * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create interactive content in WordPress.
  * Version:           1.9.4
  * Requires at least: 6.3
  * Requires PHP:      7.4
@@ -18,7 +12,10 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wpmozo-blocks-and-addons
- *
+ * 
+ * @link              https://elicus.com
+ * @since             1.0.0
+ * @package           WPMozo_Blocks_And_Addons
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

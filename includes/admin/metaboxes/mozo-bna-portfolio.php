@@ -8,11 +8,8 @@
  * @package    WPMozo_Blocks_And_Addons
  * @subpackage WPMozo_Blocks_And_Addons/admin
  */
-
-// If this file is called directly, abort.
-if ( ! defined( 'WPINC' ) ) {
-	die;
-}
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || die( 'No script kiddies please!' );
 
 global $post;
 
