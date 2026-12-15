@@ -1,12 +1,18 @@
-( function ( $ ) {
-    $( ".wpmozo-bna-image-magnifier-wrapper" ).each( function() {
+import $ from 'jquery';
 
-    	let speed = $(this).closest('.wpmozo-bna-image-magnifier').data('speed'),
-    		src = $(this).closest('.wpmozo-bna-image-magnifier').data('src');
+// Wait for the DOM: magnify.min.js is printed in the footer, after this file.
+$( function () {
+	if ( 'function' !== typeof $.fn.magnify ) {
+		return;
+	}
 
-    	$(this).find( ".zoom" ).magnify( {
-            speed: speed,
-            src: src
-        } );
-    } );
-} )( jQuery );
+	$( '.wpmozo-bna-image-magnifier-wrapper' ).each( function () {
+		const speed = $( this ).closest( '.wpmozo-bna-image-magnifier' ).data( 'speed' ),
+			src = $( this ).closest( '.wpmozo-bna-image-magnifier' ).data( 'src' );
+
+		$( this ).find( '.zoom' ).magnify( {
+			speed: speed,
+			src: src,
+		} );
+	} );
+} );

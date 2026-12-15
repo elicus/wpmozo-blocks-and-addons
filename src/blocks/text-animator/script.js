@@ -16,7 +16,10 @@ function resetAnimation(animatedBlock) {
         'wpmozo_animation_stop wpmozo_animation_paused'
     );
 
-    animatedBlock[0].offsetHeight;
+    // Force a reflow so the animation classes can start again.
+    if ( animatedBlock[0] ) {
+        animatedBlock[0].offsetHeight;
+    }
 }
 
 jQuery( document ).ready( function($) {
@@ -39,6 +42,11 @@ jQuery( document ).ready( function($) {
 function initWPMozoTextAnimator( $thisObj ) {
 	let animatedBlock = $thisObj.find( '.animated_text' );
 	let words         = [];
+
+	// In the editor the block can be in the page before its text is rendered.
+	if ( 0 === animatedBlock.length ) {
+		return;
+	}
 
 	// Reset any previous intervals/animations.
 	resetAnimation(animatedBlock);

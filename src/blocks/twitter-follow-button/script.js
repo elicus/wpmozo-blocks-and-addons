@@ -28,6 +28,11 @@ function wpmozo_init_twitter_follow_button( thisObj ) {
 
 	const container = thisObj.find( '.wpmozo_twitter_embedded_follow_button' );
 
+	// In the editor the block can be in the page before its markup is rendered.
+	if ( 0 === container.length ) {
+		return;
+	}
+
 	jQuery.getScript( 'https://platform.twitter.com/widgets.js', function() {
 		thisObj.find( '.twitter-follow-button-rendered' ).remove();
 		thisObj.find( '.wpmozo_twitter_embed_follow_button' ).toggle( true );

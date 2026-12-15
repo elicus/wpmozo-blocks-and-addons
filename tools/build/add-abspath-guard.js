@@ -3,7 +3,8 @@
  *
  * `wp-scripts build --blocks-manifest` regenerates build/blocks-manifest.php
  * without an ABSPATH check. This script inserts one right after the opening
- * `<?php` tag. It is safe to run more than once.
+ * `<?php` tag. It also adds index.php to build/ and build/blocks/.
+ * It is safe to run more than once.
  *
  * Runs automatically after `npm run build` (the "postbuild" script).
  */
@@ -43,6 +44,21 @@ for ( const relative of files ) {
 
 	fs.writeFileSync( file, source.replace( '<?php\n', `<?php\n${ guard }` ) );
 	console.log( `add-abspath-guard: guard added to ${ relative }.` );
+}
+
+// The build cleans build/ each time, so add back the empty index.php files
+// that stop the folders from being listed.
+for ( const folder of [ 'build', 'build/blocks' ] ) {
+	const dir = path.join( root, folder );
+
+	if ( ! fs.existsSync( dir ) ) {
+		console.error( `add-abspath-guard: ${ folder } not found.` );
+		failed = true;
+		continue;
+	}
+
+	fs.writeFileSync( path.join( dir, 'index.php' ), '<?php // Silence is golden' );
+	console.log( `add-abspath-guard: ${ folder }/index.php added.` );
 }
 
 process.exitCode = failed ? 1 : 0;

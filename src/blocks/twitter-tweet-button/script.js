@@ -23,6 +23,11 @@ function wpmozo_init_twitter_tweet_button( thisObj ) {
 	const buttonObj = thisObj.find( '.wpmozo_twitter_embed_tweet_button' );
 	const customURL = buttonObj.attr( 'data-url' );
 
+	// In the editor the block can be in the page before its markup is rendered.
+	if ( 0 === container.length ) {
+		return;
+	}
+
 	jQuery.getScript( 'https://platform.twitter.com/widgets.js', function() {
 		thisObj.find( '.twitter-share-button-rendered' ).remove();
 		thisObj.find( '.wpmozo_twitter_embed_tweet_button' ).toggle( true );
