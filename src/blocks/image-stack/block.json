@@ -30,7 +30,7 @@
 		"itemBorderWidth": { "type": "number" },
 		"borderColor": { "type": "string" },
 		"borderHoverColor": { "type": "string" },
-		"itemBorderRadius": { "type": "object" },
+		"itemBorderRadius": { "type": [ "string", "number" ] },
 
 		"tooltipColor": { "type": "string","default": "" },
 		"tooltipHoverColor": { "type": "string","default": "" },

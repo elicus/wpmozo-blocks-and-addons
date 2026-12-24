@@ -369,7 +369,8 @@ class Mozo_Bna_Post_Types {
 
 		$data['short_description']    = get_post_meta( $post->ID, 'wpmozo_ae_team_member_short_desc', true );
 		$data['designation']          = get_post_meta( $post->ID, 'wpmozo_ae_team_member_designation', true );
-		$data['phone_number']         = get_post_meta( $post->ID, 'wpmozo_ae_team_member_phone_number', true );
+		// For the editor previews only: this response is public.
+		$data['phone_number']         = current_user_can( 'edit_posts' ) ? get_post_meta( $post->ID, 'wpmozo_ae_team_member_phone', true ) : '';
 		$data['email_address']        = get_post_meta( $post->ID, 'wpmozo_ae_team_member_email', true );
 		$data['website']              = get_post_meta( $post->ID, 'wpmozo_ae_team_member_website', true );
 		$data['facebook']             = get_post_meta( $post->ID, 'wpmozo_ae_team_member_facebook', true );

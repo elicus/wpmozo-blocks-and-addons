@@ -1,5 +1,7 @@
-jQuery('.wpmozo-bna-before-after-image-wrapper').each( function( key, el ) {
-    let $this         = jQuery( this ),
+import $ from 'jquery';
+
+$('.wpmozo-bna-before-after-image-wrapper').each( function( key, el ) {
+    let $this         = $( this ),
         before_label  = $this.data('before-label'),
         after_label   = $this.data('after-label'),
         handle_offset = $this.data('handle-offset'),

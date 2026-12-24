@@ -99,3 +99,9 @@
 	min-height: 30px;
 	width: 100%;
 }
+
+/* Grayscale Photos off: photos and the lightbox show in colour. */
+.wpmozo_wavy_gallery_wrapper[data-grayscale="false"] .wpmozo_wavy_gallery_item img,
+.wpmozo_wavy_gallery_overlay.wpmozo_wavy_gallery_color .wpmozo_wavy_gallery_item img{
+	filter: none;
+}

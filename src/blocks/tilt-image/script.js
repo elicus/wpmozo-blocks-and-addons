@@ -1,33 +1,6 @@
-'use strict';
+import $ from 'jquery';
 
-var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) {
-	return typeof obj;
-} : function (obj) {
-	return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
-};
-
-(function (factory) {
-	if (typeof define === 'function' && define.amd) {
-		// AMD. Register as an anonymous module.
-		define(['jquery'], factory);
-	} else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
-		// Node/CommonJS
-		module.exports = function (root, jQuery) {
-			if (jQuery === undefined) {
-				if (typeof window !== 'undefined') {
-					jQuery = require('jquery');
-				} else {
-					jQuery = require('jquery')(root);
-				}
-			}
-			factory(jQuery);
-			return jQuery;
-		};
-	} else {
-		// Browser globals
-		factory(jQuery);
-	}
-})(function ($) {
+(function ($) {
 	$.fn.tilt = function (options) {
 
 		/**
@@ -316,9 +289,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	 * Auto load
 	 */
 	$('[data-tilt]').tilt();
-
-	return true;
-});
+})($);
 
 jQuery(document).ready(function ($) {
 

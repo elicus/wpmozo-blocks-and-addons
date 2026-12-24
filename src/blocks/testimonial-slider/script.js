@@ -1,5 +1,5 @@
-import { wpmozo_is_empty } from "../../common/utils";
 import $ from 'jquery';
+import { wpmozo_is_empty } from "../../common/utils";
 
 $( document ).ready( function(e) {
 

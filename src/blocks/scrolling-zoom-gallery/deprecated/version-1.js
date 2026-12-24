@@ -27,9 +27,10 @@ const V1 = {
 		noImagesText: {type: "string",default:"No images found. Please try uploading again."},
 
 		normalborder: {type: "object"},
-		normalborderRadius: {type: "string"},
+		// Radius: a string, or the per-corner object the radius control stores; both are kept.
+		normalborderRadius: {type: [ "string", "object" ]},
 		hoverborder: {type: "object"},
-		hoverborderRadius: {type: "string"},
+		hoverborderRadius: {type: [ "string", "object" ]},
 
 		filledBackgroundType: {type: "string",default: "classic"},
 		classicBackgroundColor: {type: "string"},

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPMozo Blocks and Addons 1.9.3\n"
+"Project-Id-Version: WPMozo Blocks and Addons 1.9.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpmozo-blocks-and-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T08:00:44+00:00\n"
+"POT-Creation-Date: 2026-12-24T05:18:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpmozo-blocks-and-addons\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the plugin
 #: wpmozo-blocks-and-addons.php
-msgid "WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor."
+msgid "WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create interactive content in WordPress."
 msgstr ""
 
 #. Author of the plugin
@@ -41,17 +41,17 @@ msgstr ""
 msgid "https://elicus.com"
 msgstr ""
 
-#: build/blocks/breadcrumb/render.php:20
-#: src/blocks/breadcrumb/render.php:20
+#: build/blocks/breadcrumb/render.php:18
+#: src/blocks/breadcrumb/render.php:18
 #: build/blocks/breadcrumb/index.js:16
 #: src/blocks/breadcrumb/settings/designPanel.js:133
 msgid "Home"
 msgstr ""
 
-#: build/blocks/team-slider/render.php:116
+#: build/blocks/team-slider/render.php:119
 #: includes/templates/block-horizontal-scrolling-posts/layout1.php:100
 #: includes/templates/block-horizontal-scrolling-posts/layout2.php:108
-#: src/blocks/team-slider/render.php:116
+#: src/blocks/team-slider/render.php:119
 #: build/blocks/image-accordion-item/index.js:16
 #: build/blocks/scroll-stack-cards-item/index.js:16
 #: build/blocks/tilt-image/index.js:16
@@ -65,144 +65,156 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: build/blocks/testimonial-slider/render.php:123
-#: src/blocks/testimonial-slider/render.php:123
+#: build/blocks/testimonial-slider/render.php:125
+#: src/blocks/testimonial-slider/render.php:125
 msgid "Mystery Person"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-admin.php:277
+#: includes/admin/class-mozo-bna-admin.php:44
+msgid "Testimonial Meta Fields"
+msgstr ""
+
+#: includes/admin/class-mozo-bna-admin.php:55
+msgid "Team Member Information"
+msgstr ""
+
+#: includes/admin/class-mozo-bna-admin.php:66
+msgid "Portfolio Details"
+msgstr ""
+
+#: includes/admin/class-mozo-bna-admin.php:288
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-admin.php:279
+#: includes/admin/class-mozo-bna-admin.php:290
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:123
+#: includes/admin/class-mozo-bna-deactivation.php:127
 msgid "Before you deactivate"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:124
+#: includes/admin/class-mozo-bna-deactivation.php:128
 msgid "WPMozo deactivation"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:145
+#: includes/admin/class-mozo-bna-deactivation.php:149
 msgid "Open WPMozo Blocks and Addons deactivation options"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:146
+#: includes/admin/class-mozo-bna-deactivation.php:150
 msgid "Deactivate options"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:157
+#: includes/admin/class-mozo-bna-deactivation.php:161
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:163
+#: includes/admin/class-mozo-bna-deactivation.php:167
 msgid "Before you deactivate WPMozo Blocks and Addons"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:168
-#: includes/admin/class-mozo-bna-deactivation.php:252
+#: includes/admin/class-mozo-bna-deactivation.php:172
+#: includes/admin/class-mozo-bna-deactivation.php:256
 msgid "WPMozo Blocks and Addons Pro requires this plugin and is still active. Deactivate WPMozo Blocks and Addons Pro first."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:169
-#: includes/admin/class-mozo-bna-deactivation.php:231
+#: includes/admin/class-mozo-bna-deactivation.php:173
+#: includes/admin/class-mozo-bna-deactivation.php:235
 msgid "Back to Plugins"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:181
+#: includes/admin/class-mozo-bna-deactivation.php:185
 msgid "Please tick the confirmation checkbox to remove the plugin settings when the plugin is deleted."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:185
+#: includes/admin/class-mozo-bna-deactivation.php:189
 msgid "Choose what should happen to the plugin settings when you later delete this plugin. Your content is always kept: team member, testimonial and portfolio posts, their details and categories stay in your database because blocks in your pages use them."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:195
+#: includes/admin/class-mozo-bna-deactivation.php:199
 msgid "Keep settings and deactivate"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:196
+#: includes/admin/class-mozo-bna-deactivation.php:200
 msgid "Recommended"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:199
+#: includes/admin/class-mozo-bna-deactivation.php:203
 msgid "Everything stays. If you reactivate or reinstall, your settings are still there."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:207
+#: includes/admin/class-mozo-bna-deactivation.php:211
 msgid "Remove settings when the plugin is deleted, and deactivate"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:210
+#: includes/admin/class-mozo-bna-deactivation.php:214
 msgid "The plugin deactivates now. Nothing is removed until you delete it from the Plugins screen. At that moment the block on/off settings and the editor's recently used icons are removed. Your content is kept."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:214
+#: includes/admin/class-mozo-bna-deactivation.php:218
 msgid "I understand that deleting the plugin will remove its settings from this site."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:222
+#: includes/admin/class-mozo-bna-deactivation.php:226
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:225
+#: includes/admin/class-mozo-bna-deactivation.php:229
 msgid "Go back without changing anything. The plugin stays active."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:230
+#: includes/admin/class-mozo-bna-deactivation.php:234
 msgid "Continue"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:243
-#: includes/admin/class-mozo-bna-deactivation.php:264
+#: includes/admin/class-mozo-bna-deactivation.php:247
+#: includes/admin/class-mozo-bna-deactivation.php:268
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:253
+#: includes/admin/class-mozo-bna-deactivation.php:257
 msgid "Plugin not deactivated"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:257
-#: includes/admin/class-mozo-bna-deactivation.php:316
+#: includes/admin/class-mozo-bna-deactivation.php:261
+#: includes/admin/class-mozo-bna-deactivation.php:320
 msgid "Go to Plugins"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:301
+#: includes/admin/class-mozo-bna-deactivation.php:305
 msgid "WPMozo Blocks and Addons was deactivated"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:303
+#: includes/admin/class-mozo-bna-deactivation.php:307
 msgid "Before you delete the plugin, please note:"
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:304
+#: includes/admin/class-mozo-bna-deactivation.php:308
 msgid "deleting it from the Plugins screen will remove the block on/off settings and the editor's recently used icons. Your content is kept."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:305
+#: includes/admin/class-mozo-bna-deactivation.php:309
 msgid "Changed your mind? Reactivating the plugin cancels this choice."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:307
+#: includes/admin/class-mozo-bna-deactivation.php:311
 msgid "Your settings and content were kept."
 msgstr ""
 
-#: includes/admin/class-mozo-bna-deactivation.php:312
+#: includes/admin/class-mozo-bna-deactivation.php:316
 msgid "Plugin deactivated"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-portfolio.php:25
+#: includes/admin/metaboxes/mozo-bna-portfolio.php:22
 msgid "Project URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:36
+#: includes/admin/metaboxes/mozo-bna-team-member.php:33
 msgid "Short Description"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:45
+#: includes/admin/metaboxes/mozo-bna-team-member.php:42
 #: build/blocks/team-slider/index.js:16
 #: build/blocks/testimonial-slider/index.js:16
 #: src/blocks/team-slider/settings/generalPanel.js:73
@@ -210,76 +222,88 @@ msgstr ""
 msgid "Designation"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:51
+#: includes/admin/metaboxes/mozo-bna-team-member.php:48
 msgid "Email Address"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:57
+#: includes/admin/metaboxes/mozo-bna-team-member.php:54
 msgid "Phone Number"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:63
+#: includes/admin/metaboxes/mozo-bna-team-member.php:60
 msgid "Website URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:69
+#: includes/admin/metaboxes/mozo-bna-team-member.php:66
 msgid "Facebook URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:75
+#: includes/admin/metaboxes/mozo-bna-team-member.php:72
 msgid "Twitter URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:81
+#: includes/admin/metaboxes/mozo-bna-team-member.php:78
 msgid "LinkedIn URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:87
+#: includes/admin/metaboxes/mozo-bna-team-member.php:84
 msgid "Instagram URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:93
+#: includes/admin/metaboxes/mozo-bna-team-member.php:90
 msgid "YouTube URL"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:99
+#: includes/admin/metaboxes/mozo-bna-team-member.php:96
 #: build/blocks/team-slider/index.js:16
 #: src/blocks/team-slider/settings/designPanel.js:149
 msgid "Skills"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:127
+#: includes/admin/metaboxes/mozo-bna-team-member.php:124
 msgid "Skill"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-team-member.php:128
+#: includes/admin/metaboxes/mozo-bna-team-member.php:125
 msgid "Skill Value Between 0 to 100"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:34
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:31
 #: build/blocks/testimonial-slider/index.js:16
 #: src/blocks/testimonial-slider/settings/designPanel.js:100
 msgid "Author Name"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:40
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:37
 msgid "Author Email"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:46
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:43
 msgid "Author Designation"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:52
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:49
 msgid "Author Company"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:58
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:55
 msgid "Author Company Url"
 msgstr ""
 
-#: includes/admin/metaboxes/mozo-bna-testimonial.php:64
+#: includes/admin/metaboxes/mozo-bna-testimonial.php:61
 msgid "Author Rating"
+msgstr ""
+
+#: includes/admin/panel/class-mozo-bna-panel-settings.php:41
+msgid "Please define a field type."
+msgstr ""
+
+#: includes/admin/panel/class-mozo-bna-panel-settings.php:123
+msgid "Select All"
+msgstr ""
+
+#: includes/admin/panel/class-mozo-bna-panel-settings.php:124
+msgid "Deselect All"
 msgstr ""
 
 #: includes/admin/panel/class-mozo-bna-panel.php:69
@@ -399,7 +423,7 @@ msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:58
 #: includes/class-mozo-bna-post-types.php:167
-#: includes/class-mozo-bna-post-types.php:400
+#: includes/class-mozo-bna-post-types.php:403
 msgid "Add New"
 msgstr ""
 
@@ -474,13 +498,13 @@ msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:77
 #: includes/class-mozo-bna-post-types.php:186
-#: includes/class-mozo-bna-post-types.php:419
+#: includes/class-mozo-bna-post-types.php:422
 msgid "Insert into item"
 msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:78
 #: includes/class-mozo-bna-post-types.php:187
-#: includes/class-mozo-bna-post-types.php:420
+#: includes/class-mozo-bna-post-types.php:423
 msgid "Uploaded to this item"
 msgstr ""
 
@@ -506,21 +530,21 @@ msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:119
 #: includes/class-mozo-bna-post-types.php:228
-#: includes/class-mozo-bna-post-types.php:461
+#: includes/class-mozo-bna-post-types.php:464
 msgctxt "Taxonomy General Name"
 msgid "Categories"
 msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:120
 #: includes/class-mozo-bna-post-types.php:229
-#: includes/class-mozo-bna-post-types.php:462
+#: includes/class-mozo-bna-post-types.php:465
 msgctxt "Taxonomy Singular Name"
 msgid "Category"
 msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:121
 #: includes/class-mozo-bna-post-types.php:230
-#: includes/class-mozo-bna-post-types.php:463
+#: includes/class-mozo-bna-post-types.php:466
 #: build/blocks/portfolio-slider/index.js:16
 #: src/blocks/portfolio-slider/settings/designPanel.js:142
 msgid "Categories"
@@ -560,19 +584,19 @@ msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:130
 #: includes/class-mozo-bna-post-types.php:239
-#: includes/class-mozo-bna-post-types.php:472
+#: includes/class-mozo-bna-post-types.php:475
 msgid "Separate categories with commas"
 msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:131
 #: includes/class-mozo-bna-post-types.php:240
-#: includes/class-mozo-bna-post-types.php:473
+#: includes/class-mozo-bna-post-types.php:476
 msgid "Add or remove categories"
 msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:132
 #: includes/class-mozo-bna-post-types.php:241
-#: includes/class-mozo-bna-post-types.php:474
+#: includes/class-mozo-bna-post-types.php:477
 msgid "Choose from the most used"
 msgstr ""
 
@@ -586,7 +610,7 @@ msgstr ""
 
 #: includes/class-mozo-bna-post-types.php:135
 #: includes/class-mozo-bna-post-types.php:244
-#: includes/class-mozo-bna-post-types.php:477
+#: includes/class-mozo-bna-post-types.php:480
 msgid "Not Found"
 msgstr ""
 
@@ -752,157 +776,157 @@ msgstr ""
 msgid "Team Member Categories list navigation"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:397
-#: includes/class-mozo-bna-post-types.php:399
+#: includes/class-mozo-bna-post-types.php:400
+#: includes/class-mozo-bna-post-types.php:402
 msgid "WPMozo Portfolios"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:398
+#: includes/class-mozo-bna-post-types.php:401
 msgid "WPMozo Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:401
+#: includes/class-mozo-bna-post-types.php:404
 msgid "Add New Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:402
+#: includes/class-mozo-bna-post-types.php:405
 msgid "Edit Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:403
+#: includes/class-mozo-bna-post-types.php:406
 msgid "New Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:404
-#: includes/class-mozo-bna-post-types.php:418
+#: includes/class-mozo-bna-post-types.php:407
+#: includes/class-mozo-bna-post-types.php:421
 msgid "View Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:405
+#: includes/class-mozo-bna-post-types.php:408
 msgid "All Portfolios"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:406
+#: includes/class-mozo-bna-post-types.php:409
 msgid "Search Portfolios"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:407
+#: includes/class-mozo-bna-post-types.php:410
 msgid "No portfolio found"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:408
+#: includes/class-mozo-bna-post-types.php:411
 msgid "No portfolio found in Trash"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:409
+#: includes/class-mozo-bna-post-types.php:412
 msgid "Portfolio Image"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:410
+#: includes/class-mozo-bna-post-types.php:413
 msgid "Set portfolio image"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:411
+#: includes/class-mozo-bna-post-types.php:414
 msgid "Remove portfolio image"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:412
+#: includes/class-mozo-bna-post-types.php:415
 msgid "Use as portfolio image"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:413
+#: includes/class-mozo-bna-post-types.php:416
 msgid "Parent Portfolio:"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:414
+#: includes/class-mozo-bna-post-types.php:417
 msgid "Mozo Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:415
+#: includes/class-mozo-bna-post-types.php:418
 msgid "Mozo Portfolio Archives"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:416
+#: includes/class-mozo-bna-post-types.php:419
 msgid "Mozo Portfolio Attributes"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:417
+#: includes/class-mozo-bna-post-types.php:420
 msgid "Update Portfolio"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:421
+#: includes/class-mozo-bna-post-types.php:424
 msgid "Portfolios list"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:422
+#: includes/class-mozo-bna-post-types.php:425
 msgid "Portfolios list navigation"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:423
+#: includes/class-mozo-bna-post-types.php:426
 msgid "Filter portfolio list"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:427
+#: includes/class-mozo-bna-post-types.php:430
 msgid "WPMozo Portfolio Custom Post"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:428
+#: includes/class-mozo-bna-post-types.php:431
 msgid "Mozo Portfolios"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:464
+#: includes/class-mozo-bna-post-types.php:467
 msgid "All Portfolio Categories"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:465
+#: includes/class-mozo-bna-post-types.php:468
 msgid "Parent Portfolio Category"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:466
+#: includes/class-mozo-bna-post-types.php:469
 msgid "Parent Portfolio Category:"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:467
+#: includes/class-mozo-bna-post-types.php:470
 msgid "New Portfolio Category Name"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:468
+#: includes/class-mozo-bna-post-types.php:471
 msgid "Add New Portfolio Category"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:469
+#: includes/class-mozo-bna-post-types.php:472
 msgid "Edit Portfolio Category"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:470
+#: includes/class-mozo-bna-post-types.php:473
 msgid "Update Portfolio Category"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:471
+#: includes/class-mozo-bna-post-types.php:474
 msgid "View Portfolio Category"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:475
+#: includes/class-mozo-bna-post-types.php:478
 msgid "Popular Portfolio Categories"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:476
+#: includes/class-mozo-bna-post-types.php:479
 msgid "Search Portfolio Categories"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:478
+#: includes/class-mozo-bna-post-types.php:481
 msgid "No Portfolio Categories"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:479
+#: includes/class-mozo-bna-post-types.php:482
 msgid "Portfolio Categories list"
 msgstr ""
 
-#: includes/class-mozo-bna-post-types.php:480
+#: includes/class-mozo-bna-post-types.php:483
 msgid "Portfolio Categories list navigation"
 msgstr ""
 
-#: wpmozo-blocks-and-addons.php:125
+#: wpmozo-blocks-and-addons.php:146
 msgid "WPMozo"
 msgstr ""
 
@@ -1639,7 +1663,7 @@ msgstr ""
 #: src/blocks/dropdown-button/settings/generalPanel.js:76
 #: src/blocks/image-accordion-item/settings/generalPanel.js:68
 #: src/blocks/image-card/settings/generalPanel.js:65
-#: src/blocks/logo-slider-item/settings/generalPanel.js:37
+#: src/blocks/logo-slider-item/settings/generalPanel.js:38
 #: src/blocks/pricing-table/settings/generalPanel.js:263
 #: src/blocks/scroll-stack-cards-item/settings/generalPanel.js:78
 #: src/blocks/split-image/settings/generalPanel.js:65
@@ -1698,7 +1722,7 @@ msgstr ""
 #: src/blocks/hover-list-item/settings/generalPanel.js:84
 #: src/blocks/image-accordion-item/settings/generalPanel.js:73
 #: src/blocks/image-card/settings/generalPanel.js:70
-#: src/blocks/logo-slider-item/settings/generalPanel.js:46
+#: src/blocks/logo-slider-item/settings/generalPanel.js:47
 #: src/blocks/pricing-table/settings/generalPanel.js:268
 #: src/blocks/promotion-bar/settings/generalPanel.js:105
 #: src/blocks/scroll-stack-cards-item/settings/generalPanel.js:83
@@ -2566,7 +2590,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:31
 #: src/blocks/image-stack/settings/designPanel.js:25
 #: src/blocks/list/settings/designPanel.js:31
-#: src/blocks/price-list/settings/designPanel.js:32
+#: src/blocks/price-list/settings/designPanel.js:33
 #: src/blocks/pricing-table/settings/designPanel.js:37
 #: src/blocks/separator/settings/generalPanel.js:34
 #: src/common/components/wpmozo-colorpicker/wpmozo-colorpicker.js:109
@@ -5836,8 +5860,8 @@ msgstr ""
 #: src/blocks/image-stack/settings/generalPanel.js:38
 #: src/blocks/list/settings/designPanel.js:44
 #: src/blocks/portfolio-slider/settings/designPanel.js:45
-#: src/blocks/price-list-item/settings/designPanel.js:59
-#: src/blocks/price-list/settings/designPanel.js:66
+#: src/blocks/price-list-item/settings/designPanel.js:64
+#: src/blocks/price-list/settings/designPanel.js:67
 #: src/blocks/pricing-table/settings/designPanel.js:185
 #: src/blocks/pricing-table/settings/designPanel.js:225
 #: src/blocks/progress-bar/settings/designPanel.js:34
@@ -5924,7 +5948,7 @@ msgstr ""
 #: src/blocks/flip-box/settings/designPanel.js:354
 #: src/blocks/flip-box/settings/generalPanel.js:31
 #: src/blocks/image-card-ticker/settings/generalPanel.js:44
-#: src/blocks/price-list/settings/designPanel.js:151
+#: src/blocks/price-list/settings/designPanel.js:156
 #: src/blocks/progress-bar/settings/generalPanel.js:74
 #: src/blocks/scroll-image/settings/generalPanel.js:55
 #: src/common/components/wpmozo-alignment/wpmozo-alignment.js:30
@@ -6093,7 +6117,7 @@ msgstr ""
 #: src/blocks/flip-box/settings/designPanel.js:355
 #: src/blocks/flip-box/settings/generalPanel.js:32
 #: src/blocks/image-card-ticker/settings/generalPanel.js:48
-#: src/blocks/price-list/settings/designPanel.js:152
+#: src/blocks/price-list/settings/designPanel.js:157
 #: src/blocks/scroll-image/settings/generalPanel.js:56
 #: src/common/components/wpmozo-alignment/wpmozo-alignment.js:46
 msgid "Right"
@@ -6715,7 +6739,7 @@ msgstr ""
 #: build/blocks/wavy-gallery/index.js:13
 #: src/blocks/hover-list/settings/generalPanel.js:37
 #: src/blocks/list/settings/designPanel.js:37
-#: src/blocks/price-list/settings/designPanel.js:56
+#: src/blocks/price-list/settings/designPanel.js:57
 #: src/blocks/separator/settings/generalPanel.js:40
 #: src/common/components/common-design-panel/common-design-panel.js:43
 msgid "Inset"
@@ -7517,8 +7541,8 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:76
-#: src/common/components/advanced-panel/advanced-panel.js:82
+#: src/common/components/advanced-panel/advanced-panel.js:72
+#: src/common/components/advanced-panel/advanced-panel.js:78
 msgid "Transform"
 msgstr ""
 
@@ -7588,7 +7612,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:96
+#: src/common/components/advanced-panel/advanced-panel.js:92
 msgid "Transform Translate"
 msgstr ""
 
@@ -7658,7 +7682,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:138
+#: src/common/components/advanced-panel/advanced-panel.js:134
 msgid "Transform Scale"
 msgstr ""
 
@@ -7728,7 +7752,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:178
+#: src/common/components/advanced-panel/advanced-panel.js:174
 msgid "Transform Rotate"
 msgstr ""
 
@@ -7798,7 +7822,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:235
+#: src/common/components/advanced-panel/advanced-panel.js:231
 msgid "Transform Skew"
 msgstr ""
 
@@ -7868,7 +7892,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:273
+#: src/common/components/advanced-panel/advanced-panel.js:269
 msgid "Transform Origin"
 msgstr ""
 
@@ -7938,7 +7962,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:313
+#: src/common/components/advanced-panel/advanced-panel.js:309
 msgid "Additional Class(es)"
 msgstr ""
 
@@ -8008,7 +8032,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:318
+#: src/common/components/advanced-panel/advanced-panel.js:314
 msgid "Additional CSS Class(es)"
 msgstr ""
 
@@ -8078,7 +8102,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/advanced-panel/advanced-panel.js:321
+#: src/common/components/advanced-panel/advanced-panel.js:317
 msgid "Separate multiple classes with spaces."
 msgstr ""
 
@@ -8523,7 +8547,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:13
 #: build/blocks/twitter-tweet-button/index.js:13
 #: build/blocks/wavy-gallery/index.js:13
-#: src/common/components/wpmozo-range-size/wpmozo-range-size.js:196
+#: src/common/components/wpmozo-range-size/wpmozo-range-size.js:208
 msgid "Reset"
 msgstr ""
 
@@ -10215,7 +10239,7 @@ msgstr ""
 #: src/blocks/call-to-action/settings/designPanel.js:138
 #: src/blocks/call-to-action/settings/generalPanel.js:32
 #: src/blocks/facebook-like/settings/generalPanel.js:47
-#: src/blocks/facebook-share/settings/generalPanel.js:46
+#: src/blocks/facebook-share/settings/generalPanel.js:47
 #: src/blocks/horizontal-scrolling-posts/settings/designPanel.js:211
 #: src/blocks/hover-list-item/settings/designPanel.js:157
 #: src/blocks/hover-list-item/settings/designPanel.js:160
@@ -10403,8 +10427,8 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:257
 #: src/blocks/image-accordion/settings/designPanel.js:39
 #: src/blocks/portfolio-slider/settings/designPanel.js:47
-#: src/blocks/price-list-item/settings/designPanel.js:61
-#: src/blocks/price-list/settings/designPanel.js:68
+#: src/blocks/price-list-item/settings/designPanel.js:66
+#: src/blocks/price-list/settings/designPanel.js:69
 #: src/blocks/scroll-stack-cards/settings/designPanel.js:39
 #: src/blocks/scroll-text/settings/designPanel.js:48
 #: src/blocks/separator/settings/designPanel.js:215
@@ -10716,9 +10740,9 @@ msgstr ""
 #: src/blocks/list-item/settings/generalPanel.js:39
 #: src/blocks/list/settings/designPanel.js:171
 #: src/blocks/post-ticker/settings/generalPanel.js:112
-#: src/blocks/price-list-item/settings/designPanel.js:67
+#: src/blocks/price-list-item/settings/designPanel.js:72
 #: src/blocks/price-list-item/settings/generalPanel.js:65
-#: src/blocks/price-list/settings/designPanel.js:85
+#: src/blocks/price-list/settings/designPanel.js:90
 #: src/blocks/pricing-table/settings/generalPanel.js:67
 #: src/blocks/pricing-table/settings/generalPanel.js:76
 #: src/blocks/pricing-table/settings/generalPanel.js:286
@@ -11049,8 +11073,8 @@ msgstr ""
 #: src/blocks/list-item/settings/designPanel.js:101
 #: src/blocks/list-item/settings/designPanel.js:112
 #: src/blocks/list/settings/designPanel.js:193
-#: src/blocks/price-list-item/settings/designPanel.js:71
-#: src/blocks/price-list/settings/designPanel.js:89
+#: src/blocks/price-list-item/settings/designPanel.js:76
+#: src/blocks/price-list/settings/designPanel.js:94
 #: src/blocks/pricing-table/settings/designPanel.js:127
 #: src/blocks/rotating-text/settings/designPanel.js:90
 #: src/blocks/scroll-stack-cards-item/settings/designPanel.js:111
@@ -11261,8 +11285,8 @@ msgstr ""
 #: src/blocks/image-accordion/settings/designPanel.js:113
 #: src/blocks/image-card/settings/designPanel.js:149
 #: src/blocks/image-card/settings/generalPanel.js:34
-#: src/blocks/price-list-item/settings/designPanel.js:165
-#: src/blocks/price-list/settings/designPanel.js:168
+#: src/blocks/price-list-item/settings/designPanel.js:170
+#: src/blocks/price-list/settings/designPanel.js:173
 #: src/blocks/promotion-bar/settings/generalPanel.js:60
 #: src/blocks/scroll-stack-cards-item/edit.js:107
 #: src/blocks/scroll-stack-cards-item/settings/designPanel.js:81
@@ -11977,8 +12001,8 @@ msgstr ""
 #: src/blocks/hover-list/settings/designPanel.js:116
 #: src/blocks/image-accordion-item/settings/designPanel.js:348
 #: src/blocks/image-accordion/settings/designPanel.js:126
-#: src/blocks/price-list-item/settings/designPanel.js:169
-#: src/blocks/price-list/settings/designPanel.js:172
+#: src/blocks/price-list-item/settings/designPanel.js:174
+#: src/blocks/price-list/settings/designPanel.js:177
 #: src/blocks/promotion-bar/settings/designPanel.js:161
 #: src/blocks/scroll-stack-cards-item/settings/designPanel.js:85
 #: src/blocks/scroll-stack-cards/settings/designPanel.js:95
@@ -12096,7 +12120,7 @@ msgstr ""
 #: src/blocks/dropdown-button/settings/generalPanel.js:128
 #: src/blocks/facebook-embedded-video/settings/generalPanel.js:52
 #: src/blocks/facebook-like/settings/generalPanel.js:41
-#: src/blocks/facebook-share/settings/generalPanel.js:41
+#: src/blocks/facebook-share/settings/generalPanel.js:42
 #: src/blocks/horizontal-scrolling-posts/settings/generalPanel.js:68
 #: src/blocks/hover-list-item/settings/generalPanel.js:46
 #: src/blocks/portfolio-slider/settings/generalPanel.js:98
@@ -12159,7 +12183,7 @@ msgstr ""
 #: build/blocks/testimonial-slider/index.js:16
 #: src/blocks/bar-counter/settings/generalPanel.js:24
 #: src/blocks/facebook-like/settings/generalPanel.js:43
-#: src/blocks/facebook-share/settings/generalPanel.js:43
+#: src/blocks/facebook-share/settings/generalPanel.js:44
 #: src/blocks/horizontal-scrolling-posts/settings/generalPanel.js:21
 #: src/blocks/image-card-ticker/settings/generalPanel.js:19
 #: src/blocks/interactive-image-card/settings/designPanel.js:31
@@ -12237,7 +12261,7 @@ msgstr ""
 #: src/blocks/bar-counter/settings/designPanel.js:28
 #: src/blocks/image-accordion-item/settings/designPanel.js:299
 #: src/blocks/image-accordion/settings/designPanel.js:77
-#: src/blocks/price-list/settings/designPanel.js:118
+#: src/blocks/price-list/settings/designPanel.js:123
 #: src/blocks/scroll-stack-cards-item/settings/designPanel.js:56
 #: src/blocks/scroll-stack-cards/settings/designPanel.js:66
 msgid "Heading Lavel"
@@ -12717,7 +12741,7 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:38
 #: src/blocks/image-card/settings/designPanel.js:251
 #: src/blocks/list-item/settings/designPanel.js:71
-#: src/blocks/price-list-item/settings/designPanel.js:33
+#: src/blocks/price-list-item/settings/designPanel.js:34
 #: src/blocks/separator/settings/designPanel.js:148
 msgid "Square"
 msgstr ""
@@ -12737,7 +12761,7 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:42
 #: src/blocks/image-card/settings/designPanel.js:252
 #: src/blocks/list-item/settings/designPanel.js:72
-#: src/blocks/price-list-item/settings/designPanel.js:37
+#: src/blocks/price-list-item/settings/designPanel.js:38
 #: src/blocks/progress-bar/settings/generalPanel.js:21
 #: src/blocks/separator/settings/designPanel.js:149
 #: src/blocks/text-highlighter/settings/generalPanel.js:29
@@ -13420,7 +13444,7 @@ msgstr ""
 #: build/blocks/team-slider/index.js:16
 #: src/blocks/dropdown-button/settings/generalPanel.js:59
 #: src/blocks/list/settings/designPanel.js:92
-#: src/blocks/logo-slider-item/settings/generalPanel.js:32
+#: src/blocks/logo-slider-item/settings/generalPanel.js:33
 #: src/blocks/split-image/settings/generalPanel.js:58
 #: src/blocks/team-slider/settings/generalPanel.js:481
 msgid "Link"
@@ -13574,7 +13598,7 @@ msgstr ""
 #: src/blocks/facebook-comments/settings/generalPanel.js:46
 #: src/blocks/facebook-embedded-video/settings/generalPanel.js:36
 #: src/blocks/facebook-like/settings/generalPanel.js:35
-#: src/blocks/facebook-share/settings/generalPanel.js:35
+#: src/blocks/facebook-share/settings/generalPanel.js:36
 msgid "Enable lazy loading"
 msgstr ""
 
@@ -13641,14 +13665,14 @@ msgstr ""
 #: build/blocks/facebook-like/index.js:1
 #: build/blocks/facebook-share/index.js:1
 #: src/blocks/facebook-like/settings/generalPanel.js:48
-#: src/blocks/facebook-share/settings/generalPanel.js:47
+#: src/blocks/facebook-share/settings/generalPanel.js:48
 msgid "Button Count"
 msgstr ""
 
 #: build/blocks/facebook-like/index.js:1
 #: build/blocks/facebook-share/index.js:1
 #: src/blocks/facebook-like/settings/generalPanel.js:49
-#: src/blocks/facebook-share/settings/generalPanel.js:48
+#: src/blocks/facebook-share/settings/generalPanel.js:49
 msgid "Box Count"
 msgstr ""
 
@@ -13656,7 +13680,7 @@ msgstr ""
 #: build/blocks/facebook-share/index.js:1
 #: build/blocks/twitter-tweet-button/index.js:1
 #: src/blocks/facebook-like/settings/generalPanel.js:54
-#: src/blocks/facebook-share/settings/generalPanel.js:53
+#: src/blocks/facebook-share/settings/generalPanel.js:54
 #: src/blocks/twitter-tweet-button/settings/generalPanel.js:69
 msgid "Button Size"
 msgstr ""
@@ -13666,7 +13690,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:1
 #: build/blocks/twitter-tweet-button/index.js:1
 #: src/blocks/facebook-like/settings/generalPanel.js:57
-#: src/blocks/facebook-share/settings/generalPanel.js:56
+#: src/blocks/facebook-share/settings/generalPanel.js:57
 #: src/blocks/twitter-follow-button/settings/generalPanel.js:52
 #: src/blocks/twitter-tweet-button/settings/generalPanel.js:72
 msgid "Small"
@@ -13677,7 +13701,7 @@ msgstr ""
 #: build/blocks/twitter-follow-button/index.js:1
 #: build/blocks/twitter-tweet-button/index.js:1
 #: src/blocks/facebook-like/settings/generalPanel.js:58
-#: src/blocks/facebook-share/settings/generalPanel.js:57
+#: src/blocks/facebook-share/settings/generalPanel.js:58
 #: src/blocks/twitter-follow-button/settings/generalPanel.js:53
 #: src/blocks/twitter-tweet-button/settings/generalPanel.js:73
 msgid "Large"
@@ -13686,6 +13710,11 @@ msgstr ""
 #: build/blocks/facebook-like/index.js:16
 #: src/blocks/facebook-like/settings/designPanel.js:20
 msgid "Like Button"
+msgstr ""
+
+#: build/blocks/facebook-share/index.js:1
+#: src/blocks/facebook-share/settings/generalPanel.js:33
+msgid "Leave empty to share the page the button is on."
 msgstr ""
 
 #: build/blocks/facebook-share/index.js:16
@@ -13780,7 +13809,7 @@ msgstr ""
 #: src/blocks/flip-box/settings/designPanel.js:136
 #: src/blocks/horizontal-scrolling-posts/settings/designPanel.js:41
 #: src/blocks/image-card/settings/designPanel.js:106
-#: src/blocks/price-list-item/settings/designPanel.js:125
+#: src/blocks/price-list-item/settings/designPanel.js:130
 #: src/blocks/pricing-table/settings/designPanel.js:76
 #: src/blocks/promotion-bar/settings/designPanel.js:102
 #: src/blocks/star-rating/settings/designPanel.js:61
@@ -14211,7 +14240,7 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:407
 #: src/blocks/image-card/settings/designPanel.js:242
 #: src/blocks/list-item/settings/designPanel.js:62
-#: src/blocks/price-list-item/settings/designPanel.js:85
+#: src/blocks/price-list-item/settings/designPanel.js:90
 #: src/blocks/separator/settings/designPanel.js:139
 msgid "Style Icon"
 msgstr ""
@@ -14235,7 +14264,7 @@ msgstr ""
 #: src/blocks/flip-box/settings/designPanel.js:373
 #: src/blocks/image-accordion-item/settings/designPanel.js:414
 #: src/blocks/list-item/settings/designPanel.js:68
-#: src/blocks/price-list-item/settings/designPanel.js:92
+#: src/blocks/price-list-item/settings/designPanel.js:97
 #: src/blocks/separator/settings/designPanel.js:145
 msgid "Shape"
 msgstr ""
@@ -14251,7 +14280,7 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:46
 #: src/blocks/image-card/settings/designPanel.js:253
 #: src/blocks/list-item/settings/designPanel.js:73
-#: src/blocks/price-list-item/settings/designPanel.js:41
+#: src/blocks/price-list-item/settings/designPanel.js:42
 #: src/blocks/separator/settings/designPanel.js:150
 msgid "Hexagon"
 msgstr ""
@@ -14382,7 +14411,7 @@ msgstr ""
 #: build/blocks/floating-image-item/index.js:16
 #: build/blocks/logo-slider-item/index.js:16
 #: src/blocks/floating-image-item/settings/generalPanel.js:26
-#: src/blocks/logo-slider-item/settings/generalPanel.js:27
+#: src/blocks/logo-slider-item/settings/generalPanel.js:28
 msgid "Alt Text"
 msgstr ""
 
@@ -14531,7 +14560,7 @@ msgid "Container Height"
 msgstr ""
 
 #: build/blocks/floating-image/index.js:1
-#: src/blocks/floating-image/edit.js:75
+#: src/blocks/floating-image/edit.js:118
 msgid "Add Images"
 msgstr ""
 
@@ -14742,7 +14771,7 @@ msgstr ""
 #: build/blocks/price-list/index.js:16
 #: src/blocks/hover-list/settings/generalPanel.js:19
 #: src/blocks/list/settings/designPanel.js:209
-#: src/blocks/price-list/settings/designPanel.js:181
+#: src/blocks/price-list/settings/designPanel.js:186
 msgid "Divider"
 msgstr ""
 
@@ -14758,7 +14787,7 @@ msgstr ""
 #: build/blocks/price-list/index.js:16
 #: src/blocks/hover-list/settings/generalPanel.js:28
 #: src/blocks/list/settings/designPanel.js:219
-#: src/blocks/price-list/settings/designPanel.js:193
+#: src/blocks/price-list/settings/designPanel.js:198
 msgid "Divider Style"
 msgstr ""
 
@@ -14771,7 +14800,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:32
 #: src/blocks/image-stack/settings/designPanel.js:28
 #: src/blocks/list/settings/designPanel.js:32
-#: src/blocks/price-list/settings/designPanel.js:36
+#: src/blocks/price-list/settings/designPanel.js:37
 #: src/blocks/pricing-table/settings/designPanel.js:40
 #: src/blocks/separator/settings/generalPanel.js:35
 msgid "Dashed"
@@ -14786,7 +14815,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:33
 #: src/blocks/image-stack/settings/designPanel.js:27
 #: src/blocks/list/settings/designPanel.js:33
-#: src/blocks/price-list/settings/designPanel.js:40
+#: src/blocks/price-list/settings/designPanel.js:41
 #: src/blocks/pricing-table/settings/designPanel.js:39
 #: src/blocks/separator/settings/generalPanel.js:37
 msgid "Dotted"
@@ -14801,7 +14830,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:34
 #: src/blocks/image-stack/settings/designPanel.js:26
 #: src/blocks/list/settings/designPanel.js:34
-#: src/blocks/price-list/settings/designPanel.js:44
+#: src/blocks/price-list/settings/designPanel.js:45
 #: src/blocks/pricing-table/settings/designPanel.js:38
 #: src/blocks/separator/settings/generalPanel.js:36
 msgid "Double"
@@ -14816,7 +14845,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:35
 #: src/blocks/image-stack/settings/designPanel.js:29
 #: src/blocks/list/settings/designPanel.js:35
-#: src/blocks/price-list/settings/designPanel.js:48
+#: src/blocks/price-list/settings/designPanel.js:49
 #: src/blocks/pricing-table/settings/designPanel.js:41
 #: src/blocks/separator/settings/generalPanel.js:39
 msgid "Groove"
@@ -14828,7 +14857,7 @@ msgstr ""
 #: build/blocks/separator/index.js:16
 #: src/blocks/hover-list/settings/generalPanel.js:36
 #: src/blocks/list/settings/designPanel.js:36
-#: src/blocks/price-list/settings/designPanel.js:52
+#: src/blocks/price-list/settings/designPanel.js:53
 #: src/blocks/separator/settings/generalPanel.js:38
 msgid "Ridge"
 msgstr ""
@@ -14839,7 +14868,7 @@ msgstr ""
 #: build/blocks/separator/index.js:16
 #: src/blocks/hover-list/settings/generalPanel.js:38
 #: src/blocks/list/settings/designPanel.js:38
-#: src/blocks/price-list/settings/designPanel.js:60
+#: src/blocks/price-list/settings/designPanel.js:61
 #: src/blocks/separator/settings/generalPanel.js:41
 msgid "Outset"
 msgstr ""
@@ -14850,7 +14879,7 @@ msgstr ""
 #: src/blocks/hover-list/settings/generalPanel.js:43
 #: src/blocks/hover-list/settings/generalPanel.js:46
 #: src/blocks/list/settings/designPanel.js:237
-#: src/blocks/price-list/settings/designPanel.js:185
+#: src/blocks/price-list/settings/designPanel.js:190
 msgid "Divider Color"
 msgstr ""
 
@@ -15018,8 +15047,8 @@ msgstr ""
 #: src/blocks/image-accordion-item/settings/designPanel.js:393
 #: src/blocks/list-item/settings/designPanel.js:81
 #: src/blocks/list-item/settings/designPanel.js:92
-#: src/blocks/price-list-item/settings/designPanel.js:73
-#: src/blocks/price-list/settings/designPanel.js:90
+#: src/blocks/price-list-item/settings/designPanel.js:78
+#: src/blocks/price-list/settings/designPanel.js:95
 #: src/blocks/separator/settings/designPanel.js:159
 msgid "Shape Background"
 msgstr ""
@@ -15539,7 +15568,7 @@ msgstr ""
 #: build/blocks/logo-slider/index.js:16
 #: src/blocks/image-stack/edit.js:74
 #: src/blocks/list/edit.js:88
-#: src/blocks/logo-slider/edit.js:117
+#: src/blocks/logo-slider/edit.js:170
 msgid "Add List Item"
 msgstr ""
 
@@ -15668,8 +15697,8 @@ msgstr ""
 #: build/blocks/price-list/index.js:16
 #: src/blocks/list-item/settings/designPanel.js:161
 #: src/blocks/list-item/settings/designPanel.js:173
-#: src/blocks/price-list-item/settings/designPanel.js:51
-#: src/blocks/price-list/settings/designPanel.js:77
+#: src/blocks/price-list-item/settings/designPanel.js:52
+#: src/blocks/price-list/settings/designPanel.js:78
 msgid "Item Background"
 msgstr ""
 
@@ -15723,8 +15752,8 @@ msgstr ""
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
 #: src/blocks/list/settings/designPanel.js:201
-#: src/blocks/price-list-item/settings/designPanel.js:109
-#: src/blocks/price-list/settings/designPanel.js:103
+#: src/blocks/price-list-item/settings/designPanel.js:114
+#: src/blocks/price-list/settings/designPanel.js:108
 msgid "Thumbnail Width"
 msgstr ""
 
@@ -15741,7 +15770,7 @@ msgstr ""
 #: build/blocks/logo-slider-item/index.js:16
 #: build/blocks/pricing-table/index.js:16
 #: build/blocks/tilt-image/index.js:16
-#: src/blocks/logo-slider-item/settings/generalPanel.js:53
+#: src/blocks/logo-slider-item/settings/generalPanel.js:54
 #: src/blocks/pricing-table/settings/generalPanel.js:274
 #: src/blocks/tilt-image/settings/generalPanel.js:87
 msgid "External"
@@ -16437,7 +16466,7 @@ msgid "Logo Height"
 msgstr ""
 
 #: build/blocks/logo-slider/index.js:16
-#: src/blocks/logo-slider/edit.js:175
+#: src/blocks/logo-slider/edit.js:219
 msgid "Add Logos"
 msgstr ""
 
@@ -16587,7 +16616,7 @@ msgid "Close Icon Colors"
 msgstr ""
 
 #: build/blocks/mystery-image/index.js:16
-#: src/blocks/mystery-image/edit.js:290
+#: src/blocks/mystery-image/edit.js:289
 msgid "Mystery Image"
 msgstr ""
 
@@ -17122,9 +17151,9 @@ msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:153
+#: src/blocks/price-list-item/settings/designPanel.js:158
 #: src/blocks/price-list-item/settings/generalPanel.js:37
-#: src/blocks/price-list/settings/designPanel.js:146
+#: src/blocks/price-list/settings/designPanel.js:151
 msgid "Currency"
 msgstr ""
 
@@ -17160,35 +17189,35 @@ msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:47
-#: src/blocks/price-list/settings/designPanel.js:73
+#: src/blocks/price-list-item/settings/designPanel.js:48
+#: src/blocks/price-list/settings/designPanel.js:74
 msgid "Price Item"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:102
-#: src/blocks/price-list/settings/designPanel.js:101
+#: src/blocks/price-list-item/settings/designPanel.js:107
+#: src/blocks/price-list/settings/designPanel.js:106
 msgid "Thumbnail"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:104
+#: src/blocks/price-list-item/settings/designPanel.js:109
 msgid "Thumbnail Alignment"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:118
-#: src/blocks/price-list/settings/designPanel.js:111
+#: src/blocks/price-list-item/settings/designPanel.js:123
+#: src/blocks/price-list/settings/designPanel.js:116
 msgid "Name"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
 #: build/blocks/team-slider/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:122
-#: src/blocks/price-list/settings/designPanel.js:115
+#: src/blocks/price-list-item/settings/designPanel.js:127
+#: src/blocks/price-list/settings/designPanel.js:120
 #: src/blocks/team-slider/settings/designPanel.js:76
 #: src/blocks/team-slider/settings/designPanel.js:279
 msgid "Name Color"
@@ -17197,39 +17226,39 @@ msgstr ""
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
 #: build/blocks/pricing-table/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:141
-#: src/blocks/price-list/settings/designPanel.js:134
+#: src/blocks/price-list-item/settings/designPanel.js:146
+#: src/blocks/price-list/settings/designPanel.js:139
 #: src/blocks/pricing-table/settings/generalPanel.js:110
 msgid "Price"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:145
-#: src/blocks/price-list/settings/designPanel.js:138
+#: src/blocks/price-list-item/settings/designPanel.js:150
+#: src/blocks/price-list/settings/designPanel.js:143
 msgid "Price Color"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:157
-#: src/blocks/price-list/settings/designPanel.js:160
+#: src/blocks/price-list-item/settings/designPanel.js:162
+#: src/blocks/price-list/settings/designPanel.js:165
 msgid "Currency Symbol Color"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
 #: build/blocks/pricing-table/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:177
-#: src/blocks/price-list/settings/designPanel.js:201
+#: src/blocks/price-list-item/settings/designPanel.js:182
+#: src/blocks/price-list/settings/designPanel.js:206
 #: src/blocks/pricing-table/settings/generalPanel.js:118
 msgid "Period"
 msgstr ""
 
 #: build/blocks/price-list-item/index.js:16
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list-item/settings/designPanel.js:181
-#: src/blocks/price-list/settings/designPanel.js:205
+#: src/blocks/price-list-item/settings/designPanel.js:186
+#: src/blocks/price-list/settings/designPanel.js:210
 msgid "Period Color"
 msgstr ""
 
@@ -17254,12 +17283,12 @@ msgid "Bottom Spacing"
 msgstr ""
 
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list/settings/designPanel.js:148
+#: src/blocks/price-list/settings/designPanel.js:153
 msgid "Currency Symbol Position"
 msgstr ""
 
 #: build/blocks/price-list/index.js:16
-#: src/blocks/price-list/settings/designPanel.js:189
+#: src/blocks/price-list/settings/designPanel.js:194
 msgid "Divider Width"
 msgstr ""
 
@@ -17763,8 +17792,8 @@ msgid "Show Separator"
 msgstr ""
 
 #: build/blocks/promotion-bar/index.js:16
-#: src/blocks/promotion-bar/deprecated/version-1.js:243
-#: src/blocks/promotion-bar/deprecated/version-2.js:243
+#: src/blocks/promotion-bar/deprecated/version-1.js:244
+#: src/blocks/promotion-bar/deprecated/version-2.js:244
 #: src/blocks/promotion-bar/edit.js:97
 #: src/blocks/promotion-bar/save.js:63
 msgid "Get the deal"
@@ -19308,6 +19337,16 @@ msgstr ""
 
 #: build/blocks/wavy-gallery/index.js:16
 #: src/blocks/wavy-gallery/settings/generalPanel.js:39
+msgid "Grayscale Photos"
+msgstr ""
+
+#: build/blocks/wavy-gallery/index.js:16
+#: src/blocks/wavy-gallery/settings/generalPanel.js:40
+msgid "Shows the photos in black and white until hovered. Turn off to show them in color."
+msgstr ""
+
+#: build/blocks/wavy-gallery/index.js:16
+#: src/blocks/wavy-gallery/settings/generalPanel.js:45
 msgid "Show Caption on Lightbox"
 msgstr ""
 
