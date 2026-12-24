@@ -1,3 +1,4 @@
+import $ from 'jquery';
 import { wpmozoBnaGetBlocksFromEvent, wpmozoBnaRefreshScroll, wpmozoBnaObserveForRefresh } from '../../common/scroll-utils';
 
 jQuery( document ).ready( function($) {

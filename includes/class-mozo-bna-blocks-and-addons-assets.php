@@ -113,7 +113,7 @@ class Mozo_Bna_Blocks_And_Addons_Assets {
 		wp_register_style(
 			$this->plugin_name . '-tippy-animation-style',
 			WPMOZO_BNA_ASSETS_DIR_URL . 'css/vendors/all-animation.css',
-			array(),
+			array( $this->plugin_name . '-tippy-style' ), // The base tooltip look: Pro 1.0.0 asks only for this handle.
 			WPMOZO_BNA_VERSION
 		);
 

@@ -1,4 +1,6 @@
-jQuery(document).ready(function ($) {
+import $ from 'jquery';
+
+$(document).ready(function ($) {
 
 	// On change on props, update the slider again.
 	window.addEventListener('WPMozoScrollTextPropsChanged', () => {
@@ -47,11 +49,11 @@ function wpmozoInitScrollTextBlock($thisObj) {
 
 		words.forEach((word, wIdx) => {
 			// Create word span.
-			let wordSpan = jQuery('<span>', {class: 'wpmozo_st_word'});
+			let wordSpan = $('<span>', {class: 'wpmozo_st_word'});
 
 			// Split letters inside word.
 			for (let i = 0; i < word.length; i++) {
-				let letterSpan = jQuery('<span>', {
+				let letterSpan = $('<span>', {
 					class: 'wpmozo_st_letter',
 					text: word[i]
 				});
@@ -62,7 +64,7 @@ function wpmozoInitScrollTextBlock($thisObj) {
 
 			// Add space inside the same wordSpan (not as a separate span).
 			if (wIdx !== words.length - 1) {
-				let spaceSpan = jQuery('<span>', {
+				let spaceSpan = $('<span>', {
 					class: 'wpmozo_st_letter',
 					text: '\u00A0'
 				});
@@ -76,7 +78,7 @@ function wpmozoInitScrollTextBlock($thisObj) {
 	} else {
 		// Split by words
 		originalText.split(/\s+/).forEach((word, i, arr) => {
-			let span = jQuery('<span>', {
+			let span = $('<span>', {
 				class: 'wpmozo_st_word',
 				text: word + (i === arr.length - 1 ? '' : ' ')
 			});

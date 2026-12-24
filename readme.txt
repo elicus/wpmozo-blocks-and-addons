@@ -4,14 +4,14 @@ Tags: gutenberg, blocks, gutenberg blocks, gutenberg editor, wordpress blocks
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.4
+Stable tag: 1.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WPMozo Blocks and Addons is a plugin that enhances the Block editor with a collection of powerful and customizable blocks.
+WPMozo Blocks and Addons adds 56 customizable blocks to the Block editor, including sliders, galleries, pricing tables and animated text.
 
 == Description ==
-WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create stunning and interactive content in WordPress effortlessly.
+WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create interactive content in WordPress.
 
 https://www.youtube.com/watch?v=J2vzc4KdW6Q
 
@@ -23,7 +23,7 @@ Upgrade to [WPMozo Blocks and Addons Pro](https://wpmozo.com/product/wpmozo-bloc
 ### Key Features:
 
 1. [Price List](https://wpmozoblocks.com/price-list/)
-Display pricing elegantly on your website with the Price List Block.
+List items with their prices, descriptions and images using the Price List Block.
 2. [Text Highlighter](https://wpmozoblocks.com/text-highlighter/)
 Highlight important text using the Text Highlighter block.
 3. [Bar Counter](https://wpmozoblocks.com/bar-counter/)
@@ -35,7 +35,7 @@ Show interactive animations with customizable controls, triggers, and responsive
 6. [Text Animator](https://wpmozoblocks.com/text-animator/)
 Animate your text with various effects to grab attention using the Text Animator Block.
 7. [Scroll Image](https://wpmozoblocks.com/scroll-image/)
-Showcase images with a smooth scrolling effect using the Scroll Image Block.
+Scroll an image up, down, left or right when visitors hover over it, using the Scroll Image Block.
 8. [Image Magnifier](https://wpmozoblocks.com/image-magnifier/)
 Enable users to zoom in on images for a closer look, enhancing the viewing experience for visuals on your WordPress website.
 9. [Masonry Gallery](https://wpmozoblocks.com/masonry-gallery/)
@@ -85,7 +85,7 @@ Show hidden links or content in a compact dropdown, for menus, quick actions or 
 31. [Scroll Text](https://wpmozoblocks.com/scroll-text/)
 Add animated scrolling text to your WordPress site with the WPMozo Scroll Text block, for highlighting important messages.
 32. [Image Hover Effect](https://wpmozoblocks.com/image-hover-effect/)
-Add hover animations and smooth transitions to images.
+Add hover animations and transitions to images.
 33. [Image Accordion](https://wpmozoblocks.com/image-accordion/)
 Display content on your images with vertical and horizontal accordion image sliders that show content when users hover or click on them.
 34. [Facebook Embedded Video](https://wpmozoblocks.com/facebook-blocks/)
@@ -123,7 +123,7 @@ Create list sections with a title, subtitle, description, icon, and button; on h
 50. [Split Image](https://wpmozoblocks.com/split-image/)
 WPMozo Split Image block breaks an image into a customizable grid of square pieces, allowing unique and artistic presentations for your site.
 51. [Breadcrumbs](https://wpmozoblocks.com/breadcrumbs/)
-WPMozo Breadcrumbs block enables both users and search crawlers to easily explore different pages of the site.
+WPMozo Breadcrumbs block shows visitors and search crawlers where a page sits in the site, with links to the pages above it.
 52. [Posts Ticker](https://wpmozoblocks.com/post-ticker/)
 Show post titles in a customizable ticker bar, for the latest news or featured posts.
 53. [Wavy Gallery](https://wpmozoblocks.com/wavy-gallery/)
@@ -192,10 +192,22 @@ For support, visit the [plugin support forum](https://wordpress.org/support/plug
 3. Activate the plugin through the Plugins menu in WordPress.
 
 == Upgrade Notice ==
+= 1.9.5 =
+Fixes image uploads in Floating Image and Logo Slider, and settings that were lost after saving in six blocks.
+
 = 1.9.4 =
 Security fixes. Now requires WordPress 6.6 or later. Recommended for all users.
 
 == Changelog ==
+2026-12-24 - Version 1.9.5
+* Fixed: Floating Image and Logo Slider Blocks - Uploading images could break the block or save an image that does not load.
+* Fixed: Price List, Promotion Bar and Scrolling Zoom Gallery Blocks - Border radius settings were lost after saving and reloading.
+* Fixed: Image Stack Block - Item border radius was lost after saving and reloading.
+* Fixed: Image Accordion Block - Changing the active item size made the block invalid after saving.
+* Fixed: Scroll Stack Cards Block - Changing the card item width made the block invalid after saving.
+* Fixed: Team Slider Block - The phone icon was missing in the editor preview.
+* Fixed: Browsers could keep the old block styles after a plugin update.
+
 2026-12-15 - Version 1.9.4
 * Fixed: Security - Post Ticker custom separator text can no longer break out of its CSS value.
 * Fixed: Security - Advanced Tooltip inner content is now escaped.
@@ -376,7 +388,7 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Tweet Butt
 The JavaScript and CSS in the `build/` folder are compiled and minified. Their complete, human-readable source code is publicly available on GitHub:
 
 - Source code repository : [GitHub Repository](https://github.com/elicus/wpmozo-blocks-and-addons).
-- Source code for this release : [Version 1.9.4](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.4).
+- Source code for this release : [Version 1.9.5](https://github.com/elicus/wpmozo-blocks-and-addons/tree/1.9.5).
 
 What the source contains:
 

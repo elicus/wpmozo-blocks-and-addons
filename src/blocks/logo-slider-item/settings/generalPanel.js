@@ -20,8 +20,9 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 			<WpmozoMediaUploader
 				attrKye="logo"
 				props={props}
-				imageSrc={attributes.logo ? attributes.logo.url : WPMozoEditorObj.placeholderImg}
+				imageSrc={ attributes.logo?.url || wpmozo_bna_editor_object.placeholderImg }
 				onSelect={ ( media ) => setAttributes( { logo: media } ) }
+				onRemove={ () => setAttributes( { logo: { url: wpmozo_bna_editor_object.placeholderImg } } ) }
 			/>
 			<TextControl
 				label={ __( 'Alt Text', 'wpmozo-blocks-and-addons' ) }

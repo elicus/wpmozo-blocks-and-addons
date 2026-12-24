@@ -316,7 +316,8 @@
 }
 
 .wpmozo-settings-tab-panel button.is-active,
-.wpmozo-settings-tab-panel button.is-active:hover {
+.wpmozo-settings-tab-panel button.is-active:hover,
+.wpmozo-settings-tab-panel .components-tab-panel__tabs button.is-active[aria-selected="true"] {
 	background-color: #3D3EED;
 	color: #ffffff;
 }

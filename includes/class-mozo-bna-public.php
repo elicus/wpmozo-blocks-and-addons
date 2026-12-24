@@ -23,6 +23,8 @@ class Mozo_Bna_Public {
 		add_action( 'wp_ajax_wpmozo_bna_get_team_detail', array( __class__, 'wpmozo_bna_get_team_detail' ) );
 		add_action( 'wp_ajax_nopriv_wpmozo_bna_get_team_detail', array( __class__, 'wpmozo_bna_get_team_detail' ) );
 		add_action( 'wp_enqueue_scripts', array( __class__, 'wpmozo_inject_wrap_styles' ) );
+		// Before priority 10, where Pro looks for the ID.
+		add_filter( 'render_block', array( __class__, 'add_facebook_comments_id' ), 5, 2 );
 		add_action('rest_api_init', function () {
 			register_rest_route('wpmozo/v1', '/image-sizes', array(
 				'methods'  => 'GET',
@@ -33,6 +35,36 @@ class Mozo_Bna_Public {
 				},
 			));
 		});
+	}
+
+	/**
+	 * Add the block ID to the Facebook Comments wrapper.
+	 *
+	 * The saved markup of this block has no ID, so its Design settings and Pro's visibility and
+	 * animation settings had nothing to target. Adding it here keeps saved blocks valid.
+	 *
+	 * @since 1.9.5
+	 *
+	 * @param string $block_content Rendered block.
+	 * @param array  $block         Parsed block.
+	 * @return string
+	 */
+	public static function add_facebook_comments_id( $block_content, $block ) {
+		if ( 'wpmozo/facebook-comments' !== ( $block['blockName'] ?? '' ) ) {
+			return $block_content;
+		}
+
+		$id = $block['attrs']['ID'] ?? '';
+		if ( ! Mozo_Bna_Block_Helpers::is_valid_block_id( $id ) ) {
+			return $block_content;
+		}
+
+		$html = new WP_HTML_Tag_Processor( $block_content );
+		if ( $html->next_tag( array( 'class_name' => 'wpmozo-facebook-comments' ) ) && null === $html->get_attribute( 'id' ) ) {
+			$html->set_attribute( 'id', 'block-' . $id );
+		}
+
+		return $html->get_updated_html();
 	}
 
 	public static function wpmozo_get_image_sizes() {

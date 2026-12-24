@@ -8,7 +8,7 @@ import {
 import Inspector from './inspector';
 import generateDynamicStyle from "./style";
 import { wpmozo_is_empty, mergeWrapperProps } from '../../common/utils';
-import { useSelect, useDispatch } from '@wordpress/data';
+import { useSelect, useDispatch, useRegistry } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 
 /**
@@ -95,6 +95,59 @@ export default function Edit(props) {
 	])
 	: [];
 	const { insertBlocks } = useDispatch('core/block-editor');
+	const registry = useRegistry();
+
+	// Add the selected or uploaded logos as items. Uploads can finish one by one, so this can run several
+	// times: a logo is added once, when it has its real URL (never the temporary blob: one).
+	const addLogos = ( media ) => {
+		const { getBlock } = registry.select( 'core/block-editor' );
+		const { replaceInnerBlocks, updateBlockAttributes } = registry.dispatch( 'core/block-editor' );
+		const block = getBlock( clientId );
+		if ( ! block ) {
+			return; // The block was removed during the upload.
+		}
+
+		const logos = Array.isArray( block.attributes.images ) ? [ ...block.attributes.images ] : [];
+		const newLogos = [];
+		const replaced = [];
+		( Array.isArray( media ) ? media : [ media ] ).forEach( ( logo ) => {
+			if ( ! logo?.url || logo.url.startsWith( 'blob:' ) ) {
+				return;
+			}
+			const index = logos.findIndex( ( added ) => logo.id ? added?.id === logo.id : added?.url === logo.url );
+			if ( -1 === index ) {
+				logos.push( logo );
+				newLogos.push( logo );
+			} else if ( logos[ index ].url !== logo.url ) {
+				// WordPress gives a large or rotated photo a new URL once its smaller copy is ready.
+				logos[ index ] = logo;
+				replaced.push( logo );
+			}
+		} );
+		if ( ! newLogos.length && ! replaced.length ) {
+			return;
+		}
+
+		registry.batch( () => {
+			replaced.forEach( ( logo ) => block.innerBlocks
+				.filter( ( item ) => item.attributes.logo?.id === logo.id )
+				.forEach( ( item ) => updateBlockAttributes( item.clientId, { logo } ) ) );
+			if ( newLogos.length ) {
+				replaceInnerBlocks( clientId, [
+					...getBlock( clientId ).innerBlocks,
+					...newLogos.map( ( logo ) => createBlock( 'wpmozo/logo-slider-item', {
+						logo,
+						lock: {
+							remove: true,
+							move: false,
+						},
+					} ) ),
+				], false );
+			}
+			updateBlockAttributes( clientId, { images: logos } );
+		} );
+	};
+
 	const addChildBlock = () => {
         const newBlock = createBlock('wpmozo/logo-slider-item', { 
 			logo:{url: typeof wpmozo_bna_editor_object !== 'undefined' ? wpmozo_bna_editor_object.placeholderImg : ''},
@@ -159,16 +212,7 @@ export default function Edit(props) {
 			{ wpmozo_is_empty( attributes.images ) &&
 				<MediaPlaceholder
 					multiple={true}
-					onSelect={(media) =>
-						setAttributes({
-							images: media,
-						})
-					}
-					onFilesPreUpload={(media) =>
-						setAttributes({
-							images: media,
-						})
-					}
+					onSelect={ addLogos }
 					onSelectURL={false}
 					allowedTypes={['-','image']}
 					labels={{
