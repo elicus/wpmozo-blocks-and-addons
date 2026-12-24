@@ -22,7 +22,7 @@
         "contentAlignment" : { "type": "string", "default": "center"  },
         "inactiveState": { "type": "array", "default": [] },
         "accordionSpacing": { "type": "string" },
-        "activeAccordionSize" : { "type": "string", "default": 4 },
+        "activeAccordionSize" : { "type": "number", "default": 4 },
         "activeAccordion" : { "type": "number" },
         "accordionTransitionDuration" : { "type": "number", "default": 500 },
         "accordionHeight": { "type": "string", "default": "350px" },

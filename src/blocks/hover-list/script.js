@@ -1,5 +1,6 @@
+import $ from 'jquery';
 /* global anime */
-jQuery( document ).ready( function($) {
+$( document ).ready( function($) {
 
 	// On change on props, update the slider again.
 	window.addEventListener( 'WPMozoHoverListPropsChanged', () => {
@@ -19,8 +20,8 @@ function wpmozo_bna_init_hover_list( thisObj ) {
 
 	// Set the background hover effect.
 	thisObj.find( '.wp-block-wpmozo-hover-list-item' ).each( function() {
-		let imageUrl = jQuery( this ).find( '.wpmozo-bna-hover-list-item-wrapper' ).attr( 'data-image' );
-		jQuery( this ).on( 'mouseenter mouseleave', function () {
+		let imageUrl = $( this ).find( '.wpmozo-bna-hover-list-item-wrapper' ).attr( 'data-image' );
+		$( this ).on( 'mouseenter mouseleave', function () {
 			$cursor.css( 'background-image', 'url(' + imageUrl + ')' );
 		} );
 	} );

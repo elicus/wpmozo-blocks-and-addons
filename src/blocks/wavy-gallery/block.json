@@ -36,6 +36,7 @@
 		"imagesHeight": {"type": "number","default": 240},
 		"imagesGap": {"type": "number","default": 15},
 		"showOverlayTitle": {"type": "boolean","default": true},
+		"grayscale": { "type": "boolean", "default": true },
 
 		"containermargin": {"type": "object"},
 		"containerpadding": {"type": "object"},

@@ -20,7 +20,6 @@ import MozoStates from '../mozo-states/mozo-states';
 import {skew, translate, scale, rotate, origin} from './icon';
 import { applyFilters } from '@wordpress/hooks';
 import { useState, useEffect } from '@wordpress/element';
-import { useSelect } from '@wordpress/data';
 
 /**
  * Advanced tab shared by every block (lite and pro): Transform, Additional Class(es) and, at the end, whatever
@@ -60,9 +59,6 @@ export const AdvancedPanel = ( { attributes, setAttributes, exclude = {}, hoverS
 		}
 	};
 	// const [ hoverState, setHoverState ] = useState( false );
-	const isSaving = useSelect(select =>
-		select('core/editor').isSavingPost()
-	);
 	// Track which panel is open — null matlab koi nahi
     const [openPanel, setOpenPanel] = useState('panel4');
 

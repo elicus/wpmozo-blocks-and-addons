@@ -36,6 +36,12 @@ export const GeneralPanel = ( { attributes, setAttributes } ) => {
 					min={0} step={1} max={150}
 				/>
 				<ToggleControl
+					label={__('Grayscale Photos', 'wpmozo-blocks-and-addons')}
+					help={__('Shows the photos in black and white until hovered. Turn off to show them in color.', 'wpmozo-blocks-and-addons')}
+					checked={false !== attributes.grayscale}
+					onChange={(newValue) => setAttributes({grayscale: newValue})}
+				/>
+				<ToggleControl
 					label={__('Show Caption on Lightbox', 'wpmozo-blocks-and-addons')}
 					checked={attributes.showOverlayTitle}
 					onChange={(newValue) => setAttributes({showOverlayTitle: newValue})}

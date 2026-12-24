@@ -1,5 +1,5 @@
-/* global anime */
 import $ from 'jquery';
+/* global anime */
 
 $(function () {
 	const blockSelector = '.wp-block-wpmozo-image-card-ticker';

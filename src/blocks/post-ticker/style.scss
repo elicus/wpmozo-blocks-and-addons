@@ -30,9 +30,10 @@
 	flex-grow: 1;
 	flex-shrink: 0;
 }
-.wp-block-wpmozo-post-ticker .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_items{
-	height: stretch;
-}
+
+/* The scroll effect's items take the row's height from the flex row.
+   A height of `stretch` (built as -webkit-fill-available) made Safari
+   size them to the screen height. */
 .wp-block-wpmozo-post-ticker .wpmozo_post_ticker_bar{
 	display: flex;
 	align-items: center;

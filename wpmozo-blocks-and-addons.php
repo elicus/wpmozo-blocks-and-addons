@@ -4,7 +4,7 @@
  * Plugin Name:       WPMozo Blocks and Addons
  * Plugin URI:        https://wpmozo.com/product/wpmozo-blocks-and-addons
  * Description:       WPMozo Blocks and Addons is a plugin designed to extend the functionality of the Block editor. It provides a variety of blocks to help you create interactive content in WordPress.
- * Version:           1.9.4
+ * Version:           1.9.5
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Elicus
@@ -21,7 +21,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
-define( 'WPMOZO_BNA_VERSION', '1.9.4' ); // Current plugin version.
+define( 'WPMOZO_BNA_VERSION', '1.9.5' ); // Current plugin version.
 define( 'WPMOZO_BNA_FILE', __FILE__ ); // Plugin main file.
 define( 'WPMOZO_BNA_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) ); // Plugin dir path.
 define( 'WPMOZO_BNA_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ) ); // Plugin dir url.
@@ -66,6 +66,30 @@ function wpmozo_bna_activate() {
 	update_site_option( Mozo_Bna_Data_Cleanup::DELETE_ON_UNINSTALL_OPTION, 'no' );
 }
 register_activation_hook( __FILE__, 'wpmozo_bna_activate' );
+
+/**
+ * Uses the plugin version for the block stylesheets.
+ *
+ * WordPress adds the version from block.json to a block's stylesheet URL, and that number does not
+ * change between releases, so browsers could keep an old stylesheet after an update.
+ *
+ * @since 1.9.5
+ *
+ * @param array $metadata Block metadata from block.json.
+ * @return array
+ */
+function wpmozo_bna_block_style_version( $metadata ) {
+	static $blocks_dir = null;
+	if ( null === $blocks_dir ) {
+		$real_path  = realpath( WPMOZO_BNA_PLUGIN_DIR_PATH . 'build/blocks' );
+		$blocks_dir = $real_path ? trailingslashit( wp_normalize_path( $real_path ) ) : '';
+	}
+	if ( $blocks_dir && ! empty( $metadata['file'] ) && 0 === strpos( $metadata['file'], $blocks_dir ) ) {
+		$metadata['version'] = WPMOZO_BNA_VERSION;
+	}
+	return $metadata;
+}
+add_filter( 'block_type_metadata', 'wpmozo_bna_block_style_version' );
 
 /**
  * Registers the block using a `blocks-manifest.php` file, which improves the performance of block type registration.

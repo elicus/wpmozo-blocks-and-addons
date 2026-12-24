@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 document.addEventListener('DOMContentLoaded', () => {
     const progressBars = document.querySelectorAll('.wp-block-wpmozo-progress-bar');
     if (progressBars.length === 0) return;
